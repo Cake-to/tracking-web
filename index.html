@@ -1102,7 +1102,7 @@ html[data-motion=off] .cpop,html[data-motion=off] .cpop-w{transition:none}
 .track-bn{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:0;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;text-align:left}
 .track-bn svg{flex:none;width:14px;height:14px;margin-top:1px;color:var(--gold)}
 .track-bn b{color:var(--gold)}
-.kind.kdone{position:relative}.kind.kdone>svg{opacity:.55}.k-ok{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#0c0e12}.k-ok svg{width:11px!important;height:11px!important;stroke-width:3}
+.kind.kdone{position:relative}.kind.kdone>svg{opacity:.55}.k-ok{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#0c0e12}.k-ok svg{width:11px!important;height:11px!important;stroke-width:3;color:#0c0e12!important;margin:0!important}
 .rad-o span{position:relative}.rad-ok{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#0c0e12;box-shadow:0 0 0 2px #1e222b,0 2px 6px #0008;font-style:normal}.rad-ok svg{width:13px!important;height:13px!important;stroke-width:3}
 .rad-o.done>span{background:color-mix(in srgb,var(--a) 14%,#1e222b);border-color:color-mix(in srgb,var(--a) 45%,transparent)}.rad-o.done>span>svg{opacity:.55}.rad-o.done b{opacity:.7}.rad-o.done.sel>span{background:var(--a)}.rad-o.done.sel>span>svg{opacity:1}.rad-o.done.sel .rad-ok{background:#0c0e12;color:var(--a);box-shadow:0 0 0 2px var(--a)}
 .rad-bn{position:absolute;top:-6px;right:-2px;font-style:normal;font-size:10px;font-weight:800;line-height:1;padding:3px 5px;border-radius:999px;background:var(--gold);color:var(--gold-ink);box-shadow:0 2px 6px #0008}
@@ -1265,6 +1265,7 @@ html[data-motion=off] #bg{transition:none}
 .tot-rec{font-style:normal;font-family:var(--f-display);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .tot-v{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.tot-v b{font-family:var(--f-display);font-size:15px;color:var(--a)}.tot-v small{font-size:11px;color:var(--muted)}
 .rad-lb{display:flex;flex-direction:column;align-items:center;gap:2px}.rad-o.up .rad-lb{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:110px;flex-direction:column}
+.rad-cy,.k-cy{display:flex;flex-direction:column;align-items:center;gap:1px}.cy-r{quotes:none;display:block;white-space:nowrap}.cy-r::before,.cy-r::after{content:none}.rad-cy em,.k-cy em{font-style:normal}.rad-cy strong,.k-cy strong{font-weight:700;letter-spacing:.02em;color:var(--fg)}
 .rad-cy,.k-cy{font-family:var(--f-display);font-weight:700;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.1;text-align:center;color:color-mix(in srgb,var(--a) 70%,var(--fg));text-shadow:0 1px 4px #000;max-width:92px}.k-cy{text-shadow:none;margin-top:-2px}
 </style>
 
@@ -1282,7 +1283,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=27;window.WEB_DATE="2026-11-29T15:35:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=28;window.WEB_DATE="2026-11-29T15:58:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3036,17 +3037,29 @@ function askValue(c,o){const u=optUnit(c,o),money=u==="R$",mins=u==="min";const 
 /* menu radial: segurar, deslizar e soltar */
 let RAD=null;
 /* botão completo: todas as tasks ativas que contam este botão já fecharam o ciclo atual */
-function optCyc(c,o){const k=optKey(c,o),ps=[];const ORD=["day","week","month","year","all"];S.quests.forEach(q=>{if(q.archived||q.status==="done")return;q.goals.forEach(g=>{if(g.off||!(g.src==="count"||g.src==="sum")||!Array.isArray(g.trig)||!g.trig.includes(k))return;if(!ps.includes(g.period))ps.push(g.period);});});
-  return ps.sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)).map(p=>CYL[p]||p).filter(Boolean).join(" · ");}
+/* contagem do botão por ciclo: a parte deste botão nas tasks que ele conta. Somando os botões da bolha dá a contagem da bolha. */
+function catAlloc(c){const ORD=["day","week","month","year","all"],A={};c.opts.forEach(o=>A[o.id]={});
+  S.quests.forEach(q=>{if(q.archived||q.status!=="active"||q.type!=="main")return;q.goals.forEach(g=>{if(g.off||!(g.src==="count"||g.src==="sum")||!Array.isArray(g.trig))return;
+    const os=c.opts.filter(o=>g.trig.includes(optKey(c,o)));if(!os.length)return;const from=periodStart(g.period,g.since),m=goalMatches(g),t=+g.target||0;let left=t;
+    const u=g.src==="count"?"x":(g.unit||""),gk=g.period+"|"+u;
+    const gl=allLogs().filter(l=>new Date(l.t).getTime()>=from&&m(l)),own=l=>{if(l.cat===c.id&&os.some(o=>o.id===l.opt))return l.opt;if(l.cat&&l.cat!==c.id)return null;const o=os.find(o=>optKind(c,o)===l.kind&&(!o.sub||!l.sub||o.sub===l.sub));return o?o.id:null;};
+    os.forEach(o=>{const ls=gl.filter(l=>own(l)===o.id);const raw=g.src==="count"?ls.length:ls.reduce((x,l)=>x+(+l.value||0),0);
+      const v=Math.max(0,Math.min(raw,left));left-=v; // a meta da task é dividida entre os botões, sem passar do alvo (igual à bolha)
+      const r=A[o.id][gk]||(A[o.id][gk]={per:g.period,u,cur:0,target:0});r.cur+=v;r.target+=t;});});});
+  return A;}
+function optRows(c,o){const ORD=["day","week","month","year","all"];return Object.values(catAlloc(c)[o.id]||{}).sort((a,b)=>ORD.indexOf(a.per)-ORD.indexOf(b.per));}
+function optRowTxt(r){const f=v=>r.u==="min"?(v>=60?String(+(v/60).toFixed(1)).replace(".",",")+"h":Math.round(v)+"m"):r.u==="R$"?(v>=1000?String(+(v/1000).toFixed(1)).replace(".",",")+"k":String(Math.round(v))):fmtNum(v,0);return [CYL[r.per]||r.per,(r.u==="R$"?"R$ ":"")+f(r.cur)+"/"+f(r.target)];}
+function optCyc(c,o){return optRows(c,o).map(r=>optRowTxt(r).join(" ")).join(" · ");}
+function optCntHTML(c,o,cls){const rs=optRows(c,o);if(!rs.length)return "";return `<small class="${cls}">${rs.map(r=>{const [l,n]=optRowTxt(r);return `<q class="cy-r"><em>${esc(l)}</em> <strong class="num">${esc(n)}</strong></q>`;}).join("")}</small>`;}
 function optDone(c,o){const k=optKey(c,o);let n=0;for(const q of S.quests){if(q.archived||q.status==="done")continue;for(const g of q.goals){if(g.off||!(g.src==="count"||g.src==="sum")||!Array.isArray(g.trig)||!g.trig.includes(k))continue;n++;let d=false;try{d=goalProgress(g).done;}catch(e){}if(!d)return false;}}return n>0;}
 function radOpen(c,x,y){const el=document.createElement("div");el.className="radial";document.body.appendChild(el);
   const br=el.getBoundingClientRect(),W=el.offsetWidth||innerWidth,H=el.offsetHeight||innerHeight,k=W/(br.width||W);const z={k,l:br.left,t:br.top};x=(x-br.left)*k;y=(y-br.top)*k;
-  const n=c.opts.length,R=Math.max(70,Math.min(118,Math.max(96,n*24),(W-100)/2));const CY=c.opts.map(o=>optCyc(c,o));
+  const n=c.opts.length,R=Math.max(70,Math.min(118,Math.max(96,n*24),(W-100)/2));const CY=c.opts.map(o=>optCntHTML(c,o,"rad-cy"));
   const cx=Math.min(W-R-48,Math.max(R+48,x)),cy=Math.min(H-R-84,Math.max(R+48+(CY[0]?34:0),y));
   const a=AREAS[c.area]||AREAS.body;
   const PL=pendingLinks(),DN=c.opts.map(o=>optDone(c,o));const items=c.opts.map((o,i)=>{const ang=-Math.PI/2+i*2*Math.PI/n;return {o,ang,x:cx+Math.cos(ang)*R,y:cy+Math.sin(ang)*R};});
   el.style.setProperty("--a",a.color);
-  el.innerHTML=`<div class="rad-c" style="left:${cx}px;top:${cy}px"><span>${IC[c.icon]||""}</span><b>${esc(c.name)}</b></div>`+items.map((it,i)=>`<div class="rad-o${DN[i]?" done":""}${Math.sin(it.ang)<-.7?" up":""}" data-i="${i}" style="left:${it.x.toFixed(0)}px;top:${it.y.toFixed(0)}px;--i:${i}"><span>${IC[it.o.ic]||IC.star}${DN[i]?`<i class="rad-ok" aria-label="tasks completas">${IC.check||"✓"}</i>`:""}</span>${(()=>{const pk=PL.find(p=>p.k.to===c.id+":"+it.o.id);return pk?`<i class="rad-bn">+${fxp(pk.k.xp)}</i>`:"";})()}<div class="rad-lb"><b>${esc(it.o.l)}</b>${CY[i]?`<small class="rad-cy">${esc(CY[i])}</small>`:""}</div></div>`).join("");
+  el.innerHTML=`<div class="rad-c" style="left:${cx}px;top:${cy}px"><span>${IC[c.icon]||""}</span><b>${esc(c.name)}</b></div>`+items.map((it,i)=>`<div class="rad-o${DN[i]?" done":""}${Math.sin(it.ang)<-.7?" up":""}" data-i="${i}" style="left:${it.x.toFixed(0)}px;top:${it.y.toFixed(0)}px;--i:${i}"><span>${IC[it.o.ic]||IC.star}${DN[i]?`<i class="rad-ok" aria-label="tasks completas">${IC.check||"✓"}</i>`:""}</span>${(()=>{const pk=PL.find(p=>p.k.to===c.id+":"+it.o.id);return pk?`<i class="rad-bn">+${fxp(pk.k.xp)}</i>`:"";})()}<div class="rad-lb"><b>${esc(it.o.l)}</b>${CY[i]}</div></div>`).join("");
   requestAnimationFrame(()=>el.classList.add("on"));
   RAD={c,el,items,x0:x,y0:y,z,sel:-1};vib(12);}
 function radMove(x,y){if(!RAD)return;RAD.lx=x;RAD.ly=y;x=(x-RAD.z.l)*RAD.z.k;y=(y-RAD.z.t)*RAD.z.k;const dx=x-RAD.x0,dy=y-RAD.y0,d=Math.hypot(dx,dy);let sel=-1;
@@ -3092,7 +3105,7 @@ function catSheet(c,refresh){SHREF=!!refresh;CATOPEN=c.id;const a=AREAS[c.area]|
   const goals=linkedGoals(c);
   const ls=catLogs(c).slice(0,6);
   openSheet(`<div class="mgr-head" style="--a:${a.color}"><span class="qicon" style="width:52px;height:52px;border-radius:16px">${IC[c.icon]||IC.star}</span><div style="min-width:0"><div class="small muted">${esc(a.name)}</div><h2>${esc(c.name)}</h2></div></div>
-    <div class="kinds" style="--a:${a.color}">${c.opts.map(o=>{const dn=optDone(c,o);return `<button class="kind${dn?" kdone":""}" data-copt="${esc(o.id)}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span>${(()=>{const y=optCyc(c,o);return y?`<small class="k-cy">${esc(y)}</small>`:"";})()}${dn?`<i class="k-ok" aria-label="tasks completas">${IC.check}</i>`:""}</button>`;}).join("")}</div>
+    <div class="kinds" style="--a:${a.color}">${c.opts.map(o=>{const dn=optDone(c,o);return `<button class="kind${dn?" kdone":""}" data-copt="${esc(o.id)}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span>${optCntHTML(c,o,"k-cy")}${dn?`<i class="k-ok" aria-label="tasks completas">${IC.check}</i>`:""}</button>`;}).join("")}</div>
     ${goals.length?`<div class="sec" style="gap:0"><h2 class="sub">Tasks desta bolha</h2><div class="quest" style="--a:${a.color}">${goals.map(([q,g])=>goalHTML(q,g,false)).join("")}</div></div>`:""}
     <details class="dd"><summary><span>Últimos registros</span><span class="dd-n num">${ls.length}</span></summary><div class="day-l">${ls.map(logRow).join("")||`<div class="hint">Nada registrado ainda.</div>`}</div></details>
     <div class="actions" style="justify-content:space-between"><button class="btn ghost" data-cedit="${esc(c.id)}">Editar bolha</button><button class="btn ghost" data-cancel>Fechar</button></div>`,sh=>{
