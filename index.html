@@ -1210,6 +1210,59 @@ html[data-motion=off] #bg{transition:none}
 /* desempenho: o vidro fosco só fica em barra, menu e janelas; cartões que rolam e deslizam usam vidro sem borrão (borrão em movimento é o que mais pesa no celular) */
 #app *,.tab-ghost *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #app,.tab-ghost{--glass:rgba(20,23,30,.66)}
+
+.xpb{position:relative;height:6px;border-radius:1px;background:rgba(255,255,255,.09);overflow:hidden;--c:var(--gold)}
+.xpb-f{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,transparent),var(--c));transform-origin:left;transform:scaleX(var(--p));animation:xpfill .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xpfill{from{transform:scaleX(var(--p0))}}
+.xpb-t{position:absolute;top:0;bottom:0}
+.xpb-t.up{background:repeating-linear-gradient(-45deg,rgba(74,222,128,.55) 0 3px,rgba(74,222,128,.25) 3px 6px)}
+.xpb-t.dn{background:repeating-linear-gradient(-45deg,rgba(248,113,113,.9) 0 3px,rgba(12,14,18,.72) 3px 6px)}
+.xpb-s{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),rgba(10,12,16,.85) calc(10% - 1.5px) 10%);pointer-events:none}
+.xpb.max .xpb-f{background:linear-gradient(90deg,#c9a24a,var(--gold),#ffe7a3)}
+.xpb.glow{animation:xpglow 2.6s ease-out}@keyframes xpglow{0%,40%{box-shadow:0 0 0 1px var(--gold),0 0 18px color-mix(in srgb,var(--gold) 60%,transparent)}}
+.xpb.xtop{width:132px;height:4px;margin-top:5px;background:rgba(255,255,255,.14)}
+.xpb.big{height:12px;border-radius:2px}
+.xpb.sm{height:5px;--c:var(--a)}
+.xpb-w{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.xpb-l{display:flex;justify-content:space-between;gap:10px;font-family:var(--f-display);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hud-row>.xpb{grid-area:bar}
+.lv-hold .lvh-q{display:flex;flex-direction:column;gap:2px;border-radius:16px;background:var(--surf);padding:4px 0}
+.lvh-r{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:9px 14px}
+.lvh-r .lvh-i svg{width:18px;height:18px;color:var(--a)}
+.lvh-n{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}.lvh-n small{font-family:var(--f-display);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#f87171}
+.lvh-r.weak{background:color-mix(in srgb,#f87171 8%,transparent);box-shadow:inset 2px 0 0 #f87171}
+.lvh-t{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.lvh-g{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--surf);box-shadow:inset 2px 0 0 var(--a);cursor:pointer}
+.lvh-g span{min-width:0;overflow-wrap:anywhere}.lvh-g b{flex:none;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.xpb-f{animation:none}}
+
+.mm{display:flex;flex-direction:column;gap:10px}
+.mm-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.mm-h b{font-family:var(--f-display);font-size:16px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;min-width:0}
+.mm-nav{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--fg);font-size:22px;line-height:1}.mm-nav:disabled{opacity:.3}
+.mm-wk,.mm-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mm-wk span{text-align:center;font-family:var(--f-display);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.mm-d{aspect-ratio:1;border-radius:7px;border:1px solid #ffffff10;background:color-mix(in srgb,var(--gold) calc(var(--p,0) * 70%),#ffffff08);color:var(--fg);font:inherit;padding:0;position:relative;display:grid;place-items:center;min-width:0}
+.mm-d span{font-size:11px;font-variant-numeric:tabular-nums;opacity:.75}
+.mm-d.void{border:0;background:none}
+.mm-d.none{background:#ffffff05}.mm-d.none span{opacity:.45}
+.mm-d.fut{background:none;border-style:dashed;border-color:#ffffff0d}.mm-d.fut span{opacity:.25}
+.mm-d.full{background:var(--gold);border-color:transparent;box-shadow:0 0 12px color-mix(in srgb,var(--gold) 35%,transparent)}.mm-d.full span{color:var(--gold-ink,#1a1406);opacity:1;font-weight:700}
+.mm-d.today{outline:2px solid var(--fg);outline-offset:1px}
+.mm-d.sel{outline:2px solid var(--gold);outline-offset:1px}
+.mm-leg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:12px;color:var(--muted)}.mm-leg span{display:flex;align-items:center;gap:4px}
+.mm-k{width:12px;height:12px;border-radius:3px;display:inline-block;background:color-mix(in srgb,var(--gold) calc(var(--p,0) * 70%),#ffffff08)}.mm-k.full{background:var(--gold)}
+.mm-t .tile span{font-size:11.5px}
+.mm-sel{border-radius:14px;background:var(--surf);padding:10px 14px;display:flex;flex-direction:column;gap:6px;animation:pop .18s ease}
+.mm-sh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.mm-sh b{min-width:0;overflow-wrap:anywhere}.mm-sh span{font-family:var(--f-display);font-size:18px;color:var(--gold);flex:none}
+.mm-r{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding-left:10px;box-shadow:inset 2px 0 0 var(--a)}.mm-r span{min-width:0;overflow-wrap:anywhere}.mm-r b{flex:none;color:var(--muted)}.mm-r b.ok{color:var(--fg)}
+
+.tot-q{display:flex;flex-direction:column;gap:10px}.tot-q+.tot-q{padding-top:12px;border-top:1px solid var(--line)}
+.tot-c{display:flex;flex-direction:column;gap:2px}.tot-c .trig-h{margin-bottom:2px}
+.tot-r{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff08}
+.tot-i svg{width:18px;height:18px;color:var(--a)}
+.tot-n{min-width:0;overflow-wrap:anywhere;font-size:14px;display:flex;flex-direction:column;gap:1px}
+.tot-rec{font-style:normal;font-family:var(--f-display);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.tot-v{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.tot-v b{font-family:var(--f-display);font-size:15px;color:var(--a)}.tot-v small{font-size:11px;color:var(--muted)}
 </style>
 
 </head>
@@ -1226,7 +1279,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=25;window.WEB_DATE="2026-11-29T14:45:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=26;window.WEB_DATE="2026-11-29T15:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -1553,6 +1606,54 @@ function seasonsHTML(){
 function weekRecapCheck(){if(!S)return;const cur=weekKey(Date.now());if(S.lastWeek===cur)return;S.lastWeek=cur;saveState();}
 function fxp(v){return nf(0).format(Math.round(+v||0));} // XP sempre inteiro, com ponto de milhar
 function kgText(kg){return (kg>0?"+":"")+fmtNum(kg)+" kg";}
+
+
+/* Totais: cada botão, agrupado por quest e bolha — total de sempre, do mês e recorde mensal */
+let TOTOPEN=false;
+function totalsHTML(){if(!S)return "";const L=allLogs();const mk=dayKey(new Date()).slice(0,7);const by={};
+  L.forEach(l=>{if(!l.cat||!l.opt)return;const k=l.cat+":"+l.opt,m=dayKey(l.t).slice(0,7);const o=by[k]||(by[k]={n:0,v:0,m:{}});o.n++;o.v+=(+l.value||0);const mm=o.m[m]||(o.m[m]={n:0,v:0});mm.n++;mm.v+=(+l.value||0);});
+  const days=new Set(L.map(l=>dayKey(l.t))).size,first=L.length?L[L.length-1].t:null;
+  const grp=areaKeys(true).map(k=>({k,a:AREAS[k]||AREAS.body,cs:cats().filter(c=>c.area===k).map(c=>({c,os:c.opts.filter(o=>optKind(c,o)!=="stat"&&by[c.id+":"+o.id])})).filter(x=>x.os.length)})).filter(g=>g.cs.length);
+  const val=(c,o,x)=>{const m=optMode(o),u=optUnit(c,o);return m==="one"&&!u?fmtNum(x.n)+(x.n===1?" vez":" vezes"):fmtVal(x.v,u);};
+  const key=(o,x)=>optMode(o)==="one"&&!o.vu?x.n:x.v;
+  return `<details class="dd acc tot"${TOTOPEN?" open":""} data-totd><summary><span>Totais</span><span class="dd-n num">${fmtNum(L.length)}</span></summary><section class="sec" style="gap:12px">
+    <p class="small muted">${L.length?`${fmtNum(L.length)} registros em ${days} ${days===1?"dia":"dias"}${first?` desde ${esc(new Date(first).toLocaleDateString("pt-BR",{day:"numeric",month:"short",year:"numeric"}).replace(/\./g,""))}`:""}. Cada botão mostra o total de sempre e o deste mês.`:"Seus registros vão aparecer aqui."}</p>
+    ${grp.map(G=>`<div class="tot-q" style="--a:${G.a.color}"><div class="trig-qh"><i></i><span>${esc(G.a.name)}</span></div>${G.cs.map(({c,os})=>`<div class="tot-c"><div class="trig-h">${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></div>${os.map(o=>{const x=by[c.id+":"+o.id],cm=x.m[mk]||{n:0,v:0};const prev=Object.entries(x.m).filter(([m])=>m!==mk).map(([,y])=>key(o,y));const rec=key(o,cm)>0&&prev.length&&key(o,cm)>Math.max(...prev);
+      return `<div class="tot-r"><span class="tot-i">${IC[o.ic]||IC.star}</span><span class="tot-n">${esc(o.l)}${rec?`<em class="tot-rec">recorde do mês</em>`:""}</span><span class="tot-v"><b class="num">${esc(val(c,o,x))}</b><small class="num">${esc(val(c,o,cm))} no mês</small></span></div>`;}).join("")}</div>`).join("")}</div>`).join("")}
+  </section></details>`;}
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("[data-totd]"))TOTOPEN=d.open;},true);
+/* v26: Mapa do mês — cada dia pintado pela % das tasks diárias (parcial vale menos, como no nível) */
+let MAPM=0,MAPSEL=null;
+function dayGoals(dk){const t=new Date(dk+"T12:00").getTime(),out=[];S.quests.filter(q=>q.type==="main"&&!q.archived).forEach(q=>q.goals.forEach(g=>{
+  if(!(g.src==="count"||g.src==="sum"))return;if(g.since&&dk<dayKey(g.since))return;if(g.off&&(!g.offAt||dk>=dayKey(g.offAt)))return;const c=cfgAt(g,t);if(c.period!=="day"||!(+c.target>0))return;out.push([q,g,c]);}));return out;}
+const DSC={};
+function dayScore(dk){const sig=dk+"|"+allLogs().length+"|"+xpSig();if(DSC[dk]&&DSC[dk].sig===sig)return DSC[dk];const gs=dayGoals(dk);const ls=allLogs().filter(l=>dayKey(l.t)===dk);
+  const rows=gs.map(([q,g,c])=>{const m=goalMatches(c);const v=ls.filter(m).reduce((a,l)=>a+(c.src==="sum"?(+l.value||0):1),0);const f0=Math.min(1,v/(+c.target));return {q,g,c,v,f0,f:f0*f0};});
+  const r={sig,sc:rows.length?rows.reduce((a,x)=>a+x.f,0)/rows.length:null,rows,n:ls.length};DSC[dk]=r;return r;}
+function mapStreaks(){const t0=new Date();t0.setHours(12,0,0,0);let cur=0,best=0,run=0;const first=allLogs().length?dayKey(allLogs()[allLogs().length-1].t):dayKey(t0);
+  const days=[];for(let d=new Date(first+"T12:00");dayKey(d)<=dayKey(t0);d.setDate(d.getDate()+1))days.push(dayKey(d));
+  days.forEach((dk,i)=>{const r=dayScore(dk);const ok=r.sc!=null&&r.sc>=.75;run=ok?run+1:0;if(run>best)best=run;});
+  for(let i=days.length-1;i>=0;i--){const r=dayScore(days[i]);const ok=r.sc!=null&&r.sc>=.75;if(ok)cur++;else if(i===days.length-1)continue;else break;}
+  return {cur,best};}
+function mapHTML(){if(!S)return "";const n=new Date();const m0=new Date(n.getFullYear(),n.getMonth()+MAPM,1);const y=m0.getFullYear(),mo=m0.getMonth();const nd=new Date(y,mo+1,0).getDate();const today=dayKey(n);
+  const name=m0.toLocaleDateString("pt-BR",{month:"long"});const pad=(m0.getDay()+6)%7;let perf=0,strong=0;
+  const cells=[];for(let i=0;i<pad;i++)cells.push(`<i class="mm-d void"></i>`);
+  for(let d=1;d<=nd;d++){const dk=y+"-"+String(mo+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");const fut=dk>today;const r=fut?null:dayScore(dk);const sc=r&&r.sc;
+    if(sc!=null&&sc>=.999)perf++;if(sc!=null&&sc>=.75)strong++;
+    const cls=fut?"fut":sc==null||!r.n?"none":sc>=.999?"full":"";const st=!fut&&sc!=null&&r.n&&sc<.999?` style="--p:${Math.max(.08,sc).toFixed(3)}"`:"";
+    cells.push(`<button type="button" class="mm-d ${cls}${dk===today?" today":""}${MAPSEL===dk?" sel":""}" data-mday="${dk}"${st}${fut?" disabled":""} aria-label="${d} de ${name}${sc!=null&&!fut?`, ${Math.round(sc*100)}%`:""}"><span>${d}</span></button>`);}
+  const sk=mapStreaks();const sel=MAPSEL&&MAPSEL.slice(0,7)===dk7(y,mo)?mapDayHTML(MAPSEL):"";
+  return `<div class="mm"><div class="mm-h"><button type="button" class="mm-nav" data-mnav="-1" aria-label="Mês anterior">‹</button><b>${esc(name)} ${y}</b><button type="button" class="mm-nav" data-mnav="1" aria-label="Próximo mês" ${MAPM>=1?"disabled":""}>›</button></div>
+    <div class="mm-wk">${["S","T","Q","Q","S","S","D"].map(x=>`<span>${x}</span>`).join("")}</div><div class="mm-g">${cells.join("")}</div>${sel}
+    <div class="mm-leg"><span><i class="mm-k" style="--p:.25"></i><i class="mm-k" style="--p:.6"></i><i class="mm-k" style="--p:.9"></i> mais feito</span><span><i class="mm-k full"></i> dia perfeito</span></div>
+    <div class="tiles mm-t"><div class="tile" style="--a:var(--gold)"><b class="num">${sk.cur}</b><span>dias fortes seguidos</span></div><div class="tile" style="--a:var(--gold)"><b class="num">${sk.best}</b><span>recorde de dias fortes</span></div><div class="tile" style="--a:var(--gold)"><b class="num">${perf}</b><span>dias perfeitos no mês</span></div></div>
+    <p class="hint">Dia forte: 75% ou mais das tasks diárias.</p></div>`;}
+function dk7(y,mo){return y+"-"+String(mo+1).padStart(2,"0");}
+function mapDayHTML(dk){const r=dayScore(dk);const dt=new Date(dk+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  return `<div class="mm-sel"><div class="mm-sh"><b>${esc(dt.charAt(0).toUpperCase()+dt.slice(1))}</b><span class="num">${r.sc==null?"sem tasks diárias":Math.round(r.sc*100)+"%"}</span></div>${r.rows.length?r.rows.map(x=>{const a=AREAS[x.q.area]||AREAS.body;return `<div class="mm-r" style="--a:${a.color}"><span>${esc(gName(x.g))}</span><b class="num${x.f0>=1?" ok":""}">${esc(fmtNum(x.v,1))}/${esc(fmtNum(+x.c.target,1))}${x.f0>=1?" ✓":""}</b></div>`;}).join(""):`<p class="small muted">Nenhuma task diária ativa neste dia.</p>`}</div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mday],[data-mnav]");if(!b)return;const w=b.closest(".mmap-w");if(!w)return;e.stopPropagation();
+  if(b.dataset.mnav){MAPM=Math.min(1,MAPM+(+b.dataset.mnav));MAPSEL=null;}else{MAPSEL=MAPSEL===b.dataset.mday?null:b.dataset.mday;}
+  w.innerHTML=mapHTML();GV++;GC={};},true);
 /* v18: Jornada até aqui — tudo vem das tasks de hoje (nada de tipos fixos antigos) */
 function taskIcon(g){const k=Array.isArray(g.trig)&&g.trig[0];if(k){const [ci,oi]=k.split(":");const c=cats().find(x=>x.id===ci),o=c&&c.opts.find(x=>x.id===oi);if(o&&IC[o.ic]&&!g.icon)return IC[o.ic];}return ringIcon(g);}
 function journeyData(){const L=allLogs();const days=[...new Set(L.map(l=>dayKey(l.t)))].sort();const T=null;
@@ -1785,7 +1886,7 @@ function topHTML(){
   if(!S)return `<div><div class="top-name">Tracking</div><div class="top-sub">Criar personagem</div></div>`;
   const t=xpWeek(),lv=myLv();const n=new Date();
   const wd=n.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".",""),dm=n.toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}).replace(".","");
-  return `<div class="top-who"><button class="avatar${needBk()?" bkdot":""}" data-avatar aria-label="Perfil">${avatarHTML()}</button><div style="min-width:0"><div class="top-name">${esc(S.name)}</div><div class="top-sub${Date.now()<LVGLOW?" glow":""}">Nível ${lv.L}${(S.stats||[]).filter(st=>st.top).slice(0,2).map(st=>`<span class="top-rs num" style="--a:${(AREAS[st.area]||AREAS.body).color}" aria-label="${esc(st.name)}">${esc(fmtStat(st,statVal(st)))}</span>`).join("")}</div></div></div>
+  return `<div class="top-who"><button class="avatar${needBk()?" bkdot":""}" data-avatar aria-label="Perfil">${avatarHTML()}</button><div style="min-width:0"><div class="top-name">${esc(S.name)}</div><div class="top-sub${Date.now()<LVGLOW?" glow":""}">Nível ${lv.L}${(S.stats||[]).filter(st=>st.top).slice(0,2).map(st=>`<span class="top-rs num" style="--a:${(AREAS[st.area]||AREAS.body).color}" aria-label="${esc(st.name)}">${esc(fmtStat(st,statVal(st)))}</span>`).join("")}</div>${lvBar(lv,null,"xtop")}</div></div>
 `;}
 function migrate(){ // v2: só quests principais + tasks. Nada de registro é apagado.
   if(!S||S.v>=2)return;let main=a=>S.quests.find(q=>q.type==="main"&&q.area===a);
@@ -1873,39 +1974,51 @@ function morphNode(x,y){
 /* ---------- Níveis 1 a 5 por constância (v23) ---------- */
 // Constância = média das últimas 4 semanas de cada ciclo de task (diária por dia, semanal por semana, mensal por mês),
 // fazer parte conta parte; o ciclo em andamento só entra quando completa. Peso = dias do ciclo dentro da janela.
-const LV_NAMES=["Iniciante","Em ritmo","Consistente","Disciplinado","Mestre"],LV_T=[0,.2,.4,.6,.8],LV_WIN=28*864e5,LV_HYS=.05;
+const LV_NAMES=["Iniciante","Em ritmo","Consistente","Disciplinado","Mestre"],LV_T=[0,.30,.55,.75,.90],LV_WIN=28*864e5,LV_HYS=.05,LV_RULE=2;
 function lvName(L){return LV_NAMES[Math.max(1,Math.min(5,L||1))-1];}
 function lvGoals(area){const out=[];S.quests.filter(q=>q.type==="main"&&!q.archived&&q.status==="active"&&(!area||q.area===area)).forEach(q=>q.goals.forEach(g=>{if(!g.off&&(g.src==="count"||g.src==="sum")&&+g.target>0&&(g.period==="day"||g.period==="week"||g.period==="month"))out.push(g);}));return out;}
 function lvCycStart(per,t){const d=new Date(t);if(per==="day")return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();if(per==="week"){const s=new Date(d.getFullYear(),d.getMonth(),d.getDate());s.setDate(s.getDate()-(s.getDay()+6)%7);return s.getTime();}return new Date(d.getFullYear(),d.getMonth(),1).getTime();}
 function lvCycNext(per,s){const d=new Date(s);if(per==="day")d.setDate(d.getDate()+1);else if(per==="week")d.setDate(d.getDate()+7);else d.setMonth(d.getMonth()+1);return d.getTime();}
 let LVC={},LVCN=0;
-function consScore(at,area){at=at||Date.now();const ls=allLogs();const key=(area||"*")+"|"+Math.floor(at/6e5)+"|"+xpSig()+"|"+ls.length+"|"+(ls[0]?ls[0].id:"");if(LVC[key])return LVC[key];if(++LVCN>400){LVC={};LVCN=0;}
-  const w0=at-LV_WIN;let W=0,V=0,n=0;const by={};
+function consScore(at,area,win){at=at||Date.now();win=win||LV_WIN;const ls=allLogs();const key=(area||"*")+"|"+win+"|"+Math.floor(at/6e5)+"|"+xpSig()+"|"+ls.length+"|"+(ls[0]?ls[0].id:"");if(LVC[key])return LVC[key];if(++LVCN>400){LVC={};LVCN=0;}
+  const w0=at-win;let W=0,V=0,n=0;const by={};
   lvGoals(area).forEach(g=>{const since=new Date(g.since||S.createdAt).getTime();if(!(since<at))return;const lo=w0-32*864e5;
-    let gW=0,gV=0;const segs=[];let F=0;(g.cfgs||[]).forEach(h=>{segs.push([F,+h.to,Object.assign({},g,h)]);F=+h.to;});segs.push([F,Infinity,g]);
+    let gW=0,gV=0,gR=0;const segs=[];let F=0;(g.cfgs||[]).forEach(h=>{segs.push([F,+h.to,Object.assign({},g,h)]);F=+h.to;});segs.push([F,Infinity,g]);
     segs.forEach(([F,T,c])=>{if(T<=w0||F>=at||!(+c.target>0)||!["day","week","month"].includes(c.period))return;const m=goalMatches(c);
     const gl=[];for(const l of ls){const t=new Date(l.t).getTime();if(t>=lo&&t<at&&m(l))gl.push([t,c.src==="sum"?(+l.value||0):1]);}
     for(let s=lvCycStart(c.period,Math.max(w0,since,F)),e;s<at&&s<T;s=e){e=lvCycNext(c.period,s);if(e>T&&T!==Infinity)continue; // ciclo cortado por uma edição: vale a regra nova
       const a=Math.max(s,w0,since),b=Math.min(e,at);if(b<=a)continue;
-      let v=0;for(const [t,x] of gl)if(t>=s&&t<e)v+=x;const f=Math.max(0,Math.min(1,v/(+c.target)));
-      if(e>at&&f<1)continue; // ciclo em andamento: só conta quando completo
-      const wd=(b-a)/864e5;gW+=wd;gV+=wd*f;n++;}});
-    W+=gW;V+=gV;by[g.id]={w:gW,f:gW?gV/gW:null};});
+      let v=0;for(const [t,x] of gl)if(t>=s&&t<e)v+=x;const f0=Math.max(0,Math.min(1,v/(+c.target))),f=f0*f0; // parcial vale menos: 6 de 8 ≈ 56%
+      if(e>at&&f0<1)continue; // ciclo em andamento: só conta quando completo
+      const wd=(b-a)/864e5;gW+=wd;gV+=wd*f;gR+=wd*f0;n++;}});
+    W+=gW;V+=gV;by[g.id]={w:gW,f:gW?gV/gW:null,r:gW?gR/gW:null};});
   const r={sc:W>=1?V/W:null,n,by};LVC[key]=r;return r;}
 function lvBand(sc){let L=1;for(let i=1;i<5;i++)if(sc>=LV_T[i]-1e-9)L=i+1;return L;}
 function lvKeep(prev,sc){if(sc==null)return prev||1;const b=lvBand(sc);if(!prev||b>prev)return b;if(b<prev&&sc<LV_T[prev-1]-LV_HYS)return b;return prev;}
 function lvInfo(L,sc){const max=L>=5,lo=LV_T[L-1],hi=max?1:LV_T[L];const pct=sc==null?0:Math.max(0,Math.min(1,(sc-lo)/(hi-lo)));
-  return {L,sc,pct,max,name:lvName(L),next:max?null:hi,risk:sc!=null&&L>1&&sc<lo,drop:L>1?lo-LV_HYS:null};}
+  return {L,sc,pct,max,name:lvName(L),next:max?null:hi,risk:sc!=null&&L>1&&sc<lo,drop:L>1?lo-LV_HYS:null,lo,hi};}
+/* barra de experiência: progresso dentro da faixa do nível, 10 segmentos, tendência dos últimos 3 dias encerrados */
+function lvTrend(area,info){if(info.sc==null)return null;const d0=new Date().setHours(0,0,0,0);const rc=consScore(d0,area,3*864e5).sc;if(rc==null)return null;
+  const proj=info.sc+(rc-info.sc)*3/28;if(info.max){const p=Math.max(0,Math.min(1,(proj-info.lo)/(1-info.lo)));return proj<info.sc-.003?p:null;}
+  return Math.max(0,Math.min(1,(proj-info.lo)/(info.hi-info.lo)));}
+const LVBP={};
+function lvBar(info,area,cls){const key=(area||"*")+"|"+(cls||"");const p=info.max?1:info.pct,pj=lvTrend(area,info);const p0=LVBP[key]==null?p:LVBP[key];LVBP[key]=p;
+  let tr="";if(pj!=null&&info.max&&pj<1-.02){const a=Math.max(0,pj);tr=`<i class="xpb-t dn" style="left:${(a*100).toFixed(1)}%;width:${((1-a)*100).toFixed(1)}%"></i>`;}
+  else if(pj!=null&&!info.max){if(pj>p+.02)tr=`<i class="xpb-t up" style="left:${(p*100).toFixed(1)}%;width:${((Math.min(1,pj)-p)*100).toFixed(1)}%"></i>`;else if(pj<p-.02){const a=Math.max(0,pj);tr=`<i class="xpb-t dn" style="left:${(a*100).toFixed(1)}%;width:${((p-a)*100).toFixed(1)}%"></i>`;}}
+  const lab=info.max?`Nível máximo, ${info.name}`:`Progresso para ${lvName(info.L+1)}`;
+  return `<div class="xpb${info.max?" max":""}${cls?" "+cls:""}${Date.now()<LVGLOW?" glow":""}" role="progressbar" aria-label="${esc(lab)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p*100)}"><i class="xpb-f" style="--p:${p.toFixed(4)};--p0:${p0.toFixed(4)}"></i>${tr}<i class="xpb-s"></i></div>`;}
 function myLv(){if(!S)return lvInfo(1,null);if(!S.lv)lvCheck(true);return lvInfo(S.lv.g||1,consScore(0,null).sc);}
 function qLv(k){if(!S)return lvInfo(1,null);if(!S.lv)lvCheck(true);return lvInfo((S.lv.q||{})[k]||1,consScore(0,k).sc);}
 function lvAt(t){const sc=consScore(t,null).sc;return sc==null?1:lvBand(sc);} // histórico: nível pela faixa naquele momento
 let LVSIG="";
 // recalcula com a regra de não oscilar; sobe com tela cheia, cai com aviso discreto
-function lvCheck(silent){if(!S)return;const first=!S.lv;const old=S.lv||{g:0,q:{}};const now=new Date().toISOString();
+function lvCheck(silent){if(!S)return;const re=!!S.lv&&S.lvRule!==LV_RULE;const first=!S.lv||re;const old=re?{g:0,q:{},hist:S.lv.hist}:(S.lv||{g:0,q:{}});const now=new Date().toISOString();S.lvRule=LV_RULE;
   const nv={g:lvKeep(old.g,consScore(0,null).sc),q:{},hist:Object.assign({},old.hist)};
   areaKeys().forEach(k=>{nv.q[k]=lvKeep((old.q||{})[k],consScore(0,k).sc);});
+  const qs=areaKeys().filter(k=>lvGoals(k).length&&consScore(0,k).sc!=null);if(qs.length){const mq=Math.min(...qs.map(k=>nv.q[k]||1));nv.g=Math.min(nv.g,mq+1);} // o geral não passa da quest mais fraca + 1
+  if(re)setTimeout(()=>toast(`Nível recalculado com a regra nova: <b>${nv.g} · ${esc(lvName(nv.g))}</b>`),1200);
   if(!nv.hist[nv.g])nv.hist[nv.g]=now;
-  const ch=JSON.stringify([nv.g,nv.q])!==JSON.stringify([old.g,old.q]);S.lv=nv;if(ch||first)saveState();
+  const ch=JSON.stringify([nv.g,nv.q])!==JSON.stringify([old.g,old.q]);S.lv=nv;if(ch||first||re)saveState();
   if(silent||first)return;
   if(nv.g>old.g){LVGLOW=Date.now()+2600;const f=old.hist&&old.hist[old.g];if(RWQ)setTimeout(()=>levelUp(nv.g,f||S.createdAt,null),1500);else levelUp(nv.g,f||S.createdAt,null);return;}
   const up=areaKeys().find(k=>nv.q[k]>((old.q||{})[k]||0)&&(old.q||{})[k]);
@@ -1917,23 +2030,32 @@ function lvMaybe(){if(!S)return;const ls=allLogs();const sig=dayKey(new Date())+
 function lvWeak(area){const r=consScore(0,area);const gs=lvGoals(area).map(g=>({g,x:r.by[g.id]})).filter(o=>o.x&&o.x.f!=null&&o.x.w>=1);gs.sort((a,b)=>(a.x.f-b.x.f)||(b.x.w-a.x.w));return gs.slice(0,3).filter(o=>o.x.f<.8);}
 function lvHeroHTML(){const lv=myLv(),pc=lv.sc==null?null:Math.round(lv.sc*100);
   const nx=lv.max?`<b>Nível máximo.</b> Mantenha acima de ${Math.round((LV_T[4]-LV_HYS)*100)}% para ficar aqui.`:pc==null?"Registre alguns dias para medir sua constância.":lv.risk?`<b>Em risco:</b> abaixo de ${Math.round(lv.drop*100)}% cai para ${esc(lvName(lv.L-1))}.`:`faltam <b class="num">${Math.max(1,Math.ceil(lv.next*100-lv.sc*100))}</b> pontos para ${esc(lvName(lv.L+1))}`;
-  const weak=lvWeak(null);
+  const cap=lvCapQ(lv);
   return `<div class="hero sunset"><div class="who"><div class="badge"><span class="lvl">nível</span><span class="lv">${lv.L}</span></div>
     <div style="min-width:0"><h1>${esc(lv.name)}</h1><div class="cls">${pc==null?"Constância ainda sem medida":`Constância <b class="num">${pc}%</b> nas últimas 4 semanas`}</div></div></div>
-    <div class="lv5" aria-label="Nível ${lv.L} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<lv.L?"on":i===lv.L?"cur":""}">${i===lv.L?`<b style="width:${lv.max?100:(lv.pct*100).toFixed(1)}%"></b>`:""}</i>`).join("")}</div>
-    <div class="xpmeta"><span>${nx}</span></div>
-    ${weak.length&&!lv.max?`<div class="lv-weak small muted">O que mais pesa agora: ${weak.map(o=>`${esc(gName(o.g))} <b class="num">${Math.round(o.x.f*100)}%</b>`).join(" · ")}</div>`:""}
-    <div class="hud">${areaKeys().map(k=>[k,AREAS[k]]).map(([k,a])=>{const l=qLv(k),p=l.sc==null?null:Math.round(l.sc*100);return `<div class="hud-row" style="--a:${a.color}">${IC[areaIcon(k)]}<div class="hud-bar" role="progressbar" aria-label="${esc(a.name)}" aria-valuenow="${p||0}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p||0}%"></i></div><span>${esc(a.short)} <b>Nv ${l.L}</b></span></div>`}).join("")}</div>
-    <button class="link xp-src" data-lvhow>Como o nível funciona</button></div>`;}
+    <div class="xpb-w">${lvBar(lv,null,"big")}<div class="xpb-l"><span>Nv ${lv.L} · ${esc(lv.name)}</span><span>${lv.max?"máximo":`Nv ${lv.L+1} · ${esc(lvName(lv.L+1))}`}</span></div></div>
+    <div class="xpmeta"><span>${cap?`<b>Travado por ${esc((AREAS[cap]||{}).name||"")}:</b> o geral não passa da quest mais fraca + 1. Suba essa quest para avançar.`:nx}</span></div>
+    <div class="hud">${areaKeys().map(k=>[k,AREAS[k]]).map(([k,a])=>{const l=qLv(k),p=l.sc==null?null:Math.round(l.sc*100);return `<div class="hud-row" style="--a:${a.color}">${IC[areaIcon(k)]}${lvBar(l,k,"sm")}<span>${esc(a.short)} <b>Nv ${l.L}</b></span></div>`}).join("")}</div>
+    <button class="link xp-src" data-lvhow>Como o nível funciona</button></div>${lvHoldHTML()}`;}
+function lvCapQ(lv){if(!S||!S.lv)return null;const sc=lv.sc;if(sc==null||lvBand(sc)<=lv.L)return null;const qs=areaKeys().filter(k=>lvGoals(k).length&&consScore(0,k).sc!=null);if(!qs.length)return null;
+  const k=qs.slice().sort((a,b)=>((S.lv.q||{})[a]||1)-((S.lv.q||{})[b]||1))[0];return ((S.lv.q||{})[k]||1)+1<=lv.L?k:null;}
+/* O que segura seu nível: nível de cada quest (a mais fraca em destaque) e as tasks mais deixadas passar nos últimos 7 dias */
+function lvHoldHTML(){if(!S)return "";const qs=areaKeys().filter(k=>lvGoals(k).length&&consScore(0,k).sc!=null);if(!qs.length)return "";const lv=myLv(),cap=lvCapQ(lv);
+  const rows=qs.map(k=>({k,l:qLv(k)})).sort((a,b)=>(a.l.L-b.l.L)||((a.l.sc||0)-(b.l.sc||0)));const wk=rows[0].k;
+  const r7=consScore(0,null,7*864e5);const miss=lvGoals(null).map(g=>({g,x:r7.by[g.id]})).filter(o=>o.x&&o.x.r!=null&&o.x.w>=1&&o.x.r<.95).sort((a,b)=>(a.x.r-b.x.r)||(b.x.w-a.x.w)).slice(0,3);
+  return `<section class="sec lv-hold"><div class="sec-head"><h2>O que segura seu nível</h2></div>
+    <div class="lvh-q">${rows.map(({k,l})=>{const a=AREAS[k]||AREAS.body;const w=k===wk&&rows.length>1;return `<div class="lvh-r${w?" weak":""}" style="--a:${a.color}"><span class="lvh-i">${IC[areaIcon(k)]}</span><span class="lvh-n">${esc(a.name)}${w?`<small>${cap===k?"trava o geral":"a mais fraca"}</small>`:""}</span><b class="num">Nv ${l.L}</b></div>`;}).join("")}</div>
+    ${miss.length?`<div class="lvh-t"><div class="small muted">Mais deixadas passar nos últimos 7 dias</div>${miss.map(o=>{const q=S.quests.find(q=>q.goals.includes(o.g));const a=AREAS[q&&q.area]||AREAS.body;return `<div class="lvh-g" style="--a:${a.color}" ${q?`data-open="${esc(q.id+"|"+o.g.id)}" role="button" tabindex="0"`:""}><span>${esc(gName(o.g))}</span><b class="num">${Math.round(o.x.r*100)}% feito</b></div>`;}).join("")}</div>`:`<p class="small muted">Nos últimos 7 dias você fechou todas as tasks. Boa.</p>`}</section>`;}
 function lvLadderHTML(){const lv=myLv();
   return `<section class="sec"><div class="sec-head"><h2>${pn("ladder","Níveis")}</h2><span class="small muted">nível ${lv.L} de 5</span></div>
     <ol class="ladder">${[5,4,3,2,1].map(L=>{const st=L<lv.L?"done":L===lv.L?"cur":"next";const lo=Math.round(LV_T[L-1]*100),hi=L<5?Math.round(LV_T[L]*100):100;const when=S.lv&&S.lv.hist&&S.lv.hist[L];
       return `<li class="lad ${st}"><span class="lad-n num">${L}</span><span class="lad-t">${esc(lvName(L))}${st==="cur"?`<i class="lad-you">você</i>`:""}</span><span class="lad-x"><span class="num">${L===1?"até "+hi+"%":L===5?lo+"% ou mais":lo+" a "+hi+"%"}</span>${st==="done"&&when?`<small>${esc(new Date(when).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}).replace(".",""))}</small>`:""}</span></li>`;}).join("")}</ol></section>`;}
 function lvHowSheet(){openSheet(`<h2>Como o nível funciona</h2><div class="sec" style="gap:10px">
   <p>Seu nível mostra a sua <b>constância nas últimas 4 semanas</b>, de 0 a 100%.</p>
-  <p class="small muted">Cada ciclo de task conta: as diárias por dia, as semanais por semana e as mensais por mês. Fazer parte conta parte (6 de 8 copos valem 75% daquele dia). O ciclo em andamento só entra quando você completa. Uma semanal pesa como 7 dias de diária.</p>
-  <div class="log"><div class="d">${[1,2,3,4,5].map(L=>`<span><b>${L} · ${esc(lvName(L))}</b> ${L===1?"até 20%":L===5?"80% ou mais":Math.round(LV_T[L-1]*100)+" a "+Math.round(LV_T[L]*100)+"%"}</span>`).join("")}</div></div>
-  <p class="small muted">Para não ficar oscilando: sobe quando passa do limite e só cai quando fica 5 pontos abaixo dele. Cada quest tem o próprio nível, com a mesma regra, contando só as tasks dela. O XP continua valendo para o histórico e as conquistas.</p>
+  <p class="small muted">Cada ciclo de task conta: as diárias por dia, as semanais por semana e as mensais por mês. Fazer parte conta menos que a parte: 6 de 8 copos valem cerca de 56% daquele dia, 4 de 8 valem 25%. O ciclo em andamento só entra quando você completa. Uma semanal pesa como 7 dias de diária.</p>
+  <div class="log"><div class="d">${[1,2,3,4,5].map(L=>`<span><b>${L} · ${esc(lvName(L))}</b> ${L===1?"até "+Math.round(LV_T[1]*100)+"%":L===5?Math.round(LV_T[4]*100)+"% ou mais":Math.round(LV_T[L-1]*100)+" a "+Math.round(LV_T[L]*100)+"%"}</span>`).join("")}</div></div>
+  <p class="small muted">Para não ficar oscilando: sobe quando passa do limite e só cai quando fica 5 pontos abaixo dele. Cada quest tem o próprio nível, com a mesma regra, contando só as tasks dela. O nível geral nunca passa do nível da quest mais fraca + 1.</p>
+  <p class="small muted">A barra de experiência mostra quanto falta dentro do nível: 10 segmentos até o próximo. Cheia, sobe de nível. A faixa verde mostra para onde ela vai se você mantiver o ritmo dos últimos 3 dias; a vermelha, o que se perde se o ritmo cair. O XP continua valendo para o histórico e as conquistas.</p>
   <div class="actions"><button class="btn gold" data-cancel>Entendi</button></div></div>`);}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lvhow]");if(!b)return;e.stopPropagation();lvHowSheet();},true);
 function heroHTML(){return lvHeroHTML();}
@@ -1993,7 +2115,7 @@ function homeHTML(){
     hero:["Personagem",heroHTML()],
     rings:["Tasks",rings?`<section class="sec"><div class="sec-head"><h2>${pn("rings","Tasks")}</h2></div><div class="rings ${ORG?"org":""}">${rings}</div></section>`:""],
     stats:["Stats",`<section class="sec"><h2>${pn("stats","Stats")}</h2>${stats||`<div class="empty">Nenhuma stat ainda.</div>`}</section>`],
-    jornada:["Jornada até aqui",`<section class="sec"><div class="sec-head"><h2>${pn("jornada","Jornada até aqui")}</h2></div>${journeyHTML()}${conqMini()}</section>`],
+    jornada:["Mapa do mês",`<section class="sec mmap-s"><div class="sec-head"><h2>${pn("jornada","Mapa do mês")}</h2></div><div class="mmap-w">${mapHTML()}</div>${totalsHTML()}${conqMini()}</section>`],
   };
   const keys=Object.keys(PANELS);const PO=(S.panelOrder||[]).filter(k=>PANELS[k]);keys.forEach(k=>{if(!PO.includes(k))PO.push(k);});PANEL_KEYS=PO;
   const HID=S.panelHidden||{};
@@ -2001,7 +2123,7 @@ function homeHTML(){
   return bar+PO.filter(k=>PANELS[k][1]&&!HID[k]).map((k,i)=>ORG?`<div class="pwrap"><div class="pmove"><b>${pn(k,PANELS[k][0])}</b><span><button class="btn sm" data-pmv="${k}|-1" aria-label="Subir painel">▲</button><button class="btn sm" data-pmv="${k}|1" aria-label="Descer painel">▼</button></span></div>${PANELS[k][1]}</div>`:PANELS[k][1]).join("");
 }
 let PANEL_KEYS=[];
-const PANEL_DEF={hero:"Personagem",ladder:"Ranks",expira:"Expiração do XP",rings:"Tasks",stats:"Stats",jornada:"Jornada até aqui",weeks:"Semanas"};
+const PANEL_DEF={hero:"Personagem",ladder:"Ranks",expira:"Expiração do XP",rings:"Tasks",stats:"Stats",jornada:"Mapa do mês",weeks:"Semanas"};
 function pn(k,d){return esc(((S&&S.panelNames)||{})[k]||d);}
 /* ---------- Fundos ---------- */
 /* ---------- Cenas de fundo (ilustrações originais em SVG) ---------- */
