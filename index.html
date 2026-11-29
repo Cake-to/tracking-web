@@ -1102,6 +1102,9 @@ html[data-motion=off] .cpop,html[data-motion=off] .cpop-w{transition:none}
 .track-bn{display:flex;align-items:flex-start;gap:6px;margin-top:6px;padding:0;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;text-align:left}
 .track-bn svg{flex:none;width:14px;height:14px;margin-top:1px;color:var(--gold)}
 .track-bn b{color:var(--gold)}
+.kind.kdone{position:relative}.kind.kdone>svg{opacity:.55}.k-ok{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#0c0e12}.k-ok svg{width:11px!important;height:11px!important;stroke-width:3}
+.rad-o span{position:relative}.rad-ok{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#0c0e12;box-shadow:0 0 0 2px #1e222b,0 2px 6px #0008;font-style:normal}.rad-ok svg{width:13px!important;height:13px!important;stroke-width:3}
+.rad-o.done>span{background:color-mix(in srgb,var(--a) 14%,#1e222b);border-color:color-mix(in srgb,var(--a) 45%,transparent)}.rad-o.done>span>svg{opacity:.55}.rad-o.done b{opacity:.7}.rad-o.done.sel>span{background:var(--a)}.rad-o.done.sel>span>svg{opacity:1}.rad-o.done.sel .rad-ok{background:#0c0e12;color:var(--a);box-shadow:0 0 0 2px var(--a)}
 .rad-bn{position:absolute;top:-6px;right:-2px;font-style:normal;font-size:10px;font-weight:800;line-height:1;padding:3px 5px;border-radius:999px;background:var(--gold);color:var(--gold-ink);box-shadow:0 2px 6px #0008}
 html[data-motion="off"] .sug{transition:none}
 .cat-cy{display:block;font-style:normal;font-weight:500;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-top:3px;text-align:center}
@@ -1223,7 +1226,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=24;window.WEB_DATE="2026-11-29T12:24:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=25;window.WEB_DATE="2026-11-29T14:45:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3000,14 +3003,16 @@ function askValue(c,o){const u=optUnit(c,o),money=u==="R$",mins=u==="min";const 
       const l=optLog(c,o);l.value=optNeg(c,o)?-v:v;closeSheet();const r0=rwSnap(c);RWQ=rwOn();addLog(l);RWQ=false;reward(c,o,l,r0);});});}
 /* menu radial: segurar, deslizar e soltar */
 let RAD=null;
+/* botão completo: todas as tasks ativas que contam este botão já fecharam o ciclo atual */
+function optDone(c,o){const k=optKey(c,o);let n=0;for(const q of S.quests){if(q.archived||q.status==="done")continue;for(const g of q.goals){if(g.off||!(g.src==="count"||g.src==="sum")||!Array.isArray(g.trig)||!g.trig.includes(k))continue;n++;let d=false;try{d=goalProgress(g).done;}catch(e){}if(!d)return false;}}return n>0;}
 function radOpen(c,x,y){const el=document.createElement("div");el.className="radial";document.body.appendChild(el);
   const br=el.getBoundingClientRect(),W=el.offsetWidth||innerWidth,H=el.offsetHeight||innerHeight,k=W/(br.width||W);const z={k,l:br.left,t:br.top};x=(x-br.left)*k;y=(y-br.top)*k;
   const n=c.opts.length,R=Math.max(70,Math.min(118,Math.max(96,n*24),(W-100)/2));
   const cx=Math.min(W-R-48,Math.max(R+48,x)),cy=Math.min(H-R-84,Math.max(R+48,y));
   const a=AREAS[c.area]||AREAS.body;
-  const PL=pendingLinks();const items=c.opts.map((o,i)=>{const ang=-Math.PI/2+i*2*Math.PI/n;return {o,ang,x:cx+Math.cos(ang)*R,y:cy+Math.sin(ang)*R};});
+  const PL=pendingLinks(),DN=c.opts.map(o=>optDone(c,o));const items=c.opts.map((o,i)=>{const ang=-Math.PI/2+i*2*Math.PI/n;return {o,ang,x:cx+Math.cos(ang)*R,y:cy+Math.sin(ang)*R};});
   el.style.setProperty("--a",a.color);
-  el.innerHTML=`<div class="rad-c" style="left:${cx}px;top:${cy}px"><span>${IC[c.icon]||""}</span><b>${esc(c.name)}</b></div>`+items.map((it,i)=>`<div class="rad-o" data-i="${i}" style="left:${it.x.toFixed(0)}px;top:${it.y.toFixed(0)}px;--i:${i}"><span>${IC[it.o.ic]||IC.star}</span>${(()=>{const pk=PL.find(p=>p.k.to===c.id+":"+it.o.id);return pk?`<i class="rad-bn">+${fxp(pk.k.xp)}</i>`:"";})()}<b>${esc(it.o.l)}</b></div>`).join("");
+  el.innerHTML=`<div class="rad-c" style="left:${cx}px;top:${cy}px"><span>${IC[c.icon]||""}</span><b>${esc(c.name)}</b></div>`+items.map((it,i)=>`<div class="rad-o${DN[i]?" done":""}" data-i="${i}" style="left:${it.x.toFixed(0)}px;top:${it.y.toFixed(0)}px;--i:${i}"><span>${IC[it.o.ic]||IC.star}${DN[i]?`<i class="rad-ok" aria-label="tasks completas">${IC.check||"✓"}</i>`:""}</span>${(()=>{const pk=PL.find(p=>p.k.to===c.id+":"+it.o.id);return pk?`<i class="rad-bn">+${fxp(pk.k.xp)}</i>`:"";})()}<b>${esc(it.o.l)}</b></div>`).join("");
   requestAnimationFrame(()=>el.classList.add("on"));
   RAD={c,el,items,x0:x,y0:y,z,sel:-1};vib(12);}
 function radMove(x,y){if(!RAD)return;RAD.lx=x;RAD.ly=y;x=(x-RAD.z.l)*RAD.z.k;y=(y-RAD.z.t)*RAD.z.k;const dx=x-RAD.x0,dy=y-RAD.y0,d=Math.hypot(dx,dy);let sel=-1;
@@ -3053,7 +3058,7 @@ function catSheet(c,refresh){SHREF=!!refresh;CATOPEN=c.id;const a=AREAS[c.area]|
   const goals=linkedGoals(c);
   const ls=catLogs(c).slice(0,6);
   openSheet(`<div class="mgr-head" style="--a:${a.color}"><span class="qicon" style="width:52px;height:52px;border-radius:16px">${IC[c.icon]||IC.star}</span><div style="min-width:0"><div class="small muted">${esc(a.name)}</div><h2>${esc(c.name)}</h2></div></div>
-    <div class="kinds" style="--a:${a.color}">${c.opts.map(o=>`<button class="kind" data-copt="${esc(o.id)}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span></button>`).join("")}</div>
+    <div class="kinds" style="--a:${a.color}">${c.opts.map(o=>{const dn=optDone(c,o);return `<button class="kind${dn?" kdone":""}" data-copt="${esc(o.id)}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span>${dn?`<i class="k-ok" aria-label="tasks completas">${IC.check}</i>`:""}</button>`;}).join("")}</div>
     ${goals.length?`<div class="sec" style="gap:0"><h2 class="sub">Tasks desta bolha</h2><div class="quest" style="--a:${a.color}">${goals.map(([q,g])=>goalHTML(q,g,false)).join("")}</div></div>`:""}
     <details class="dd"><summary><span>Últimos registros</span><span class="dd-n num">${ls.length}</span></summary><div class="day-l">${ls.map(logRow).join("")||`<div class="hint">Nada registrado ainda.</div>`}</div></details>
     <div class="actions" style="justify-content:space-between"><button class="btn ghost" data-cedit="${esc(c.id)}">Editar bolha</button><button class="btn ghost" data-cancel>Fechar</button></div>`,sh=>{
