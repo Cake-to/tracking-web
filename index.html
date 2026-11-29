@@ -526,6 +526,7 @@ body{letter-spacing:-.005em}
 .org-h b{flex:1;min-width:0;overflow-wrap:anywhere;color:var(--a)}
 .org-r{display:flex;align-items:center;gap:8px;padding-left:12px}
 .org-r.off{opacity:.5}
+.org-sz{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 4px 12px;font-size:13px;color:var(--muted)}.org-szc{display:flex;align-items:center;gap:4px;flex:none}.org-szc b{min-width:44px;text-align:center;color:var(--fg);font-variant-numeric:tabular-nums}.org-szc .btn{min-width:36px;padding:6px 8px;font-size:16px}
 .org-i{width:22px;height:22px;flex:none;color:var(--a);display:grid;place-items:center}
 .org-i svg{width:100%;height:100%}
 .org-n{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -593,7 +594,10 @@ body{letter-spacing:-.005em}
 .xp-got{font-weight:700;color:var(--gold);flex:none;margin-left:8px}
 .sheet.swap{animation:shswap .16s ease both!important}
 @keyframes shswap{from{opacity:.55}}
-.trigp{display:flex;flex-direction:column;gap:10px}
+.trigp{display:flex;flex-direction:column;gap:16px}
+.trig-q{display:flex;flex-direction:column;gap:10px}.trig-q+.trig-q{padding-top:14px;border-top:1px solid var(--line)}
+.trig-qh{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--a) 70%,var(--fg))}
+.trig-qh i{width:8px;height:8px;border-radius:50%;background:var(--a);flex:none}
 .trig-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .trig-h svg{width:15px;height:15px;color:var(--a)}
 .trig-l{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -1199,7 +1203,7 @@ html[data-motion=off] #bg{transition:none}
 .ts-orb .tg-l{flex-wrap:nowrap}
 .ts-orb .tg-row>.tg{min-width:min-content}
 .ts-orb .tg-row.stack .cat-c em{display:block;margin:0!important}.ts-orb .tg-row.stack .cat-c{line-height:1.2}
-.ts-orb .tg-row.wrap .tg-l{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;column-gap:34px;row-gap:14px}
+.ts-orb .tg-row.wrap .tg-l{display:grid;grid-template-columns:repeat(var(--cols,2),auto);justify-content:space-evenly;column-gap:22px;row-gap:14px}
 /* desempenho: o vidro fosco só fica em barra, menu e janelas; cartões que rolam e deslizam usam vidro sem borrão (borrão em movimento é o que mais pesa no celular) */
 #app *,.tab-ghost *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #app,.tab-ghost{--glass:rgba(20,23,30,.66)}
@@ -1219,7 +1223,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=23;window.WEB_DATE="2026-11-29T12:11:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=24;window.WEB_DATE="2026-11-29T12:24:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -2870,7 +2874,10 @@ function autoTrig(g,q){if(!g.kind||g.kind==="stat"||!(g.src==="count"||g.src==="
   const ks=[];cs.forEach(c=>c.opts.forEach(o=>{if(fit(c,o))ks.push(optKey(c,o));}));return ks.length?ks:null;}
 function ensureTrig(){if(!S)return;let ch=false;S.quests.forEach(q=>q.goals.forEach(g=>{if(g.trig!==undefined||!(g.src==="count"||g.src==="sum"))return;g.trig=autoTrig(g,q);ch=true;}));if(ch)saveState();}
 function trigPicker(g,sel){const cs=cats().filter(c=>c.opts.some(o=>optKind(c,o)!=="stat")&&(!c.off||c.opts.some(o=>sel.includes(optKey(c,o)))));
-  return `<div class="trigp">${cs.map(c=>{const a=AREAS[c.area]||AREAS.body;return `<div class="trig-c" style="--a:${a.color}"><div class="trig-h">${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></div><div class="trig-l">${c.opts.filter(o=>optKind(c,o)!=="stat").map(o=>`<button type="button" class="trig" data-trig="${esc(optKey(c,o))}" aria-pressed="${sel.includes(optKey(c,o))}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span></button>`).join("")}</div></div>`;}).join("")}</div>`;}
+  const ord=areaKeys(true),grp=[];cs.forEach(c=>{let G=grp.find(x=>x.k===c.area);if(!G)grp.push(G={k:c.area,cs:[]});G.cs.push(c);});
+  grp.sort((x,y)=>{const i=ord.indexOf(x.k),j=ord.indexOf(y.k);return (i<0?99:i)-(j<0?99:j);});
+  const one=c=>{const a=AREAS[c.area]||AREAS.body;return `<div class="trig-c" style="--a:${a.color}"><div class="trig-h">${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></div><div class="trig-l">${c.opts.filter(o=>optKind(c,o)!=="stat").map(o=>`<button type="button" class="trig" data-trig="${esc(optKey(c,o))}" aria-pressed="${sel.includes(optKey(c,o))}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span></button>`).join("")}</div></div>`;};
+  return `<div class="trigp">${grp.map(G=>{const a=AREAS[G.k]||AREAS.body;return `<div class="trig-q" style="--a:${a.color}"><div class="trig-qh"><i></i><span>${esc(a.name||"")}</span></div>${G.cs.map(one).join("")}</div>`;}).join("")}</div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-trig]");if(!b)return;e.stopPropagation();b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));b.dispatchEvent(new Event("trig",{bubbles:true}));},true);
 function readTrig(root){return [...root.querySelectorAll("[data-trig][aria-pressed=true]")].map(b=>b.dataset.trig);}
 /* Task → Bolha: cada task aponta para uma bolha (g.cat); o anel mostra só as tasks dela, num ciclo só */
@@ -2928,12 +2935,12 @@ function catHTML(c){const a=AREAS[c.area]||AREAS.body;const rs=ringsOf(c);const 
 let ORBSZ=0;function fitTrack(){fitOrbs();animRings();}
 // Tamanho das bolhas por linha: linhas com poucas bolhas ficam grandes; a linha cheia diminui só ela, até caber com folga.
 // Depois ajusta tudo para ocupar a altura livre da tela, sem passar do menu.
-let ORBR=[],ORBW=[],ORBK="";
+let ORBR=[],ORBW=[],ORBC=[],ORBK="";
 function fitOrbs(){const t=tab==="track"?app.querySelector(".track"):document.querySelector(".tab-ghost .track");if(!t)return;const z=parseFloat(document.documentElement.style.zoom||1)||1;const nv=document.querySelector(".nav").getBoundingClientRect();const r=t.getBoundingClientRect();
   const h=(nv.top-r.top)/z-16,W=t.clientWidth,rows=[...t.querySelectorAll(".tg-row")];
   const set=(x,v)=>{x.style.setProperty("--orb",v+"px");x.classList.toggle("tight",v<64);x.dataset.o=v;};
-  const key=W+"|"+Math.round(h)+"|"+z+"|"+rows.map(x=>x.dataset.n+":"+x.children.length+":"+x.textContent.length).join(",");
-  if(key===ORBK&&ORBR.length===rows.length){t.style.setProperty("--orb",ORBSZ+"px");t.classList.toggle("tight",ORBSZ<64);rows.forEach((x,i)=>{x.classList.remove("wrap","stack");if(ORBW[i])x.classList.add(ORBW[i]);set(x,ORBR[i]);});return;}
+  const key=W+"|"+Math.round(h)+"|"+z+"|"+JSON.stringify(S.orbSz||{})+"|"+rows.map(x=>x.dataset.n+":"+x.children.length+":"+x.textContent.length).join(",");
+  if(key===ORBK&&ORBR.length===rows.length){t.style.setProperty("--orb",ORBSZ+"px");t.classList.toggle("tight",ORBSZ<64);rows.forEach((x,i)=>{x.classList.remove("wrap","stack");x.style.removeProperty("--cols");if(ORBW[i])x.classList.add(ORBW[i]);if(ORBC[i])x.style.setProperty("--cols",ORBC[i]);set(x,ORBR[i]);});return;}
   const nR=Math.max(1,rows.length),mr=Math.max(1,...[...t.querySelectorAll(".cat-cs")].map(x=>x.children.length));
   let o=Math.max(44,Math.floor(Math.min((h-64-nR*(62+(t.querySelector(".cat-cy")?14:0)+(mr-1)*15)-24)/nR,104)));
   const wl=x=>Math.floor((W-2*22)/Math.max(2.4,+x.dataset.n+(x.children.length-1)*.6)-14);
@@ -2946,7 +2953,12 @@ function fitOrbs(){const t=tab==="track"?app.querySelector(".track"):document.qu
   const fitsV=()=>{const cs=t.querySelectorAll("[data-cat]");const last=cs[cs.length-1];return !last||last.getBoundingClientRect().bottom<=nv.top-4;};
   const run=(w,o)=>{WR=w;apply(o);for(let i=0;i<16&&!fitsV()&&o>40;i++){o-=4;apply(o);}for(let i=0;i<8&&o<104&&fitsV();i++){apply(o+4);if(fitsV())o+=4;else{apply(o);break;}}return o;};
   const o0=o,oA=run(false,o0);let o1=oA;if(rows.some(x=>x.classList.contains("stack")||(+x.dataset.n>=4&&+x.dataset.o<oA*.8))){const oB=run(true,o0);if(fitsV()&&oB>=oA&&rows.some(x=>x.classList.contains("wrap")))o1=oB;else o1=run(false,o0);}o=o1;
-  ORBSZ=o;ORBR=rows.map(x=>+x.dataset.o);ORBW=rows.map(x=>x.classList.contains("wrap")?"wrap":x.classList.contains("stack")?"stack":"");ORBK=key;}
+  const SZ=S.orbSz||{},fitC=c=>Math.floor((W-12-(c-1)*22)/c-14);
+  rows.forEach(x=>{const sz=+SZ[x.dataset.k]||0;if(!sz)return;const n=+x.dataset.n;let v=Math.round(Math.max(36,Math.min(150,(+x.dataset.o)*Math.pow(sz>0?1.25:.85,Math.abs(sz)))));
+    x.classList.remove("wrap","stack");x.style.removeProperty("--cols");let c=n;while(c>1&&fitC(c)<v)c--;
+    if(c<n){const r=Math.ceil(n/c);c=Math.ceil(n/r);x.classList.add("wrap");x.style.setProperty("--cols",c);if(sz>0)v=Math.max(v,Math.round(o*.8));}
+    v=Math.max(36,Math.min(v,fitC(c)));set(x,v);for(let i=0;i<14&&v>36&&rowBad(x);i++){v-=4;set(x,v);}if(rowBad(x))x.classList.add("stack");});
+  ORBSZ=o;ORBC=rows.map(x=>x.style.getPropertyValue("--cols")||"");ORBR=rows.map(x=>+x.dataset.o);ORBW=rows.map(x=>x.classList.contains("wrap")?"wrap":x.classList.contains("stack")?"stack":"");ORBK=key;}
 window.addEventListener("resize",()=>{if(tab==="track")fitTrack();});
 try{const rf=()=>{if(tab==="track")fitOrbs();else ORBSZ=0;};document.fonts.ready.then(rf);document.fonts.addEventListener("loadingdone",rf);}catch(e){}
 function trackHTML(){setTimeout(fitTrack,0);const by={};cats().filter(c=>!c.off&&c.opts.length&&!(AREAS[c.area]||{}).off).forEach(c=>{(by[c.area]=by[c.area]||[]).push(c);});
@@ -2955,9 +2967,9 @@ function trackHTML(){setTimeout(fitTrack,0);const by={};cats().filter(c=>!c.off&
   const order=areaKeys().filter(k=>by[k]);
   const ts="orb",rs=brl(allLogs().filter(l=>l.kind==="dinheiro").reduce((x,l)=>x+(+l.value||0),0));
   // com mais de 3 quests, quests de poucas bolhas dividem a mesma linha (até 3 bolhas por linha)
-  const packs=[];order.forEach(k=>{const n=by[k].length,L=packs[packs.length-1];if(order.length>3&&L&&L.n+n<=3){L.ks.push(k);L.n+=n;}else packs.push({ks:[k],n});});
+  const SZ=S.orbSz||{};const packs=[];order.forEach(k=>{const n=by[k].length,L=packs[packs.length-1];if(order.length>3&&L&&!L.fix&&!SZ[k]&&L.n+n<=3){L.ks.push(k);L.n+=n;}else packs.push({ks:[k],n,fix:!!SZ[k]});});
   const sec=k=>{const a=AREAS[k];return `<section class="tg" style="--a:${a.color}"><h3 class="tg-h"><button class="tg-b" data-qsum="${esc(k)}" aria-label="Resumo de ${esc(a.name)}">${esc(a.name)}</button></h3><div class="tg-l n${by[k].length}">${by[k].map(catHTML).join("")}</div></section>`;};
-  const rows=packs.map((r,i)=>{const v=ORBR.length===packs.length?ORBR[i]:0;return `<div class="tg-row${v&&v<64?" tight":""}${v&&ORBW[i]?" "+ORBW[i]:""}" data-n="${r.n}"${v?` style="--orb:${v}px" data-o="${v}"`:""}>${r.ks.map(sec).join("")}</div>`;}).join("");
+  const rows=packs.map((r,i)=>{const v=ORBR.length===packs.length?ORBR[i]:0;return `<div class="tg-row${v&&v<64?" tight":""}${v&&ORBW[i]?" "+ORBW[i]:""}" data-n="${r.n}" data-k="${esc(r.ks.length===1?r.ks[0]:"")}"${v?` style="--orb:${v}px${ORBC[i]?`;--cols:${ORBC[i]}`:""}" data-o="${v}"`:""}>${r.ks.map(sec).join("")}</div>`;}).join("");
   return `<div class="track ts-${ts}${ORBSZ&&ORBSZ<64?" tight":""}"${ORBSZ?` style="--orb:${ORBSZ}px"`:""}>
     <div class="track-h"><div><div class="track-d">${esc(new Date().toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"}).replace(/\./g,""))}</div><div class="track-s"><b class="num">${tl.length}</b> ${tl.length===1?"registro":"registros"} · <b class="num">+${fxp(xp)}</b> XP hoje</div>${(()=>{const pl=SUGS?pendingLinks():[];return pl.length?`<button class="track-bn" data-sugopen="${esc(pl[0].k.id)}">${IC.zap}<span>Bônus: ${pl.map(p=>`${esc((linkOpt(p.k)[1]||{}).l||"")} <b>+${fxp(p.k.xp)}</b>`).join(" · ")}</span></button>`:"";})()}</div>
 <div class="track-a"><button class="link" data-full>+ Registro</button><button class="link" data-torg>Organizar</button></div></div>
@@ -3152,14 +3164,16 @@ function questSum(k,refresh){const q=mainOf(k);if(!q)return;SHREF=!!refresh;cons
       const g=e.target.closest("[data-open]");if(g&&!b){const [qi,gi]=g.dataset.open.split("|");goalDetail(qi,gi);}});});}
 /* organizar o Tracking */
 function orgSheet(refresh){const ks=areaKeys();
-  openSheet(`<h2>Organizar o Tracking</h2><p class="hint">As setas mudam a ordem das quests e das bolhas. O olho mostra ou esconde a bolha.</p>
+  openSheet(`<h2>Organizar o Tracking</h2><p class="hint">As setas mudam a ordem das quests e das bolhas. O olho mostra ou esconde a bolha. Em Tamanho, o + aumenta as bolhas da quest e elas descem para outra linha quando não cabem; a tela rola se precisar.</p>
     ${ks.map((k,i)=>{const a=AREAS[k],q=mainOf(k),cs=cats().filter(c=>c.area===k);
       return `<div class="org" style="--a:${a.color}"><div class="org-h"><span class="qicon">${IC[areaIcon(k)]}</span><b>${esc(a.name)}</b><span class="org-b"><button class="btn sm ghost" data-oa="${k}|-1" aria-label="Subir quest" ${i?"":"disabled"}>↑</button><button class="btn sm ghost" data-oa="${k}|1" aria-label="Descer quest" ${i<ks.length-1?"":"disabled"}>↓</button><button class="btn sm ghost" data-oq="${q?q.id:""}" aria-label="Editar quest">✎</button></span></div>
+        ${(()=>{const z=+((S.orbSz||{})[k])||0;return `<div class="org-sz"><span>Tamanho</span><span class="org-szc"><button class="btn sm ghost" data-osz="${k}|-1" aria-label="Diminuir bolhas de ${esc(a.name)}" ${z<=-2?"disabled":""}>−</button><b>${z?(z>0?"+":"−")+Math.abs(z):"Auto"}</b><button class="btn sm ghost" data-osz="${k}|1" aria-label="Aumentar bolhas de ${esc(a.name)}" ${z>=3?"disabled":""}>+</button></span></div>`;})()}
         ${cs.map((c,j)=>`<div class="org-r${c.off?" off":""}"><span class="org-i">${IC[c.icon]||IC.star}</span><span class="org-n">${esc(c.name)}${c.opts.length?"":" <small>sem opções</small>"}</span><span class="org-b"><button class="btn sm ghost" data-oc="${esc(c.id)}|-1" aria-label="Subir bolha" ${j?"":"disabled"}>↑</button><button class="btn sm ghost" data-oc="${esc(c.id)}|1" aria-label="Descer bolha" ${j<cs.length-1?"":"disabled"}>↓</button><button class="btn sm ghost" data-ov="${esc(c.id)}" aria-label="${c.off?"Mostrar":"Esconder"} bolha">${c.off?"○":"●"}</button><button class="btn sm ghost" data-oe="${esc(c.id)}" aria-label="Editar bolha">✎</button></span></div>`).join("")}</div>`;}).join("")}
     <div class="actions" style="justify-content:space-between"><button class="btn ghost" data-onq>+ Nova quest</button><button class="btn gold" data-cancel>Pronto</button></div>`,sh=>{
     sh.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
       if(d.oa){const [k,dir]=d.oa.split("|");const o=areaKeys(),i=o.indexOf(k),j=i+(+dir);if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];S.areaOrder=o.concat((S.areaOrder||[]).filter(x=>!o.includes(x)));saveState();render();orgSheet(true);return;}
       if(d.oc){const [id,dir]=d.oc.split("|");const all=ownCats(),c=all.find(x=>x.id===id);if(!c)return;const sib=all.filter(x=>x.area===c.area),i=sib.indexOf(c),o=sib[i+(+dir)];if(!o)return;const ai=all.indexOf(c),bi=all.indexOf(o);[all[ai],all[bi]]=[all[bi],all[ai]];saveState();render();orgSheet(true);return;}
+      if(d.osz){const [k,dir]=d.osz.split("|");const m=Object.assign({},S.orbSz);const z=Math.max(-2,Math.min(3,(+m[k]||0)+(+dir)));if(z)m[k]=z;else delete m[k];S.orbSz=m;ORBK="";saveState();if(tab==="track")render();orgSheet(true);return;}
       if(d.ov){const c=ownCats().find(x=>x.id===d.ov);if(c){c.off=!c.off;saveState();syncAreas();render();orgSheet(true);}return;}
       if(d.oe){catEdit(d.oe);return;}
       if(d.oq){questEdit(d.oq);return;}
