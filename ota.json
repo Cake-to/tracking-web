@@ -1,12 +1,12 @@
 {
-  "build": 28,
+  "build": 29,
   "minNative": 6,
-  "label": "versão 28",
-  "date": "2026-11-29T18:58:22.854Z",
+  "label": "versão 29",
+  "date": "2026-12-01T11:43:41.575Z",
   "files": [
     {
       "p": "index.html",
-      "h": "516a2488ce742528bd6d1b18cdf88700717913842df4c2297ff6b2fad0aefc35"
+      "h": "767b19ac2d0d556baa0abf88d6300b7b0295531eaad55dcd22e9f33e9b4b8d58"
     },
     {
       "p": "manifest.webmanifest",

@@ -1265,7 +1265,7 @@ html[data-motion=off] #bg{transition:none}
 .tot-rec{font-style:normal;font-family:var(--f-display);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .tot-v{display:flex;flex-direction:column;align-items:flex-end;text-align:right}.tot-v b{font-family:var(--f-display);font-size:15px;color:var(--a)}.tot-v small{font-size:11px;color:var(--muted)}
 .rad-lb{display:flex;flex-direction:column;align-items:center;gap:2px}.rad-o.up .rad-lb{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:110px;flex-direction:column}
-.rad-cy,.k-cy{display:flex;flex-direction:column;align-items:center;gap:1px}.cy-r{quotes:none;display:block;white-space:nowrap}.cy-r::before,.cy-r::after{content:none}.rad-cy em,.k-cy em{font-style:normal}.rad-cy strong,.k-cy strong{font-weight:700;letter-spacing:.02em;color:var(--fg)}
+.rad-cy,.k-cy{display:flex;flex-direction:column;align-items:center;gap:1px}.cy-r{quotes:none;display:block;white-space:nowrap}.cy-r::before,.cy-r::after{content:none}.rad-cy em,.k-cy em{font-style:normal}.rad-cy strong,.k-cy strong{font-weight:700;letter-spacing:.04em;font-size:11px;color:var(--fg)}
 .rad-cy,.k-cy{font-family:var(--f-display);font-weight:700;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.1;text-align:center;color:color-mix(in srgb,var(--a) 70%,var(--fg));text-shadow:0 1px 4px #000;max-width:92px}.k-cy{text-shadow:none;margin-top:-2px}
 </style>
 
@@ -1283,7 +1283,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=28;window.WEB_DATE="2026-11-29T15:58:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=29;window.WEB_DATE="2026-12-01T08:43:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3038,20 +3038,15 @@ function askValue(c,o){const u=optUnit(c,o),money=u==="R$",mins=u==="min";const 
 let RAD=null;
 /* botão completo: todas as tasks ativas que contam este botão já fecharam o ciclo atual */
 /* contagem do botão por ciclo: a parte deste botão nas tasks que ele conta. Somando os botões da bolha dá a contagem da bolha. */
-function catAlloc(c){const ORD=["day","week","month","year","all"],A={};c.opts.forEach(o=>A[o.id]={});
-  S.quests.forEach(q=>{if(q.archived||q.status!=="active"||q.type!=="main")return;q.goals.forEach(g=>{if(g.off||!(g.src==="count"||g.src==="sum")||!Array.isArray(g.trig))return;
-    const os=c.opts.filter(o=>g.trig.includes(optKey(c,o)));if(!os.length)return;const from=periodStart(g.period,g.since),m=goalMatches(g),t=+g.target||0;let left=t;
-    const u=g.src==="count"?"x":(g.unit||""),gk=g.period+"|"+u;
-    const gl=allLogs().filter(l=>new Date(l.t).getTime()>=from&&m(l)),own=l=>{if(l.cat===c.id&&os.some(o=>o.id===l.opt))return l.opt;if(l.cat&&l.cat!==c.id)return null;const o=os.find(o=>optKind(c,o)===l.kind&&(!o.sub||!l.sub||o.sub===l.sub));return o?o.id:null;};
-    os.forEach(o=>{const ls=gl.filter(l=>own(l)===o.id);const raw=g.src==="count"?ls.length:ls.reduce((x,l)=>x+(+l.value||0),0);
-      const v=Math.max(0,Math.min(raw,left));left-=v; // a meta da task é dividida entre os botões, sem passar do alvo (igual à bolha)
-      const r=A[o.id][gk]||(A[o.id][gk]={per:g.period,u,cur:0,target:0});r.cur+=v;r.target+=t;});});});
-  return A;}
-function optRows(c,o){const ORD=["day","week","month","year","all"];return Object.values(catAlloc(c)[o.id]||{}).sort((a,b)=>ORD.indexOf(a.per)-ORD.indexOf(b.per));}
-function optRowTxt(r){const f=v=>r.u==="min"?(v>=60?String(+(v/60).toFixed(1)).replace(".",",")+"h":Math.round(v)+"m"):r.u==="R$"?(v>=1000?String(+(v/1000).toFixed(1)).replace(".",",")+"k":String(Math.round(v))):fmtNum(v,0);return [CYL[r.per]||r.per,(r.u==="R$"?"R$ ":"")+f(r.cur)+"/"+f(r.target)];}
-function optCyc(c,o){return optRows(c,o).map(r=>optRowTxt(r).join(" ")).join(" · ");}
-function optCntHTML(c,o,cls){const rs=optRows(c,o);if(!rs.length)return "";return `<small class="${cls}">${rs.map(r=>{const [l,n]=optRowTxt(r);return `<q class="cy-r"><em>${esc(l)}</em> <strong class="num">${esc(n)}</strong></q>`;}).join("")}</small>`;}
-function optDone(c,o){const k=optKey(c,o);let n=0;for(const q of S.quests){if(q.archived||q.status==="done")continue;for(const g of q.goals){if(g.off||!(g.src==="count"||g.src==="sum")||!Array.isArray(g.trig)||!g.trig.includes(k))continue;n++;let d=false;try{d=goalProgress(g).done;}catch(e){}if(!d)return false;}}return n>0;}
+function optGoals(c,o){const k=optKey(c,o),r=[];S.quests.forEach(q=>{if(q.archived||q.status!=="active"||q.type!=="main")return;q.goals.forEach(g=>{if(!g.off&&(g.src==="count"||g.src==="sum")&&Array.isArray(g.trig)&&g.trig.includes(k))r.push(g);});});return r;}
+// Contagem do botão: soma de todas as tasks ligadas a ele (diárias + semanais...). O progresso é o da task inteira,
+// então botões que contam para a mesma task (ex.: treino leve e pesado) andam juntos — igual ao anel e à lista de tasks.
+function optTotal(c,o){const gs=optGoals(c,o);if(!gs.length)return null;const us=new Set(gs.map(g=>g.src==="count"?"x":(g.unit||"")));
+  if(us.size>1){const d=gs.filter(g=>{try{return goalProgress(g).done;}catch(e){return false;}}).length;return {u:"x",cur:d,target:gs.length};}
+  let cur=0,target=0;gs.forEach(g=>{let p={cur:0};try{p=goalProgress(g);}catch(e){}const t=+g.target||0;cur+=Math.max(0,Math.min(+p.cur||0,t));target+=t;});return {u:[...us][0],cur,target};}
+function optTotTxt(r){const f=v=>r.u==="min"?(v>=60?String(+(v/60).toFixed(1)).replace(".",",")+"h":Math.round(v)+"m"):r.u==="R$"?(v>=1000?String(+(v/1000).toFixed(1)).replace(".",",")+"k":String(Math.round(v))):fmtNum(v,0);return (r.u==="R$"?"R$ ":"")+f(r.cur)+"/"+f(r.target);}
+function optCntHTML(c,o,cls){const r=optTotal(c,o);if(!r)return "";return `<small class="${cls}"><q class="cy-r"><strong class="num">${esc(optTotTxt(r))}</strong></q></small>`;}
+function optDone(c,o){const gs=optGoals(c,o);return gs.length>0&&gs.every(g=>{try{return goalProgress(g).done;}catch(e){return false;}});}
 function radOpen(c,x,y){const el=document.createElement("div");el.className="radial";document.body.appendChild(el);
   const br=el.getBoundingClientRect(),W=el.offsetWidth||innerWidth,H=el.offsetHeight||innerHeight,k=W/(br.width||W);const z={k,l:br.left,t:br.top};x=(x-br.left)*k;y=(y-br.top)*k;
   const n=c.opts.length,R=Math.max(70,Math.min(118,Math.max(96,n*24),(W-100)/2));const CY=c.opts.map(o=>optCntHTML(c,o,"rad-cy"));
