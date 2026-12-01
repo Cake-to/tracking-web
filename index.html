@@ -1283,7 +1283,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=29;window.WEB_DATE="2026-12-01T08:43:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=30;window.WEB_DATE="2026-12-01T09:25:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -2593,6 +2593,7 @@ function logHTML(){
     return `<details class="day dd" ${i<2?"open":""}><summary><span>${esc(label)}</span><span class="dd-n num">${arr.length} ${arr.length===1?"registro":"registros"} · ${fxp(arr.reduce((a,l)=>a+lxp(l),0))} XP</span></summary><div class="day-l">${arr.map(logRow).join("")}</div></details>`;}).join("");
 }
 function logDesc(l){
+  if(l.cat&&l.opt&&l.kind!=="stat"){const [c,o]=findOpt(l.cat+":"+l.opt);if(c&&o){const v=l.kind==="dinheiro"?brl(Math.abs(+l.value||0)):l.kind==="estudo"&&+l.value?fmtVal(l.value,"min"):l.minutes?l.minutes+" min":(+l.value&&optMode(o)!=="one"?fmtNum(l.value):"");return [o.l,[c.name,v].filter(Boolean).join(" · ")];}} // nome do botão e da bolha de hoje
   const K=KINDS[l.kind]||{label:l.kind};const sub=(K.subs&&l.sub?K.subs[l.sub]:"")||l.label||"";
   if(l.kind==="stat"){const st=S.stats.find(s=>s.id===l.statId);return [st?st.name:"Stat",`${fmtNum(l.value)} ${st?st.unit:""}`];}
   if(l.kind==="dinheiro")return [sub||"Dinheiro",brl(Math.abs(l.value))];
@@ -2601,8 +2602,8 @@ function logDesc(l){
   return [K.label+(sub?" · "+sub:""),""];
 }
 function logRow(l){const [t,s]=logDesc(l);const a=AREAS[l.area]||AREAS.body;const K=KINDS[l.kind]||{icon:"star"};
-  return `<div class="log" style="--a:${a.color}"><div class="qicon">${l.kind==="treino"&&l.sub==="cardio"?IC.run:l.kind==="familia"&&l.sub==="casal"?IC.heart:IC[K.icon]}</div><div class="d"><b>${esc(t)}</b><span>${esc([s,l.note,new Date(l.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})].filter(Boolean).join(" · "))}</span></div>
-  <span class="x">${lxp(l)?"+"+fxp(lxp(l)):"·"}</span><button class="btn sm danger" data-dellog="${l.id}" aria-label="Apagar registro">${armed==="l"+l.id?"Confirmar?":"✕"}</button></div>`;}
+  return `<div class="log" style="--a:${a.color}"><div class="qicon">${(()=>{const [,o]=l.cat&&l.opt?findOpt(l.cat+":"+l.opt):[];return o&&IC[o.ic]?IC[o.ic]:l.kind==="treino"&&l.sub==="cardio"?IC.run:l.kind==="familia"&&l.sub==="casal"?IC.heart:IC[K.icon]||IC.star;})()}</div><div class="d"><b>${esc(t)}</b><span>${esc([s,l.note,new Date(l.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})].filter(Boolean).join(" · "))}</span></div>
+  <span class="x">${lxp(l)?"+"+fxp(lxp(l))+" XP":"·"}</span><button class="btn sm danger" data-dellog="${l.id}" aria-label="Apagar registro">${armed==="l"+l.id?"Confirmar?":"✕"}</button></div>`;}
 function moreHTML(){
   return `<div class="hero"><h1>Ajustes</h1></div>
   <div class="setg"><h2 class="setg-h">Perfil</h2><div class="setg-l">
@@ -3095,7 +3096,7 @@ function vib(ms){try{if(navigator.userActivation&&!navigator.userActivation.hasB
 })();
 /* toque: detalhes da categoria (tasks ligadas, registrar, últimos registros) */
 let CATOPEN=null;
-function catLogs(c){const ks=new Set(c.opts.map(o=>optKind(c,o)));return allLogs().filter(l=>ks.has(l.kind)).sort((a,b)=>a.t<b.t?1:-1);}
+function catLogs(c){const ks=new Set(c.opts.map(o=>optKind(c,o)));return allLogs().filter(l=>l.cat?l.cat===c.id:ks.has(l.kind)).sort((a,b)=>a.t<b.t?1:-1);} // registro novo: pela bolha onde foi feito; antigo: pelo tipo
 function catSheet(c,refresh){SHREF=!!refresh;CATOPEN=c.id;const a=AREAS[c.area]||AREAS.body;const ks=new Set(c.opts.map(o=>optKind(c,o)).filter(k=>k!=="stat"));
   const goals=linkedGoals(c);
   const ls=catLogs(c).slice(0,6);
