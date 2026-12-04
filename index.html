@@ -1283,7 +1283,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=32;window.WEB_DATE="2026-12-04T09:48:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=33;window.WEB_DATE="2026-12-04T10:17:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3428,6 +3428,7 @@ function notifInner(){const now=Date.now();const tp=taskPlan(now,now+864e5),gp=g
   return `${perm}<details class="dd acc" data-nk="wake"><summary><span>Acordar e dormir</span><span class="dd-n">${esc(wk.w)} · ${esc(wk.b)}</span></summary><section class="sec">
     <div class="row2"><div class="field" style="min-width:0"><label for="wk-w">Acordo às</label><input id="wk-w" type="time" style="width:100%;min-width:0;box-sizing:border-box" data-wake="w" value="${esc(wk.w)}"></div><div class="field" style="min-width:0"><label for="wk-b">Durmo às</label><input id="wk-b" type="time" style="width:100%;min-width:0;box-sizing:border-box" data-wake="b" value="${esc(wk.b)}"></div></div>
     <p class="hint">Os lembretes automáticos das tasks se espalham dentro dessa janela. Ex.: água 8x por dia vira um aviso a cada ~2 h; escovar os dentes fica depois de acordar, no almoço e 1 h antes de dormir.</p></section></details>
+  <div class="log"><div class="d"><b>Testar lembrete</b><span>Chega em 5 s, com Fiz e Não fiz</span></div><button class="btn sm gold" data-remtest>Testar agora</button></div>
   <details class="dd acc" data-nk="next" open><summary><span>Próximas 24 horas</span><span class="dd-n">${next.length?next.length+(next.length===1?" aviso":" avisos"):"nada agendado"}</span></summary><section class="sec nnext">
     ${next.length?next.slice(0,14).map(x=>`<div class="log nx"${x.go?" "+x.go+' role="button" tabindex="0"':""}><span class="nx-t num">${esc(nWhen(x.at))}</span><div class="d"><b>${esc(x.n)}</b><span>${esc(x.s)}</span></div>${x.go?`<span class="nx-go" aria-hidden="true">›</span>`:""}</div>`).join("")+(next.length>14?`<p class="hint">e mais ${next.length-14}</p>`:""):`<p class="hint">Nenhum aviso nas próximas 24 horas.</p>`}
     <p class="hint">${sm.on?"Os lembretes inteligentes não entram na lista: só chegam se você estiver ficando para trás.":"Toque num lembrete de task para abrir a task."}</p></section></details>
@@ -3446,7 +3447,8 @@ function notifHTML(){return `<div class="setg" id="nset"><h2 class="setg-h">Noti
 function nRefresh(){const box=document.querySelector("#nset .setg-l");if(!box){render();return;}const open=new Set([...box.querySelectorAll("details[data-nk]")].filter(x=>x.open).map(x=>x.dataset.nk));const smOpen=[...box.querySelectorAll("details")].some(x=>!x.dataset.nk&&x.open);
   box.innerHTML=notifInner();box.querySelectorAll("details").forEach(x=>{x.open=x.dataset.nk?open.has(x.dataset.nk):smOpen;});}
 function nSave(ask){saveState();nRefresh();if(ask){askNotify();if(IS_NATIVE())nativeSchedule(true);}}
-document.addEventListener("click",e=>{if(!S)return;const b=e.target.closest&&e.target.closest("[data-ntog],[data-quiettog],[data-nrem]");if(!b)return;e.stopPropagation();
+document.addEventListener("click",e=>{if(!S)return;const b=e.target.closest&&e.target.closest("[data-ntog],[data-quiettog],[data-nrem],[data-remtest]");if(!b)return;e.stopPropagation();
+  if("remtest" in b.dataset){remTest();return;}
   if(b.dataset.ntog){const k=b.dataset.ntog,c=ncfg(k);S.notif=Object.assign({},S.notif,{[k]:Object.assign({},(S.notif||{})[k],{on:!c.on})});nSave(!c.on);toast(`${esc(c.n)} ${!c.on?"ligado":"desligado"}`);return;}
   if("quiettog" in b.dataset){const q=quietCfg();S.quiet=Object.assign({},S.quiet,{on:!q.on});nSave(false);return;}
   if(b.dataset.nrem){const [qi,gi]=b.dataset.nrem.split("|");goalDetail(qi,gi);REMOPEN=true;drawDetail();}},true);
@@ -3547,6 +3549,16 @@ function cycleEnd(p){const n=new Date();if(p==="day")return new Date(n.getFullYe
   if(p==="month")return new Date(n.getFullYear(),n.getMonth()+1,1).getTime();if(p==="year")return new Date(n.getFullYear()+1,0,1).getTime();return 0;}
 function remNative(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.name==="TrackingWidget");return !!(h&&h.methods.some(m=>m.name==="reminders"));}catch(e){return false;}}
 let RSIG="";
+// "Testar agora": manda um aviso de verdade em 5 s, de uma task que ainda falta, com os botões Fiz / Não fiz.
+async function remTest(){const P=window.Capacitor&&window.Capacitor.Plugins,LN=P&&P.LocalNotifications,W=WPL();
+  if(!IS_NATIVE()||!W||!remNative()){toast("O teste com Fiz / Não fiz precisa do app instalado (APK 1.0.12 ou mais novo).");return;}
+  try{let pm=await LN.checkPermissions();if(pm.display!=="granted")pm=await LN.requestPermissions();if(pm.display!=="granted"){toast("As notificações estão bloqueadas para o Tracking. Libere em Configurações do Android → Apps → Tracking → Notificações.");return;}}catch(e){}
+  let qg=null;liveQuests().some(q=>q.goals.some(g=>{if(remOk(g)&&remActs(g).length){let d=false;try{d=goalProgress(g).done;}catch(e){}if(!d){qg=[q,g];return true;}}return false;}));
+  if(!qg)liveQuests().some(q=>q.goals.some(g=>{if(remOk(g)&&remActs(g).length){qg=[q,g];return true;}return false;}));
+  if(!qg){toast("Nenhuma task com botão para testar.");return;}const [q,g]=qg,now=Date.now();
+  const base=taskPlan(now+30000,now+8*864e5).slice(0,299).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
+  base.unshift({id:1999,at:now+5000,title:gName(g),body:"Teste · toque em Fiz para registrar de verdade",q:q.id,g:g.id,left:1,cs:now,keys:[],acts:remActs(g),color:cssCol((AREAS[q.area]||AREAS.body).color)});
+  try{await W.reminders({list:JSON.stringify(base),snd:!(S.fxSound===false)});RSIG="";toast("Teste enviado: o aviso chega em 5 segundos. Pode bloquear a tela.");}catch(e){toast("Não consegui agendar o teste.");}}
 function remPush(force){const W=WPL();if(!W||!S||!remNative())return;const now=Date.now();
   const list=taskPlan(now+30000,now+8*864e5).slice(0,300).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
   const snd=!(S.fxSound===false),sig=JSON.stringify(list)+snd;if(sig===RSIG&&!force)return;W.reminders({list:JSON.stringify(list),snd}).then(()=>{RSIG=sig;}).catch(()=>{});}
