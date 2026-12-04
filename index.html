@@ -1283,7 +1283,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=31;window.WEB_DATE="2026-12-04T08:27:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=32;window.WEB_DATE="2026-12-04T09:48:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3549,7 +3549,7 @@ function remNative(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.
 let RSIG="";
 function remPush(force){const W=WPL();if(!W||!S||!remNative())return;const now=Date.now();
   const list=taskPlan(now+30000,now+8*864e5).slice(0,300).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
-  const sig=JSON.stringify(list);if(sig===RSIG&&!force)return;W.reminders({list:sig}).then(()=>{RSIG=sig;}).catch(()=>{});}
+  const snd=!(S.fxSound===false),sig=JSON.stringify(list)+snd;if(sig===RSIG&&!force)return;W.reminders({list:JSON.stringify(list),snd}).then(()=>{RSIG=sig;}).catch(()=>{});}
 function nativePlan(){const now=Date.now();if(!S)return [];
   const out=remNative()?[]:taskPlan(now+30000,now+15*864e5);
   const mk=(n,id)=>({id,title:n.title,body:n.body,schedule:{at:new Date(n.at),allowWhileIdle:true},smallIcon:"ic_stat_tracking",iconColor:"#f0c24b",extra:n.extra||{go:"track"}});
