@@ -1283,7 +1283,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=30;window.WEB_DATE="2026-12-01T09:25:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=31;window.WEB_DATE="2026-12-04T08:27:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -1912,7 +1912,7 @@ function render(){GV++;GC={};setTimeout(ghostPrep,0);
     if(!Array.isArray(S.links)){const off=S.linksOff||[];S.links=[];LINKS.forEach(k=>{const from=[];cs.forEach(c=>c.opts.forEach(o=>{if(optKind(c,o)===k.from.kind&&(!k.from.subs||k.from.subs.includes(o.sub)))from.push(optKey(c,o));}));
       const to=k.to.cat+":"+k.to.opt;if(from.length&&findOpt(to)[1])S.links.push({id:k.id,from,to,min:k.min,xp:k.xp,t:k.t,on:!off.includes(k.id)});});}
     S.v=18;saveState();}
-  syncAreas();ensureCats();ensureTrig();applyNext();tagLogs();freezeDays();
+  syncAreas();ensureCats();ensureTrig();ensureRemind();applyNext();tagLogs();freezeDays();
   const ti=document.getElementById("topinfo");if(ti&&mode!=="loading"){const th=topHTML();if(ti._h!==th){ti._h=th;ti.innerHTML=th;}}
   document.querySelectorAll(".nav .tab").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));
   if(mode==="loading"){return;}
@@ -2408,6 +2408,36 @@ const DAYN=["D","S","T","Q","Q","S","S"];
 function hm(s){const m=/^(\d{1,2})[:h]?(\d{2})?$/.exec(String(s).trim());if(!m)return null;const h=+m[1],mi=+(m[2]||0);if(h>23||mi>59)return null;return String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0");}
 function remindTimes(r){if(!r)return [];if(r.mode==="interval"){const a=hm(r.from||"08:00"),b=hm(r.to||"22:00"),ev=Math.max(.5,+r.every||2);if(!a||!b)return [];const out=[];let m=+a.slice(0,2)*60+ +a.slice(3);const e=+b.slice(0,2)*60+ +b.slice(3);while(m<=e&&out.length<24){out.push(String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"));m+=ev*60;}return out;}
   return (r.times||[]).map(hm).filter(Boolean).sort();}
+function wakeCfg(){return Object.assign({w:"07:00",b:"23:00"},S&&S.wake);}
+function m2hm(m){m=Math.max(0,Math.min(1439,Math.round(m/5)*5));return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
+function remOk(g){return !g.off&&(g.src==="count"||g.src==="sum")&&g.unit!=="R$"&&(g.period==="day"||g.period==="week");}
+// Horários automáticos: o ponto de partida de cada task, sempre dentro da janela acordar → dormir.
+function autoTimes(g){const c=wakeCfg();let W=hmM(hm(c.w)||"07:00"),B=hmM(hm(c.b)||"23:00");if(B<=W+180)B=W+180;
+  const t=String(g.base||g.title||"").toLowerCase(),n=g.period==="day"&&g.src==="count"?Math.max(1,Math.min(16,Math.round(+g.target||1))):1;
+  const cl=m=>Math.max(W+15,Math.min(B-15,m)),spread=(a,b,k)=>k===1?[cl((a+b)/2)]:Array.from({length:k},(_,i)=>cl(a+(b-a)*i/(k-1)));
+  let ms;
+  if(/dente|escov/.test(t))ms=n===1?[B-60]:n===2?[W+40,B-60]:n===3?[W+40,12*60+15,B-60]:spread(W+40,B-60,n);
+  else if(n>1&&/prote/.test(t))ms=n===3?[W+60,12*60+30,19*60+30]:spread(W+60,B-150,n);
+  else if(n>1&&/refei|almo|jant/.test(t))ms=n===2?[12*60+15,19*60+15]:spread(W+45,B-150,n);
+  else if(n>1&&/lou[cç]a/.test(t))ms=n===2?[13*60+30,20*60+30]:spread(W+90,B-90,n);
+  else if(n>1)ms=spread(W+60,B-90,n); // ex.: água 8x = período acordado dividido em 8
+  else if(/sol\b|banho de sol/.test(t))ms=[W+150];
+  else if(/medit/.test(t))ms=[W+20];
+  else if(/\bler\b|leitur|livro/.test(t))ms=[B-90];
+  else if(/di[aá]rio|reflex/.test(t))ms=[B-45];
+  else if(/trein|academ|alonga|cardio|for[cç]a|corr|caminh/.test(t))ms=[18*60+30];
+  else if(/estud|curso|aula/.test(t))ms=[19*60+30];
+  else if(/lixo/.test(t))ms=[19*60+30];
+  else if(/filho|fam[ií]lia|dois|casal/.test(t))ms=[19*60];
+  else if(/casa|limp/.test(t))ms=[10*60];
+  else ms=[g.period==="day"?B-180:19*60];
+  return [...new Set(ms.map(m=>m2hm(cl(m))))].sort();}
+function remTimesOf(g){const r=g.remind;if(!r)return [];return r.mode==="auto"?autoTimes(g):remindTimes(r);}
+// Toda task nova (ou que nunca teve lembrete) já nasce com lembrete automático; desligar ou editar fica com você.
+function ensureRemind(){if(!S)return;let ch=false;
+  if((S.remRule||0)<1){S.quests.forEach(q=>q.goals.forEach(g=>{if(remOk(g)){g.remind={on:true,mode:"auto",days:[1,2,3,4,5,6,0]};ch=true;}}));S.remRule=1;ch=true;}
+  else S.quests.forEach(q=>q.goals.forEach(g=>{if(g.remind===undefined&&remOk(g)){g.remind={on:true,mode:"auto",days:[1,2,3,4,5,6,0]};ch=true;}}));
+  if(ch)saveState();}
 function readRemind(sh,base){const r0=Object.assign({mode:"times",times:["09:00"],every:2,from:"08:00",to:"22:00",days:[1,2,3,4,5,6,0]},base);
   const ti=sh.querySelector("#r-times"),ev=sh.querySelector("#r-every"),fr=sh.querySelector("#r-from"),to=sh.querySelector("#r-to");
   if(ti)r0.times=ti.value.split(/[,;\s]+/).map(hm).filter(Boolean);if(ev&&isFinite(num(ev.value)))r0.every=num(ev.value);if(fr&&hm(fr.value))r0.from=hm(fr.value);if(to&&hm(to.value))r0.to=hm(to.value);return r0;}
@@ -2417,16 +2447,16 @@ function calLink(g,t,days){const n=new Date();const [h,m]=t.split(":").map(Numbe
   let tz="America/Sao_Paulo";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Tracking: "+g.title)+"&details="+encodeURIComponent("Lembrete do Tracking. Abra o app e registre.")+"&dates="+f(st)+"/"+f(en)+"&ctz="+encodeURIComponent(tz)+"&recur="+encodeURIComponent(rr);}
 function remindHTML(q,g){
-  const r=Object.assign({on:false,mode:"times",times:["09:00"],every:2,from:"08:00",to:"22:00",days:[1,2,3,4,5,6,0]},g.remind);const times=remindTimes(r);
+  const r=Object.assign({on:false,mode:"auto",times:autoTimes(g),every:2,from:"08:00",to:"22:00",days:[1,2,3,4,5,6,0]},g.remind);const times=r.mode==="auto"?autoTimes(g):remindTimes(r);const wc=wakeCfg();
   const days=`<div class="seg">${[1,2,3,4,5,6,0].map(v=>`<button type="button" data-rday="${v}" aria-pressed="${r.days.includes(v)}">${DAYN[v]}</button>`).join("")}</div>`;
-  const cfg=r.mode==="interval"?`<div class="row2"><div class="field"><label for="r-every">A cada (horas)</label><input id="r-every" inputmode="decimal" value="${esc(String(r.every).replace(".",","))}"></div><div class="field"><label>Entre</label><div class="inrow"><input id="r-from" value="${esc(r.from)}" aria-label="Início" inputmode="numeric"><input id="r-to" value="${esc(r.to)}" aria-label="Fim" inputmode="numeric"></div></div></div>`
+  const cfg=r.mode==="auto"?`<div class="field"><label>Horários (automático)</label><div class="chipsel">${times.map(t=>`<span class="btn sm" style="pointer-events:none">${t}</span>`).join("")}</div><p class="hint">Distribuídos entre ${esc(wc.w)} e ${esc(wc.b)} (acordar e dormir, em Ajustes → Notificações). Para mudar um horário, toque em Horários fixos.</p></div>`:r.mode==="interval"?`<div class="row2"><div class="field"><label for="r-every">A cada (horas)</label><input id="r-every" inputmode="decimal" value="${esc(String(r.every).replace(".",","))}"></div><div class="field"><label>Entre</label><div class="inrow"><input id="r-from" value="${esc(r.from)}" aria-label="Início" inputmode="numeric"><input id="r-to" value="${esc(r.to)}" aria-label="Fim" inputmode="numeric"></div></div></div>`
     :`<div class="field"><label for="r-times">Horários (separe por vírgula)</label><input id="r-times" value="${esc((r.times||[]).join(", "))}" placeholder="08:00, 12:30, 19:00" inputmode="numeric"></div>`;
   const cal=r.on&&times.length&&!IS_NATIVE()?`<div class="field"><label>Para avisar com o app fechado, adicione à Google Agenda (um toque por horário)</label><div class="chipsel">${times.map(t=>`<a class="btn sm" target="_blank" rel="noopener" href="${esc(calLink(g,t,r.days))}">＋ ${t}</a>`).join("")}</div></div>`:"";
   return `<details class="remind" ${r.on||REMOPEN?"open":""}><summary>${IC.bell}<span>Lembrete ${r.on?`<b>ativo</b> · ${times.length} ${times.length===1?"aviso":"avisos"} por dia`:"desligado"}</span></summary><div class="sec" style="gap:10px;margin-top:10px">
-    <div class="seg"><button type="button" data-rmode="times" aria-pressed="${r.mode!=="interval"}">Horários fixos</button><button type="button" data-rmode="interval" aria-pressed="${r.mode==="interval"}">Intervalo</button></div>
+    <div class="seg"><button type="button" data-rmode="auto" aria-pressed="${r.mode==="auto"}">Automático</button><button type="button" data-rmode="times" aria-pressed="${r.mode==="times"||!r.mode}">Horários fixos</button><button type="button" data-rmode="interval" aria-pressed="${r.mode==="interval"}">Intervalo</button></div>
     ${cfg}<div class="field"><label>Dias</label>${days}</div>
     <div class="actions" style="justify-content:space-between">${r.on?`<button class="btn ghost" data-roff>Desligar</button>`:"<span></span>"}<button class="btn gold" data-rsave>${r.on?"Atualizar lembrete":"Ativar lembrete"}</button></div>
-    ${cal}<p class="hint">${IS_NATIVE()?"O celular avisa no horário, mesmo com o app fechado. Quando a task fecha o ciclo, os avisos param até renovar.":NOTIF_OK()?"Com o app aberto ou em segundo plano, ele também avisa por notificação.":"Nesta versão de prévia, o aviso aparece dentro do app quando ele está aberto. Notificação do celular só na versão instalada."}</p></div></details>`;}
+    ${cal}<p class="hint">${IS_NATIVE()?(remNative()?"Cada aviso chega com Fiz e Não fiz: Fiz registra sem abrir o app. Se você já fez o que aquele horário pedia, o aviso não chega.":"O celular avisa no horário, mesmo com o app fechado. Quando a task fecha o ciclo, os avisos param até renovar."):NOTIF_OK()?"Com o app aberto ou em segundo plano, ele também avisa por notificação.":"Nesta versão de prévia, o aviso aparece dentro do app quando ele está aberto. Notificação do celular só na versão instalada."}</p></div></details>`;}
 function IS_NATIVE(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
 function NOTIF_OK(){try{return !IS_NATIVE()&&"Notification" in window&&window.self===window.top;}catch(e){return false;}}
 function askNotify(){try{if(NOTIF_OK()&&Notification.permission==="default")Notification.requestPermission();}catch(e){}}
@@ -2435,7 +2465,8 @@ function remindTick(){if(!S||IS_NATIVE())return;const n=new Date(),dk=dayKey(n),
   S.quests.filter(q=>q.status==="active"&&q.type==="main"&&!q.archived).forEach(q=>q.goals.filter(g=>!g.off&&g.remind&&g.remind.on).forEach(g=>{
     if(!(g.remind.days||[0,1,2,3,4,5,6]).includes(n.getDay()))return;
     try{if(g.src!=="steps"&&goalProgress(g).done)return;}catch(e){} // já concluída no ciclo: sem lembrete
-    remindTimes(g.remind).forEach(t=>{const m=+t.slice(0,2)*60+ +t.slice(3);const key=g.id+"|"+dk+"|"+t;if(FIRED[key]||nowM<m||nowM>m+20||inQuiet(n.getTime()))return;FIRED[key]=1;try{localStorage.setItem("rpg.fired",JSON.stringify(FIRED))}catch(e){}
+    const plan=taskPlan(n.getTime()-21*60000,n.getTime()+60000).filter(x=>x.g===g);
+    remTimesOf(g).forEach(t=>{const m=+t.slice(0,2)*60+ +t.slice(3);const key=g.id+"|"+dk+"|"+t;if(FIRED[key]||nowM<m||nowM>m+20||inQuiet(n.getTime()))return;if(!plan.some(x=>fmtHM(x.at)===t))return;FIRED[key]=1;try{localStorage.setItem("rpg.fired",JSON.stringify(FIRED))}catch(e){}
       const p=goalProgress(g);const body=`${g.title} · ${p.src==="stat"?"":Math.round(p.pct*100)+"% feito"}`;
       let shown=false;try{if(NOTIF_OK()&&Notification.permission==="granted"){shown=true;(navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification("Tracking",{body,tag:key,icon:"icon-192.png",badge:"icon-192.png"})):Promise.reject()).catch(()=>{const nn=new Notification("Tracking",{body});nn.onclick=()=>{window.focus();nGo({go:"task",q:q.id,g:g.id});};});}}catch(e){shown=false}
       if(!shown||document.visibilityState==="visible")toast(`🔔 <b>Lembrete</b> · ${esc(g.title)}`);});}));}
@@ -3282,7 +3313,7 @@ async function otaConfirm(){window.__appOk=true;if(!IS_NATIVE())return;const pen
   try{const ls=await P.Filesystem.readdir({path:"ota",directory:"DATA"});for(const f of ls.files||[]){const n=typeof f==="string"?f:f.name;if(n!=="b"+WEB_BUILD)await P.Filesystem.rmdir({path:"ota/"+n,directory:"DATA",recursive:true}).catch(()=>{});}}catch(e){}}
 /* ---------- Lembretes inteligentes: só avisam quando você está ficando para trás ---------- */
 const SMART_SETS={leve:{n:"Leve",t:["15:00","19:30"]},normal:{n:"Normal",t:["12:00","15:00","18:00","20:30"]}};
-function smartCfg(){return Object.assign({on:true,lvl:"normal",from:"08:00",to:"22:00"},S&&S.smart);}
+function smartCfg(){const w=wakeCfg();return Object.assign({on:true,lvl:"normal",from:m2hm(hmM(hm(w.w)||"07:00")+60),to:m2hm(hmM(hm(w.b)||"23:00")-60)},S&&S.smart);}
 function hmM(t){return +t.slice(0,2)*60+ +t.slice(3);}
 function gName(g){return String(g.base||g.title||"Task").replace(/\s*·.*$/,"");}
 function behindAt(at){ // o que vai estar atrasado no horário "at", contando só o que já foi registrado até agora
@@ -3291,7 +3322,7 @@ function behindAt(at){ // o que vai estar atrasado no horário "at", contando s�
   const ws=new Date(weekKey(d)+"T00:00").getTime(),di=Math.floor((d.getTime()-ws)/864e5),out=[];
   const rec=allLogs().filter(l=>new Date(l.t).getTime()>=Date.now()-14*864e5); // só cobra hábito que você tem feito nas últimas 2 semanas
   S.quests.filter(q=>q.status==="active"&&q.type==="main"&&!q.archived).forEach(q=>q.goals.filter(g=>!g.off&&g.src==="count"&&+g.target>0).forEach(g=>{
-    const t=+g.target,m=goalMatches(g);if(!rec.some(m))return;
+    const t=+g.target,m=goalMatches(g);if(!rec.some(m)||(g.remind&&g.remind.on))return; // já tem lembrete próprio: não avisa duas vezes
     if(g.period==="day"){const cur=today?(+goalProgress(g).cur||0):0;if(cur<t&&cur<t*frac-Math.max(.5,t*.15))out.push({g,need:t-cur,w:(t-cur)/t,wk:0});}
     else if(g.period==="week"&&mins>=18*60){const cur=sameWeek?(+goalProgress(g).cur||0):0;const exp=t*(di+1)/7;
       if(cur<t&&cur<exp-Math.max(.5,t*.12))out.push({g,need:t-cur,w:(t-cur)/t*.8,wk:7-di});}}));
@@ -3352,11 +3383,23 @@ function genPlan(){const out=[],now=Date.now();if(!S)return out;
   Object.keys(NOTIF_DEF).forEach(k=>{const c=ncfg(k);if(!c.on||!hm(c.t))return;const span=k==="mes"?32:k==="semana"?8:3;
     for(let i=0;i<span;i++){const d=new Date();d.setDate(d.getDate()+i);const at=nAt(d,hm(c.t));if(at<=now+60000)continue;let it=null;try{it=nItem(k,at);}catch(e){}if(it)out.push(Object.assign({at,k},it));}});
   return out.sort((a,b)=>a.at-b.at);}
+function remActs(g){return trigSpecs(g).filter(x=>!x.o.ask&&optMode(x.o)!=="stat").slice(0,2).map((x,i,A)=>({cat:x.c.id,opt:x.o.id,l:x.o.l,b:A.length>1?"Fiz · "+x.o.l:"Fiz",w:g.src==="sum"?Math.max(1,Math.round(Math.abs(+x.o.value||0))):1}));}
 function taskPlan(fromT,toT){const out=[];if(!S)return out;
-  liveQuests().forEach(q=>q.goals.filter(g=>!g.off&&g.remind&&g.remind.on).forEach(g=>{let until=0;try{const pr=goalProgress(g);if(pr.done&&g.src!=="steps")until=cycleEnd(g.period);}catch(e){}
-    const days=g.remind.days||[0,1,2,3,4,5,6],times=remindTimes(g.remind);
+  liveQuests().forEach(q=>q.goals.filter(g=>!g.off&&g.remind&&g.remind.on).forEach(g=>{let until=0,pr=null;try{pr=goalProgress(g);if(pr.done&&g.src!=="steps")until=cycleEnd(g.period);}catch(e){}
+    const days=g.remind.days||[0,1,2,3,4,5,6],times=remTimesOf(g),t=+g.target||0,isC=g.src==="count"||g.src==="sum";
+    const cur0=pr?+pr.cur||0:0,c0=periodStart(g.period||"day"),u=g.src==="count"?"":g.unit==="min"?"min":(g.unit||"");
     for(let k=0;k<15;k++){const d=new Date();d.setDate(d.getDate()+k);if(!days.includes(d.getDay()))continue;
-      times.forEach(t=>{const at=nAt(d,t);if(at<=fromT||at>toT||at<until||inQuiet(at))return;out.push({at,title:g.title,body:q.title,extra:{go:"task",q:q.id,g:g.id},q,g});});}}));
+      const ds=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+      times.forEach((tm,i)=>{const at=nAt(d,tm);if(at<=fromT||at>toT||at<until||inQuiet(at))return;
+        let left=1,cs=ds,body=q.title;
+        if(isC&&t>0&&(g.period==="day"||g.period==="week")){
+          if(g.period==="day"){const cur=ds===new Date(new Date().setHours(0,0,0,0)).getTime()?cur0:0;const exp=t*(i+1)/times.length;left=Math.ceil(exp-cur-1e-9);
+            body=g.src==="count"?`${Math.min(t,Math.ceil(exp))}º de ${fmtNum(t,0)} hoje`:`Meta de hoje: ${fmtVal(t,g.unit)}`;}
+          else{const ws=new Date(weekKey(at)+"T00:00").getTime(),same=ws===new Date(weekKey(Date.now())+"T00:00").getTime(),cur=same?cur0:0,di=Math.floor((ds-ws)/864e5);cs=ws;
+            const exp=t*(di+1)/7;left=Math.ceil(exp-cur-1e-9);const falta=t-cur;
+            body=`Semana: ${g.src==="count"?fmtNum(cur,0)+"/"+fmtNum(t,0):fmtVal(cur,g.unit)+" de "+fmtVal(t,g.unit)} · ${7-di===1?"último dia":"restam "+(7-di)+" dias"}`;if(falta<=0)left=0;}
+          if(left<=0)return;}
+        out.push({at,title:gName(g),body,extra:{go:"task",q:q.id,g:g.id},q,g,left,cs,i});});}}));
   return out.sort((a,b)=>a.at-b.at);}
 function nGo(x){if(!x||!S)return;try{
   if(x.go==="task"){const q=S.quests.find(y=>y.id===x.q),g=q&&q.goals.find(y=>y.id===x.g);if(g){closeSheet();goalDetail(q.id,g.id);}return;}
@@ -3371,8 +3414,8 @@ function genTick(){if(!S||IS_NATIVE())return;const n=new Date(),dk=dayKey(n),now
 setInterval(genTick,30000);setTimeout(genTick,4000);
 function nWhen(at){const d=new Date(at),dd=Math.round((new Date(dayKey(at)+"T12:00")-new Date(dayKey(Date.now())+"T12:00"))/864e5);
   return (dd===0?"":dd===1?"amanhã ":d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")+" ")+fmtHM(at);}
-function rmDesc(g){const r=g.remind,t=remindTimes(r),ds=r.days||[0,1,2,3,4,5,6];
-  return (r.mode==="interval"?`a cada ${fmtNum(+r.every||2)} h, das ${hm(r.from||"08:00")} às ${hm(r.to||"22:00")}`:t.join(", "))+" · "+(ds.length>=7?"todo dia":ds.length===5&&!ds.includes(0)&&!ds.includes(6)?"dias úteis":[1,2,3,4,5,6,0].filter(v=>ds.includes(v)).map(v=>DOWN[v].slice(0,3)).join(", "));}
+function rmDesc(g){const r=g.remind,t=remTimesOf(g),ds=r.days||[0,1,2,3,4,5,6];
+  return (r.mode==="auto"?"automático: "+t.join(", "):r.mode==="interval"?`a cada ${fmtNum(+r.every||2)} h, das ${hm(r.from||"08:00")} às ${hm(r.to||"22:00")}`:t.join(", "))+" · "+(ds.length>=7?"todo dia":ds.length===5&&!ds.includes(0)&&!ds.includes(6)?"dias úteis":[1,2,3,4,5,6,0].filter(v=>ds.includes(v)).map(v=>DOWN[v].slice(0,3)).join(", "));}
 function nRow(k){const c=ncfg(k);
   return `<div class="nrow${c.on?" on":""}"><div class="log"><div class="d"><b>${esc(c.n)}</b><span>${esc(k==="bomdia"&&DRV&&DRV.connected&&DRV.on?"Abre o dia e conta se o backup deu certo":c.d)}</span></div><button class="btn sm${c.on?" gold":" ghost"}" data-ntog="${k}" aria-pressed="${c.on}">${c.on?"Ligado":"Desligado"}</button></div>
     ${c.on?`<div class="nt">${k==="semana"?`<select data-ndow="${k}" aria-label="Dia do resumo">${[0,1,2,3,4,5,6].map(v=>`<option value="${v}" ${c.dow===v?"selected":""}>${DOWN[v].charAt(0).toUpperCase()+DOWN[v].slice(1)}</option>`).join("")}</select>`:k==="mes"?`<span>Dia 1, às</span>`:`<span>Às</span>`}<input type="time" data-ntime="${k}" value="${esc(hm(c.t)||NOTIF_DEF[k].t)}" aria-label="Horário: ${esc(c.n)}"></div>`:""}</div>`;}
@@ -3381,7 +3424,11 @@ function notifInner(){const now=Date.now();const tp=taskPlan(now,now+864e5),gp=g
   const withR=[],noR=[];liveQuests().forEach(q=>q.goals.filter(g=>!g.off&&g.src!=="steps").forEach(g=>{(g.remind&&g.remind.on?withR:noR).push({q,g});}));
   const qd=quietCfg(),sm=smartCfg(),genOn=Object.keys(NOTIF_DEF).filter(k=>ncfg(k).on).length;
   const perm=IS_NATIVE()?"":NOTIF_OK()?(typeof Notification!=="undefined"&&Notification.permission==="denied"?`<p class="hint warnc">As notificações deste navegador estão bloqueadas. Libere nas configurações do site.</p>`:""):`<p class="hint">Nesta versão de prévia, os avisos aparecem dentro do app quando ele está aberto. Com o app instalado, o celular avisa mesmo fechado.</p>`;
-  return `${perm}<details class="dd acc" data-nk="next" open><summary><span>Próximas 24 horas</span><span class="dd-n">${next.length?next.length+(next.length===1?" aviso":" avisos"):"nada agendado"}</span></summary><section class="sec nnext">
+  const wk=wakeCfg();
+  return `${perm}<details class="dd acc" data-nk="wake"><summary><span>Acordar e dormir</span><span class="dd-n">${esc(wk.w)} · ${esc(wk.b)}</span></summary><section class="sec">
+    <div class="row2"><div class="field" style="min-width:0"><label for="wk-w">Acordo às</label><input id="wk-w" type="time" style="width:100%;min-width:0;box-sizing:border-box" data-wake="w" value="${esc(wk.w)}"></div><div class="field" style="min-width:0"><label for="wk-b">Durmo às</label><input id="wk-b" type="time" style="width:100%;min-width:0;box-sizing:border-box" data-wake="b" value="${esc(wk.b)}"></div></div>
+    <p class="hint">Os lembretes automáticos das tasks se espalham dentro dessa janela. Ex.: água 8x por dia vira um aviso a cada ~2 h; escovar os dentes fica depois de acordar, no almoço e 1 h antes de dormir.</p></section></details>
+  <details class="dd acc" data-nk="next" open><summary><span>Próximas 24 horas</span><span class="dd-n">${next.length?next.length+(next.length===1?" aviso":" avisos"):"nada agendado"}</span></summary><section class="sec nnext">
     ${next.length?next.slice(0,14).map(x=>`<div class="log nx"${x.go?" "+x.go+' role="button" tabindex="0"':""}><span class="nx-t num">${esc(nWhen(x.at))}</span><div class="d"><b>${esc(x.n)}</b><span>${esc(x.s)}</span></div>${x.go?`<span class="nx-go" aria-hidden="true">›</span>`:""}</div>`).join("")+(next.length>14?`<p class="hint">e mais ${next.length-14}</p>`:""):`<p class="hint">Nenhum aviso nas próximas 24 horas.</p>`}
     <p class="hint">${sm.on?"Os lembretes inteligentes não entram na lista: só chegam se você estiver ficando para trás.":"Toque num lembrete de task para abrir a task."}</p></section></details>
   <details class="dd acc" data-nk="tasks"><summary><span>Lembretes das tasks</span><span class="dd-n">${withR.length?withR.length+(withR.length===1?" ativo":" ativos"):"nenhum"}</span></summary><section class="sec">
@@ -3406,6 +3453,7 @@ document.addEventListener("click",e=>{if(!S)return;const b=e.target.closest&&e.t
 document.addEventListener("change",e=>{if(!S)return;const t=e.target;
   if(t.dataset&&t.dataset.ntime){const k=t.dataset.ntime,v=hm(t.value);if(!v)return;S.notif=Object.assign({},S.notif,{[k]:Object.assign({},(S.notif||{})[k],{t:v})});nSave(false);toast(`${esc(ncfg(k).n)} às ${v}`);return;}
   if(t.dataset&&t.dataset.ndow){const k=t.dataset.ndow;S.notif=Object.assign({},S.notif,{[k]:Object.assign({},(S.notif||{})[k],{dow:+t.value})});nSave(false);return;}
+  if(t.dataset&&t.dataset.wake){const v=hm(t.value);if(!v)return;S.wake=Object.assign({},wakeCfg(),{[t.dataset.wake]:v});nSave(false);toast(t.dataset.wake==="w"?`Acordar às ${v}`:`Dormir às ${v}`);return;}
   if(t.dataset&&t.dataset.quiet){const v=hm(t.value);if(!v)return;S.quiet=Object.assign({},quietCfg(),{[t.dataset.quiet]:v});nSave(false);}});
 /* ---------- Widget na tela inicial (APK) ---------- */
 let WSIG="",WT=null;const WICON={};
@@ -3434,7 +3482,8 @@ function wPush(now){const W=WPL();if(!W||!S)return;clearTimeout(WT);WT=setTimeou
 async function widgetDrain(){const W=WPL();if(!W||!S)return;let r;try{r=await W.drain();}catch(e){return;}
   let q=[];try{q=JSON.parse(r.queue||"[]");}catch(e){}let n=0;RWQ=true;
   q.forEach(it=>{const c=cats().find(x=>x.id===it.cat),o=c&&c.opts.find(x=>x.id===it.opt);if(!c||!o)return;const l=optLog(c,o);if(it.t)l.t=new Date(+it.t).toISOString();addLog(l);n++;});
-  RWQ=false;if(n){render();setTimeout(()=>toast(`<b>${n}</b> ${n===1?"registro feito":"registros feitos"} pelo widget`),300);}
+  RWQ=false;if(n){render();setTimeout(()=>toast(`<b>${n}</b> ${n===1?"registro feito":"registros feitos"} fora do app`),300);}
+  if(r.task){const [qi,gi]=String(r.task).split("|");const q=S.quests.find(y=>y.id===qi),g=q&&q.goals.find(y=>y.id===gi);if(g)setTimeout(()=>{closeSheet();goalDetail(qi,gi);},350);}
   if(r.open){const c=cats().find(x=>x.id===r.open);if(tab!=="track"){tab="track";LASTHTML="";app.innerHTML="";render();}if(c)setTimeout(()=>catSheet(c),250);}
   WSIG="";wPush(true);}
 function widgetHTML(){const vis=wVis(),sel=widgetCats().map(c=>c.id),auto=!Array.isArray(S.widget);
@@ -3496,23 +3545,29 @@ let NSCHED=null,NSIG="";
 function cycleEnd(p){const n=new Date();if(p==="day")return new Date(n.getFullYear(),n.getMonth(),n.getDate()+1).getTime();
   if(p==="week"){const s=new Date(periodStart("week"));s.setDate(s.getDate()+7);return s.getTime();}
   if(p==="month")return new Date(n.getFullYear(),n.getMonth()+1,1).getTime();if(p==="year")return new Date(n.getFullYear()+1,0,1).getTime();return 0;}
+function remNative(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.name==="TrackingWidget");return !!(h&&h.methods.some(m=>m.name==="reminders"));}catch(e){return false;}}
+let RSIG="";
+function remPush(force){const W=WPL();if(!W||!S||!remNative())return;const now=Date.now();
+  const list=taskPlan(now+30000,now+8*864e5).slice(0,300).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
+  const sig=JSON.stringify(list);if(sig===RSIG&&!force)return;W.reminders({list:sig}).then(()=>{RSIG=sig;}).catch(()=>{});}
 function nativePlan(){const now=Date.now();if(!S)return [];
-  const out=taskPlan(now+30000,now+15*864e5);
+  const out=remNative()?[]:taskPlan(now+30000,now+15*864e5);
   const mk=(n,id)=>({id,title:n.title,body:n.body,schedule:{at:new Date(n.at),allowWhileIdle:true},smallIcon:"ic_stat_tracking",iconColor:"#f0c24b",extra:n.extra||{go:"track"}});
   let sm=[];try{sm=smartPlan().filter(n=>!inQuiet(n.at)).map((n,i)=>mk(n,5000+i));}catch(e){}
   let gp=[];try{let g0=genPlan();const MP=DRVP();if(MP){const bd=g0.filter(n=>n.k==="bomdia").map(n=>({at:n.at,title:n.title,body:n.body}));g0=g0.filter(n=>n.k!=="bomdia");const sg=JSON.stringify(bd);if(sg!==MSIG){MSIG=sg;MP.setMorning({list:sg}).catch(()=>{MSIG="";});}}gp=g0.slice(0,60).map((n,i)=>mk(n,6000+i));}catch(e){}
   return out.slice(0,340).map((n,i)=>mk(n,1000+i)).concat(sm,gp);}
 function nativeSchedule(ask){if(!IS_NATIVE())return;clearTimeout(NSCHED);NSCHED=setTimeout(async()=>{const P=window.Capacitor.Plugins,LN=P&&P.LocalNotifications;if(!LN||!S)return;
+  let perm={display:"denied"};try{perm=await LN.checkPermissions();if(perm.display!=="granted"&&ask)perm=await LN.requestPermissions();}catch(e){}
+  if(perm.display==="granted")remPush(ask); // lembretes das tasks com Fiz / Não fiz (APK novo)
   const list=nativePlan(),sig=JSON.stringify(list.map(n=>[n.id,n.title,n.body,+n.schedule.at]));if(sig===NSIG&&!ask)return;
-  try{let perm=await LN.checkPermissions();if(list.length&&perm.display!=="granted"&&ask)perm=await LN.requestPermissions();
-    const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+  try{const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
     if(list.length&&perm.display==="granted")await LN.schedule({notifications:list});NSIG=sig;}catch(e){}},ask?50:900);}
 if(IS_NATIVE()){const _ss=saveState;saveState=function(){_ss.apply(this,arguments);nativeSchedule(false);wPush();drvSnap();};
   const _sm=saveMonth;saveMonth=function(){_sm.apply(this,arguments);nativeSchedule(false);wPush();drvSnap();};setTimeout(drvLoad,1300);setTimeout(widgetDrain,1800);
   const P=window.Capacitor.Plugins;setTimeout(()=>nativeSchedule(false),1500);
   setTimeout(async()=>{if(await otaApply())return;otaConfirm();setTimeout(()=>otaCheck(true),4000);},1200);
   if(P.LocalNotifications&&P.LocalNotifications.addListener){try{P.LocalNotifications.addListener("localNotificationActionPerformed",a=>{const x=(a&&a.notification&&a.notification.extra)||{};setTimeout(()=>nGo(x),500);});}catch(e){}}
-  if(P.App){P.App.addListener("appStateChange",st=>{if(st.isActive){NSIG="";nativeSchedule(false);render();otaCheck(false);widgetDrain();drvLoad();}else{wPush(true);drvSnap(true);otaApply();}});
+  if(P.App){P.App.addListener("appStateChange",st=>{if(st.isActive){NSIG="";RSIG="";nativeSchedule(false);render();otaCheck(false);widgetDrain();drvLoad();}else{wPush(true);drvSnap(true);otaApply();}});
     P.App.addListener("backButton",()=>{const no=document.querySelector(".cpop-w [data-cpno]")||document.querySelector(".sug-w [data-sugno]");if(no){no.click();}else if(layer.querySelector(".scrim")){closeSheet();render();}else if(tab!=="track"){const b=document.querySelector('.nav [data-tab="track"]');b?b.click():P.App.minimizeApp();}else P.App.minimizeApp();});}}
 /* ---------- Eventos ---------- */
 const TABORD=["quests","track","home","log","more"];let ENTT=0;
@@ -3646,7 +3701,7 @@ layer.addEventListener("click",e=>{if(e.target.matches("[data-close]")||e.target
   if(d.dicon){g.icon=d.dicon;saveState();render();drawDetail();return;}
   if(d.rday||d.rmode||"rsave" in d||"roff" in d)REMOPEN=true;
   if(d.rday){const r0=Object.assign({days:[1,2,3,4,5,6,0]},g.remind);const v=+d.rday;r0.days=r0.days.includes(v)?r0.days.filter(x=>x!==v):r0.days.concat([v]);g.remind=readRemind(sh,r0);saveState();drawDetail();return;}
-  if(d.rmode){g.remind=readRemind(sh,Object.assign({},g.remind,{mode:d.rmode}));drawDetail();return;}
+  if(d.rmode){const was=(g.remind||{}).mode;g.remind=readRemind(sh,Object.assign({},g.remind,{mode:d.rmode}));if(d.rmode==="times"&&was==="auto")g.remind.times=autoTimes(g);drawDetail();return;}
   if("rsave" in d){g.remind=readRemind(sh,g.remind||{});g.remind.on=true;saveState();render();drawDetail();askNotify();nativeSchedule(true);toast("Lembrete salvo");return;}
   if("roff" in d){g.remind=Object.assign({},g.remind,{on:false});saveState();render();drawDetail();toast("Lembrete desligado");return;}
   if("dsave" in d){const old={target:g.target,period:g.period,trig:g.trig?g.trig.slice():g.trig,diff:g.diff||"normal",src:g.src,unit:g.unit,kind:g.kind};const dd=sh.querySelector("#d-diff");
