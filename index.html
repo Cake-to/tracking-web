@@ -606,6 +606,15 @@ body{letter-spacing:-.005em}
 .trig svg{width:16px;height:16px;flex:none;color:var(--a)}
 .trig[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#0c0e12}
 .trig[aria-pressed=true] svg{color:#0c0e12}
+.wsls{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;margin:4px 0 2px}
+.wsl{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:10px 4px 9px;border-radius:14px;background:var(--surf2,#ffffff10);border:1px solid #ffffff14;color:var(--fg);font:inherit;font-size:12px}
+.wsl b{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wsl-i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a,#fff) 18%,transparent);color:var(--a,var(--muted))}
+.wsl-i svg{width:22px;height:22px}
+.wsl.empty .wsl-i{background:none;border:1.5px dashed #ffffff40;color:var(--muted)}.wsl.empty b{color:var(--muted);font-weight:500}
+.wsl.on{border-color:var(--sel,#f0c24b);box-shadow:0 0 0 1px var(--sel,#f0c24b) inset}
+.trig .wpk-n{font-style:normal;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:inline-grid;place-items:center;background:#ffffff1f;color:var(--fg)}
+.trig .wpk-a{font-style:normal;color:var(--muted)}.trig[aria-pressed=true] .wpk-a{color:#0c0e12}
 .tg-b{background:none;border:0;padding:4px 2px;margin:-4px -2px;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 .cat-x{font:inherit;font-weight:700;color:var(--a);margin-left:3px}
 /* véu único do fundo, controlado em Aparência → Fundo (0 a 80%) */
@@ -1320,7 +1329,7 @@ button.track-d.bk{color:var(--gold)}button.track-d.bk .track-dv{color:var(--gold
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=35;window.WEB_DATE="2026-12-16T08:30:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=36;window.WEB_DATE="2026-12-16T07:45:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3583,24 +3592,78 @@ function quickOpt(c){const ok=o=>o&&!o.ask&&optKind(c,o)!=="stat";const l=catLas
 function optLog(c,o){const kind=optKind(c,o);const l={kind,sub:o.sub||undefined,note:"",cat:c.id,opt:o.id};if(o.sub&&KINDS[kind]&&(KINDS[kind].custom||!(KINDS[kind].subs||{})[o.sub]))l.label=o.l;
   if(optMode(o)==="fix"){const v=Math.abs(+o.value);l.value=optNeg(c,o)?-v:v;}else if(kind==="dinheiro"||kind==="estudo")l.value=0;return l;}
 function wFmt(u,v){return u==="R$"?(v>=1000?String(+(v/1000).toFixed(1)).replace(".",",")+"k":String(Math.round(v))):u==="min"?(v>=60?String(+(v/60).toFixed(1)).replace(".",",")+"h":Math.round(v)+"m"):fmtNum(v,0);}
-async function widgetData(){const lv=myLv(),today=dayKey(new Date()),tl=allLogs().filter(l=>dayKey(l.t)===today);
+/* widget de botões (APK novo): de 2 a 5 lugares pela largura, você escolhe o botão de cada lugar */
+let WLIST=[],WED=null;
+function wNew(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.name==="TrackingWidget");return !!(h&&h.methods.some(m=>m.name==="setSlots"));}catch(e){return false;}}
+function wAll(){const r=[];wVis().forEach(c=>c.opts.forEach(o=>r.push({c,o,k:optKey(c,o)})));return r;}
+function wDefault(){const ks=widgetCats().map(c=>{const o=quickOpt(c);return o?optKey(c,o):"";}).filter(Boolean);
+  // começa com o botão mais usado de cada bolha (o que o widget antigo mostrava), completa com os mais usados no geral
+  const since=Date.now()-14*864e5,cnt={};allLogs().forEach(l=>{if(!l.cat||!l.opt||new Date(l.t).getTime()<since)return;const k=l.cat+":"+l.opt;cnt[k]=(cnt[k]||0)+1;});
+  wAll().filter(x=>!x.o.ask&&optKind(x.c,x.o)!=="stat").map(x=>x.k).sort((x,y)=>(cnt[y]||0)-(cnt[x]||0)).forEach(k=>{if(ks.length<5&&!ks.includes(k)&&cnt[k])ks.push(k);});
+  while(ks.length<5)ks.push("");return ks.slice(0,5);}
+async function wLoad(){const W=WPL();if(!W||!wNew()){WLIST=[];return WLIST;}let l=[];try{const r=await W.slots();l=JSON.parse(r.widgets||"[]");}catch(e){return WLIST;}
+  for(const w of l){if(w.set)continue;w.keys=wDefault();w.set=true;try{await W.setSlots({id:w.id,keys:JSON.stringify(w.keys)});}catch(e){}}
+  WLIST=l;return WLIST;}
+async function wBtn(c,o){const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color),gs=optGoals(c,o),us=new Set(gs.map(g=>g.src==="count"?"x":(g.unit||"")));
+  const parts=gs.map(g=>{let p={cur:0};try{p=goalProgress(g);}catch(e){}const t=+g.target||0,per=g.period||"";return {g:g.id,src:g.src,c:p.done?t:Math.max(0,Math.min(+p.cur||0,t)),t,per,r:per&&per!=="all"?cycleEnd(per):0};});
+  const v=optMode(o)==="fix"?Math.abs(+o.value)||0:0;
+  return {l:o.l,b:c.name,col,icon:await iconPng(o.ic||c.icon,col),ask:!!o.ask||optKind(c,o)==="stat",val:optNeg(c,o)?-v:v,u:[...us][0]||"",mix:us.size>1,parts};}
+async function widgetData(){const lv=myLv(),today=dayKey(new Date()),tl=allLogs().filter(l=>dayKey(l.t)===today),nw=wNew();
+  const base={lv:lv.L,title:lvName(lv.L),xp:tl.reduce((a,l)=>a+lxp(l),0),logs:tl.length,day:today,dayEnd:cycleEnd("day")};
+  if(nw){const ks=new Set();WLIST.forEach(w=>w.keys.slice(0,w.n).forEach(k=>k&&ks.add(k)));const btns={};
+    for(const k of ks){const [c,o]=findOpt(k);if(c&&o&&wVis().includes(c))btns[k]=await wBtn(c,o);}
+    return Object.assign(base,{btns});}
   const cs=await Promise.all(widgetCats().map(async c=>{const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color),cg=aggGoal(c),o=quickOpt(c);let cur=0,target=0,per="",n=0,v=0,done=false,u="";
     if(cg){const p=cg.p||goalProgress(cg.g);cur=+p.cur||0;target=+p.target||0;per=cg.g.period||"";u=cg.g.unit||"";[n,v]=ringSegs(cg.g,p);done=!!(p.done||p.claimed);}
     return {id:c.id,name:c.name,color:col,icon:await iconPng(c.icon,col),cur,target,unit:u,txt:target?(u==="R$"?"R$ ":"")+wFmt(u,cur)+"/"+wFmt(u,target):"",pre:u==="R$"?"R$ ":"",tz:wFmt(u,target),z0:wFmt(u,0),per,reset:per&&per!=="all"?cycleEnd(per):0,n,v,done,opt:o?o.id:"",optL:o?o.l:""};}));
-  return {lv:lv.L,title:lvName(lv.L),xp:tl.reduce((a,l)=>a+lxp(l),0),logs:tl.length,day:today,dayEnd:cycleEnd("day"),cats:cs};}
-function wPush(now){const W=WPL();if(!W||!S)return;clearTimeout(WT);WT=setTimeout(async()=>{try{const d=await widgetData(),js=JSON.stringify(d);if(js===WSIG)return;await W.update({data:js});WSIG=js;}catch(e){}},now?60:1500);}
+  return Object.assign(base,{cats:cs});}
+function wPush(now){const W=WPL();if(!W||!S)return;clearTimeout(WT);WT=setTimeout(async()=>{try{if(wNew())await wLoad();const d=await widgetData(),js=JSON.stringify(d);if(js===WSIG)return;await W.update({data:js});WSIG=js;}catch(e){}},now?60:1500);}
 async function widgetDrain(){const W=WPL();if(!W||!S)return;let r;try{r=await W.drain();}catch(e){return;}
   let q=[];try{q=JSON.parse(r.queue||"[]");}catch(e){}let n=0;RWQ=true;
   q.forEach(it=>{const c=cats().find(x=>x.id===it.cat),o=c&&c.opts.find(x=>x.id===it.opt);if(!c||!o)return;const l=optLog(c,o);l.t=new Date(it.t?+it.t:Date.now()).toISOString();addLog(l);n++;});
   RWQ=false;if(n){render();setTimeout(()=>toast(`<b>${n}</b> ${n===1?"registro feito":"registros feitos"} fora do app`),300);}
   if(r.task){const [qi,gi]=String(r.task).split("|");const q=S.quests.find(y=>y.id===qi),g=q&&q.goals.find(y=>y.id===gi);if(g)setTimeout(()=>{closeSheet();goalDetail(qi,gi);},350);}
   if(r.open){const c=cats().find(x=>x.id===r.open);if(tab!=="track"){tab="track";LASTHTML="";app.innerHTML="";render();}if(c)setTimeout(()=>catSheet(c),250);}
+  if(r.wopt){const [c,o]=findOpt(r.wopt);if(c&&o){BACK=null; /* veio do widget: é agora */if(tab!=="track"){tab="track";LASTHTML="";app.innerHTML="";render();}setTimeout(()=>{closeSheet();doOpt(c,o);},300);}}
+  if(r.wcfg){const [id,sl]=String(r.wcfg).split("|").map(Number);await wLoad();setTimeout(()=>wEdit(id,sl>=0?sl:null),r.wopt?0:300);}
+  else wLoad().then(()=>{if(tab==="more"&&!layer.querySelector(".sheet"))render();});
   WSIG="";wPush(true);}
-function widgetHTML(){const vis=wVis(),sel=widgetCats().map(c=>c.id),auto=!Array.isArray(S.widget);
+// Escolha dos botões de um widget: toque num lugar e depois no botão que vai nele.
+function wEdit(id,slot,refresh){const w=WLIST.find(x=>x.id===id)||WLIST[0];if(!w){toast("Coloque o widget na tela inicial primeiro");return;}
+  const n=Math.max(2,Math.min(5,w.n||3));if(!WED||WED.id!==w.id)WED={id:w.id,act:0};if(slot!=null)WED.act=Math.max(0,Math.min(n-1,slot));
+  if(slot==null&&!refresh){const e=w.keys.slice(0,n).indexOf("");WED.act=e>=0?e:0;}
+  const act=WED.act,keys=w.keys.slice(0,5);while(keys.length<5)keys.push("");
+  const cell=(k,i)=>{const [c,o]=k?findOpt(k):[];const a=c&&(AREAS[c.area]||AREAS.body);const on=i===act;
+    return `<button type="button" class="wsl${on?" on":""}${o?"":" empty"}" data-wslot="${i}" aria-pressed="${on}" aria-label="Lugar ${i+1}: ${o?esc(o.l):"vazio"}"${a?` style="--a:${a.color}"`:""}><span class="wsl-i">${o?IC[o.ic]||IC[c.icon]||IC.star:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>`}</span><b>${o?esc(o.l):"Vazio"}</b></button>`;};
+  const ord=areaKeys(true),grp=[];wVis().forEach(c=>{let G=grp.find(x=>x.k===c.area);if(!G)grp.push(G={k:c.area,cs:[]});G.cs.push(c);});
+  grp.sort((x,y)=>{const i=ord.indexOf(x.k),j=ord.indexOf(y.k);return (i<0?99:i)-(j<0?99:j);});
+  const used=keys.slice(0,n);
+  const one=c=>{const a=AREAS[c.area]||AREAS.body;return `<div class="trig-c" style="--a:${a.color}"><div class="trig-h">${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></div><div class="trig-l">${c.opts.map(o=>{const k=optKey(c,o),at=used.indexOf(k),ask=o.ask||optKind(c,o)==="stat";return `<button type="button" class="trig" data-wpick="${esc(k)}" aria-pressed="${at===act}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span>${at>=0&&at!==act?`<i class="wpk-n">${at+1}</i>`:""}${ask?`<i class="wpk-a" title="Abre o app para informar o valor">…</i>`:""}</button>`;}).join("")}</div></div>`;};
+  openSheet(`<div><div class="small muted">Widget na tela inicial</div><h2>Botões do widget</h2></div>
+    <div class="wsls" style="--n:${n}">${keys.slice(0,n).map(cell).join("")}</div>
+    <p class="hint">Toque num lugar e depois no botão que vai nele. ${n<5?`Para ganhar mais lugares (até 5), aumente a largura do widget na tela inicial.`:""}${keys[act]&&keys[act].length?` <button class="link" data-wclear>Deixar o lugar ${act+1} vazio</button>`:""}</p>
+    <div class="trigp">${grp.map(G=>{const a=AREAS[G.k]||AREAS.body;return `<div class="trig-q" style="--a:${a.color}"><div class="trig-qh"><i></i><span>${esc(a.name||"")}</span></div>${G.cs.map(one).join("")}</div>`;}).join("")||`<p class="muted">Crie uma quest com bolhas e botões primeiro.</p>`}</div>
+    <p class="hint">No widget, tocar no botão já registra (fica verde com ✓). Botões com … pedem um valor: abrem o app nessa tela.</p>
+    <div class="actions"><button type="button" class="btn gold" data-cancel>Pronto</button></div>`,sh=>{
+    sh.addEventListener("click",async e=>{if(e.target.closest("[data-cancel]")){setTimeout(()=>{if(tab==="more")render();},0);return;}const t=e.target.closest("[data-wslot],[data-wpick],[data-wclear]");if(!t)return;e.stopPropagation();
+      if(t.dataset.wslot!=null){WED.act=+t.dataset.wslot;vib(6);wEdit(w.id,null,true);return;}
+      const ks=keys.slice();
+      if("wclear" in t.dataset)ks[act]="";
+      else{const k=t.dataset.wpick,old=ks.indexOf(k);if(old===act){wEdit(w.id,null,true);return;}if(old>=0&&old<n)ks[old]=ks[act];ks[act]=k;
+        const nx=ks.slice(0,n).findIndex((x,i)=>!x&&i!==act);if(nx>=0)WED.act=nx;}
+      w.keys=ks;vib(8);try{await WPL().setSlots({id:w.id,keys:JSON.stringify(ks)});}catch(err){toast("Não consegui salvar no widget");}
+      wEdit(w.id,null,true);WSIG="";wPush(true);});},!!refresh);}
+function widgetHTML(){
+  if(wNew()){const ws=WLIST;
+    return `<details class="dd acc"><summary><span>Widget na tela inicial</span><span class="dd-n">${ws.length?`${ws.length} ${ws.length===1?"widget":"widgets"}`:"Nenhum"}</span></summary><section class="sec">
+    <p class="hint">Segure num espaço vazio da tela inicial, toque em Widgets e escolha Tracking. A largura define quantos botões cabem: 2 no pequeno, até 5 no maior. Tocar num botão registra na hora; os três pontinhos ou um lugar vazio abrem a escolha dos botões.</p>
+    ${ws.map((w,i)=>{const n=Math.max(2,Math.min(5,w.n||3));return `<div class="log"><div class="d"><b>${ws.length>1?`Widget ${i+1}`:"Seu widget"} · ${n} lugares</b><span>${w.keys.slice(0,n).map(k=>{const o=k&&findOpt(k)[1];return o?esc(o.l):"vazio";}).join(" · ")}</span></div><button class="btn sm gold" data-wedit="${w.id}">Escolher</button></div>`;}).join("")}
+    </section></details>`;}
+  const vis=wVis(),sel=widgetCats().map(c=>c.id),auto=!Array.isArray(S.widget);
   return `<details class="dd acc"><summary><span>Widget na tela inicial</span><span class="dd-n">${sel.length} ${sel.length===1?"bolha":"bolhas"}</span></summary><section class="sec">
     <p class="hint">Para colocar: segure num espaço vazio da tela inicial do celular, toque em Widgets e escolha Tracking. O widget mostra o nível e até 4 bolhas. O + registra a última opção usada sem abrir o app; tocar na bolha abre o app nela.</p>
     <div class="kinds wsel">${vis.map(c=>{const on=sel.includes(c.id);return `<button type="button" class="kind" data-wcat="${esc(c.id)}" aria-pressed="${on}" style="--a:${(AREAS[c.area]||AREAS.body).color}" ${!on&&sel.length>=4?"disabled":""}>${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></button>`;}).join("")}</div>
-    <p class="hint">${auto?"Agora ele mostra as 4 bolhas que você mais usou nos últimos 14 dias. Toque para escolher as suas.":`Escolhidas por você (até 4). <button class="link" data-wauto>Voltar ao automático</button>`}${WPL()?"":" O widget precisa do APK 1.0.10 ou mais novo."}</p></section></details>`;}
+    <p class="hint">${auto?"Agora ele mostra as 4 bolhas que você mais usou nos últimos 14 dias. Toque para escolher as suas.":`Escolhidas por você (até 4). <button class="link" data-wauto>Voltar ao automático</button>`}${WPL()?" Instale o APK novo para o widget de botões (você escolhe de 2 a 5 botões e toca para registrar).":" O widget precisa do APK 1.0.10 ou mais novo."}</p></section></details>`;}
 
 /* ---------- Backup no Google Drive (APK): pasta oculta do app, como o WhatsApp ---------- */
 let DRV=null,DRVBUSY="",DRVFILES=null,DRVSNAPT=null,MSIG="";
@@ -3886,6 +3949,7 @@ app.addEventListener("click",e=>{
   if(d.smart){S.smart=Object.assign({},S.smart,d.smart==="off"?{on:false}:{on:true,lvl:d.smart});saveState();nRefresh();if(S.smart.on){askNotify();if(IS_NATIVE())nativeSchedule(true);}toast(S.smart.on?"Lembretes inteligentes ligados":"Lembretes inteligentes desligados");return;}
   if(d.wcat){let l=widgetCats().map(c=>c.id);l=l.includes(d.wcat)?l.filter(x=>x!==d.wcat):l.concat([d.wcat]).slice(0,4);S.widget=l;saveState();render();wPush(true);return;}
   if("wauto" in d){delete S.widget;saveState();render();wPush(true);return;}
+  if(d.wedit){wLoad().then(()=>wEdit(+d.wedit));return;}
   if("newstat" in d){statSheet();return;}
   if(d.editstat){statSheet(d.editstat);return;}
   if("export" in d){exportFile();return;}
