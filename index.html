@@ -1329,7 +1329,7 @@ button.track-d.bk{color:var(--gold)}button.track-d.bk .track-dv{color:var(--gold
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=38;window.WEB_DATE="2026-12-16T12:45:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=39;window.WEB_DATE="2026-12-16T19:10:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3624,9 +3624,10 @@ async function wBubData(c){const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color)
   return r;}
 async function widgetData(){const lv=myLv(),today=dayKey(new Date()),tl=allLogs().filter(l=>dayKey(l.t)===today),nw=wNew();
   const base={lv:lv.L,title:lvName(lv.L),xp:tl.reduce((a,l)=>a+lxp(l),0),logs:tl.length,day:today,dayEnd:cycleEnd("day")};
-  if(nw&&wBub()){const cs=new Set();WLIST.forEach(w=>w.keys.slice(0,w.n).forEach(k=>k&&cs.add(k)));const bubs={},btns={};
+  // todas as bolhas vão junto: um widget recém-colocado já nasce pronto (def), sem precisar abrir o app
+  if(nw&&wBub()){const cs=new Set(wVis().map(c=>c.id));const bubs={},btns={};
     for(const id of cs){const c=wVis().find(x=>x.id===id);if(!c)continue;bubs[id]=await wBubData(c);for(const o of c.opts)btns[optKey(c,o)]=await wBtn(c,o);}
-    return Object.assign(base,{bubs,btns});}
+    return Object.assign(base,{bubs,btns,def:wDefault()});}
   if(nw){const ks=new Set();WLIST.forEach(w=>w.keys.slice(0,w.n).forEach(k=>k&&ks.add(k)));const btns={};
     for(const k of ks){const [c,o]=findOpt(k);if(c&&o&&wVis().includes(c))btns[k]=await wBtn(c,o);}
     return Object.assign(base,{btns});}
