@@ -1329,7 +1329,7 @@ button.track-d.bk{color:var(--gold)}button.track-d.bk .track-dv{color:var(--gold
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=36;window.WEB_DATE="2026-12-16T07:45:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=37;window.WEB_DATE="2026-12-16T12:35:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -2520,7 +2520,7 @@ function remindHTML(q,g){
     <div class="seg"><button type="button" data-rmode="auto" aria-pressed="${r.mode==="auto"}">Automático</button><button type="button" data-rmode="times" aria-pressed="${r.mode==="times"||!r.mode}">Horários fixos</button><button type="button" data-rmode="interval" aria-pressed="${r.mode==="interval"}">Intervalo</button></div>
     ${cfg}<div class="field"><label>Dias</label>${days}</div>
     <div class="actions" style="justify-content:space-between">${r.on?`<button class="btn ghost" data-roff>Desligar</button>`:"<span></span>"}<button class="btn gold" data-rsave>${r.on?"Atualizar lembrete":"Ativar lembrete"}</button></div>
-    ${cal}<p class="hint">${IS_NATIVE()?(remNative()?"Cada aviso chega com ✅ Fiz e ❌ Não fiz: ✅ Fiz registra sem abrir o app. Se você já fez o que aquele horário pedia, o aviso não chega.":"O celular avisa no horário, mesmo com o app fechado. Quando a task fecha o ciclo, os avisos param até renovar."):NOTIF_OK()?"Com o app aberto ou em segundo plano, ele também avisa por notificação.":"Nesta versão de prévia, o aviso aparece dentro do app quando ele está aberto. Notificação do celular só na versão instalada."}</p></div></details>`;}
+    ${cal}<p class="hint">${IS_NATIVE()?(remNative()?"Cada aviso chega com ✅ (fiz) e ❌ (não fiz): ✅ registra sem abrir o app. Se você já fez o que aquele horário pedia, o aviso não chega.":"O celular avisa no horário, mesmo com o app fechado. Quando a task fecha o ciclo, os avisos param até renovar."):NOTIF_OK()?"Com o app aberto ou em segundo plano, ele também avisa por notificação.":"Nesta versão de prévia, o aviso aparece dentro do app quando ele está aberto. Notificação do celular só na versão instalada."}</p></div></details>`;}
 function IS_NATIVE(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
 function NOTIF_OK(){try{return !IS_NATIVE()&&"Notification" in window&&window.self===window.top;}catch(e){return false;}}
 function askNotify(){try{if(NOTIF_OK()&&Notification.permission==="default")Notification.requestPermission();}catch(e){}}
@@ -3500,7 +3500,7 @@ function genPlan(){const out=[],now=Date.now();if(!S)return out;
   Object.keys(NOTIF_DEF).forEach(k=>{const c=ncfg(k);if(!c.on||!hm(c.t))return;const span=k==="mes"?32:k==="semana"?8:3;
     for(let i=0;i<span;i++){const d=new Date();d.setDate(d.getDate()+i);const at=nAt(d,hm(c.t));if(at<=now+60000)continue;let it=null;try{it=nItem(k,at);}catch(e){}if(it)out.push(Object.assign({at,k},it));}});
   return out.sort((a,b)=>a.at-b.at);}
-function remActs(g){return trigSpecs(g).filter(x=>!x.o.ask&&optMode(x.o)!=="stat").slice(0,2).map((x,i,A)=>({cat:x.c.id,opt:x.o.id,l:x.o.l,b:A.length>1?"✅ Fiz · "+x.o.l:"✅ Fiz",w:g.src==="sum"?Math.max(1,Math.round(Math.abs(+x.o.value||0))):1}));}
+function remActs(g){return trigSpecs(g).filter(x=>!x.o.ask&&optMode(x.o)!=="stat").slice(0,2).map((x,i,A)=>({cat:x.c.id,opt:x.o.id,l:x.o.l,b:A.length>1?"✅ "+x.o.l:"✅",w:g.src==="sum"?Math.max(1,Math.round(Math.abs(+x.o.value||0))):1}));}
 function taskPlan(fromT,toT){const out=[];if(!S)return out;
   liveQuests().forEach(q=>q.goals.filter(g=>!g.off&&g.remind&&g.remind.on).forEach(g=>{let until=0,pr=null;try{pr=goalProgress(g);if(pr.done&&g.src!=="steps")until=cycleEnd(g.period);}catch(e){}
     const days=g.remind.days||[0,1,2,3,4,5,6],times=remTimesOf(g),t=+g.target||0,isC=g.src==="count"||g.src==="sum";
@@ -3545,7 +3545,7 @@ function notifInner(){const now=Date.now();const tp=taskPlan(now,now+864e5),gp=g
   return `${perm}<details class="dd acc" data-nk="wake"><summary><span>Acordar e dormir</span><span class="dd-n">${esc(wk.w)} · ${esc(wk.b)}</span></summary><section class="sec">
     <div class="row2"><div class="field" style="min-width:0"><label for="wk-w">Acordo às</label><input id="wk-w" type="time" style="width:100%;min-width:0;box-sizing:border-box" data-wake="w" value="${esc(wk.w)}"></div><div class="field" style="min-width:0"><label for="wk-b">Durmo às</label><input id="wk-b" type="time" style="width:100%;min-width:0;box-sizing:border-box" data-wake="b" value="${esc(wk.b)}"></div></div>
     <p class="hint">Os lembretes automáticos das tasks se espalham dentro dessa janela. Ex.: água 8x por dia vira um aviso a cada ~2 h; escovar os dentes fica depois de acordar, no almoço e 1 h antes de dormir.</p></section></details>
-  <div class="log"><div class="d"><b>Testar lembrete</b><span>Chega em 5 s, com ✅ Fiz e ❌ Não fiz</span></div><button class="btn sm gold" data-remtest>Testar agora</button></div>
+  <div class="log"><div class="d"><b>Testar lembrete</b><span>Chega em 5 s, com ✅ e ❌</span></div><button class="btn sm gold" data-remtest>Testar agora</button></div>
   <details class="dd acc" data-nk="next" open><summary><span>Próximas 24 horas</span><span class="dd-n">${next.length?next.length+(next.length===1?" aviso":" avisos"):"nada agendado"}</span></summary><section class="sec nnext">
     ${next.length?next.slice(0,14).map(x=>`<div class="log nx"${x.go?" "+x.go+' role="button" tabindex="0"':""}><span class="nx-t num">${esc(nWhen(x.at))}</span><div class="d"><b>${esc(x.n)}</b><span>${esc(x.s)}</span></div>${x.go?`<span class="nx-go" aria-hidden="true">›</span>`:""}</div>`).join("")+(next.length>14?`<p class="hint">e mais ${next.length-14}</p>`:""):`<p class="hint">Nenhum aviso nas próximas 24 horas.</p>`}
     <p class="hint">${sm.on?"Os lembretes inteligentes não entram na lista: só chegam se você estiver ficando para trás.":"Toque num lembrete de task para abrir a task."}</p></section></details>
@@ -3722,16 +3722,16 @@ function remNative(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.
 let RSIG="";
 // "Testar agora": manda um aviso de verdade em 5 s, de uma task que ainda falta, com os botões Fiz / Não fiz.
 async function remTest(){const P=window.Capacitor&&window.Capacitor.Plugins,LN=P&&P.LocalNotifications,W=WPL();
-  if(!IS_NATIVE()||!W||!remNative()){toast("O teste com ✅ Fiz / ❌ Não fiz precisa do app instalado (APK 1.0.12 ou mais novo).");return;}
+  if(!IS_NATIVE()||!W||!remNative()){toast("O teste com ✅ / ❌ precisa do app instalado (APK 1.0.12 ou mais novo).");return;}
   try{let pm=await LN.checkPermissions();if(pm.display!=="granted")pm=await LN.requestPermissions();if(pm.display!=="granted"){toast("As notificações estão bloqueadas para o Tracking. Libere em Configurações do Android → Apps → Tracking → Notificações.");return;}}catch(e){}
   let qg=null;liveQuests().some(q=>q.goals.some(g=>{if(remOk(g)&&remActs(g).length){let d=false;try{d=goalProgress(g).done;}catch(e){}if(!d){qg=[q,g];return true;}}return false;}));
   if(!qg)liveQuests().some(q=>q.goals.some(g=>{if(remOk(g)&&remActs(g).length){qg=[q,g];return true;}return false;}));
   if(!qg){toast("Nenhuma task com botão para testar.");return;}const [q,g]=qg,now=Date.now();
-  const base=taskPlan(now+30000,now+8*864e5).slice(0,299).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),skip:"❌ Não fiz",color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
-  base.unshift({id:1999,at:now+5000,title:gName(g),body:"Teste · toque em ✅ Fiz para registrar de verdade",q:q.id,g:g.id,left:1,cs:now,keys:[],acts:remActs(g),skip:"❌ Não fiz",color:cssCol((AREAS[q.area]||AREAS.body).color)});
+  const base=taskPlan(now+30000,now+8*864e5).slice(0,299).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),skip:"❌",color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
+  base.unshift({id:1999,at:now+5000,title:gName(g),body:"Teste · toque em ✅ para registrar de verdade",q:q.id,g:g.id,left:1,cs:now,keys:[],acts:remActs(g),skip:"❌",color:cssCol((AREAS[q.area]||AREAS.body).color)});
   try{await W.reminders({list:JSON.stringify(base),snd:!(S.fxSound===false)});RSIG="";toast("Teste enviado: o aviso chega em 5 segundos. Pode bloquear a tela.");}catch(e){toast("Não consegui agendar o teste.");}}
 function remPush(force){const W=WPL();if(!W||!S||!remNative())return;const now=Date.now();
-  const list=taskPlan(now+30000,now+8*864e5).slice(0,300).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),skip:"❌ Não fiz",color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
+  const list=taskPlan(now+30000,now+8*864e5).slice(0,300).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),skip:"❌",color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
   const snd=!(S.fxSound===false),sig=JSON.stringify(list)+snd;if(sig===RSIG&&!force)return;W.reminders({list:JSON.stringify(list),snd}).then(()=>{RSIG=sig;}).catch(()=>{});}
 function nativePlan(){const now=Date.now();if(!S)return [];
   const out=remNative()?[]:taskPlan(now+30000,now+15*864e5);
