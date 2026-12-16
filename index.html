@@ -1329,7 +1329,7 @@ button.track-d.bk{color:var(--gold)}button.track-d.bk .track-dv{color:var(--gold
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=37;window.WEB_DATE="2026-12-16T12:35:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=38;window.WEB_DATE="2026-12-16T12:45:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3595,21 +3595,38 @@ function wFmt(u,v){return u==="R$"?(v>=1000?String(+(v/1000).toFixed(1)).replace
 /* widget de botões (APK novo): de 2 a 5 lugares pela largura, você escolhe o botão de cada lugar */
 let WLIST=[],WED=null;
 function wNew(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.name==="TrackingWidget");return !!(h&&h.methods.some(m=>m.name==="setSlots"));}catch(e){return false;}}
+// APK 1.0.16+: o widget mostra bolhas e abre o radial delas por cima da tela inicial (no 1.0.15 eram botões soltos)
+function wBub(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.name==="TrackingWidget");return !!(h&&h.methods.some(m=>m.name==="bubbles"));}catch(e){return false;}}
 function wAll(){const r=[];wVis().forEach(c=>c.opts.forEach(o=>r.push({c,o,k:optKey(c,o)})));return r;}
-function wDefault(){const ks=widgetCats().map(c=>{const o=quickOpt(c);return o?optKey(c,o):"";}).filter(Boolean);
+function wDefault(){if(wBub()){const ks=widgetCats().map(c=>c.id);const ord=areaKeys();wVis().slice().sort((a,b)=>ord.indexOf(a.area)-ord.indexOf(b.area)).forEach(c=>{if(ks.length<5&&!ks.includes(c.id))ks.push(c.id);});while(ks.length<5)ks.push("");return ks.slice(0,5);}
+  const ks=widgetCats().map(c=>{const o=quickOpt(c);return o?optKey(c,o):"";}).filter(Boolean);
   // começa com o botão mais usado de cada bolha (o que o widget antigo mostrava), completa com os mais usados no geral
   const since=Date.now()-14*864e5,cnt={};allLogs().forEach(l=>{if(!l.cat||!l.opt||new Date(l.t).getTime()<since)return;const k=l.cat+":"+l.opt;cnt[k]=(cnt[k]||0)+1;});
   wAll().filter(x=>!x.o.ask&&optKind(x.c,x.o)!=="stat").map(x=>x.k).sort((x,y)=>(cnt[y]||0)-(cnt[x]||0)).forEach(k=>{if(ks.length<5&&!ks.includes(k)&&cnt[k])ks.push(k);});
   while(ks.length<5)ks.push("");return ks.slice(0,5);}
 async function wLoad(){const W=WPL();if(!W||!wNew()){WLIST=[];return WLIST;}let l=[];try{const r=await W.slots();l=JSON.parse(r.widgets||"[]");}catch(e){return WLIST;}
-  for(const w of l){if(w.set)continue;w.keys=wDefault();w.set=true;try{await W.setSlots({id:w.id,keys:JSON.stringify(w.keys)});}catch(e){}}
+  const wb=wBub();
+  for(const w of l){let ch=false;
+    if(!w.set){w.keys=wDefault();ch=true;}
+    else if(wb&&w.keys.some(k=>k&&k.includes(":"))){const ks=[];w.keys.forEach(k=>{const c=k&&k.split(":")[0];ks.push(c&&!ks.includes(c)?c:"");});w.keys=ks;ch=true;} // widget de botões (1.0.15) vira o de bolhas
+    if(ch){w.set=true;try{await W.setSlots({id:w.id,keys:JSON.stringify(w.keys)});}catch(e){}}}
   WLIST=l;return WLIST;}
 async function wBtn(c,o){const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color),gs=optGoals(c,o),us=new Set(gs.map(g=>g.src==="count"?"x":(g.unit||"")));
   const parts=gs.map(g=>{let p={cur:0};try{p=goalProgress(g);}catch(e){}const t=+g.target||0,per=g.period||"";return {g:g.id,src:g.src,c:p.done?t:Math.max(0,Math.min(+p.cur||0,t)),t,per,r:per&&per!=="all"?cycleEnd(per):0};});
   const v=optMode(o)==="fix"?Math.abs(+o.value)||0:0;
   return {l:o.l,b:c.name,col,icon:await iconPng(o.ic||c.icon,col),ask:!!o.ask||optKind(c,o)==="stat",val:optNeg(c,o)?-v:v,u:[...us][0]||"",mix:us.size>1,parts};}
+// Bolha no widget: o mesmo anel do TRACKING (aggGoal) e os botões dela na ordem do radial.
+async function wBubData(c){const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color),cg=aggGoal(c);
+  const r={l:c.name,col,icon:await iconPng(c.icon,col),ring:true,opts:c.opts.map(o=>optKey(c,o)),u:"",parts:[]};
+  if(cg){const sel=(cg.sel||[]).filter(g=>g.src==="count"||g.src==="sum");
+    if(sel.length&&sel.length===(cg.sel||[]).length){r.u=cg.g.unit||"";r.parts=sel.map(g=>{let p={cur:0};try{p=goalProgress(g);}catch(e){}const t=+g.target||0,per=g.period||"";return {g:g.id,src:g.src,c:p.done?t:Math.max(0,Math.min(+p.cur||0,t)),t,per,r:per&&per!=="all"?cycleEnd(per):0};});}
+    else{const p=cg.p||goalProgress(cg.g),[n,v]=ringSegs(cg.g,p);Object.assign(r,{n,v,done:!!(p.done||p.claimed),txt:""});}}
+  return r;}
 async function widgetData(){const lv=myLv(),today=dayKey(new Date()),tl=allLogs().filter(l=>dayKey(l.t)===today),nw=wNew();
   const base={lv:lv.L,title:lvName(lv.L),xp:tl.reduce((a,l)=>a+lxp(l),0),logs:tl.length,day:today,dayEnd:cycleEnd("day")};
+  if(nw&&wBub()){const cs=new Set();WLIST.forEach(w=>w.keys.slice(0,w.n).forEach(k=>k&&cs.add(k)));const bubs={},btns={};
+    for(const id of cs){const c=wVis().find(x=>x.id===id);if(!c)continue;bubs[id]=await wBubData(c);for(const o of c.opts)btns[optKey(c,o)]=await wBtn(c,o);}
+    return Object.assign(base,{bubs,btns});}
   if(nw){const ks=new Set();WLIST.forEach(w=>w.keys.slice(0,w.n).forEach(k=>k&&ks.add(k)));const btns={};
     for(const k of ks){const [c,o]=findOpt(k);if(c&&o&&wVis().includes(c))btns[k]=await wBtn(c,o);}
     return Object.assign(base,{btns});}
@@ -3629,21 +3646,22 @@ async function widgetDrain(){const W=WPL();if(!W||!S)return;let r;try{r=await W.
   else wLoad().then(()=>{if(tab==="more"&&!layer.querySelector(".sheet"))render();});
   WSIG="";wPush(true);}
 // Escolha dos botões de um widget: toque num lugar e depois no botão que vai nele.
-function wEdit(id,slot,refresh){const w=WLIST.find(x=>x.id===id)||WLIST[0];if(!w){toast("Coloque o widget na tela inicial primeiro");return;}
+function wEdit(id,slot,refresh){const w=WLIST.find(x=>x.id===id)||WLIST[0];if(!w){toast("Coloque o widget na tela inicial primeiro");return;}const WB=wBub();
   const n=Math.max(2,Math.min(5,w.n||3));if(!WED||WED.id!==w.id)WED={id:w.id,act:0};if(slot!=null)WED.act=Math.max(0,Math.min(n-1,slot));
   if(slot==null&&!refresh){const e=w.keys.slice(0,n).indexOf("");WED.act=e>=0?e:0;}
   const act=WED.act,keys=w.keys.slice(0,5);while(keys.length<5)keys.push("");
-  const cell=(k,i)=>{const [c,o]=k?findOpt(k):[];const a=c&&(AREAS[c.area]||AREAS.body);const on=i===act;
+  const cell=(k,i)=>{const [c,o]=!k?[]:WB?(x=>[x,x&&{l:x.name,ic:x.icon}])(wVis().find(x=>x.id===k)):findOpt(k);const a=c&&(AREAS[c.area]||AREAS.body);const on=i===act;
     return `<button type="button" class="wsl${on?" on":""}${o?"":" empty"}" data-wslot="${i}" aria-pressed="${on}" aria-label="Lugar ${i+1}: ${o?esc(o.l):"vazio"}"${a?` style="--a:${a.color}"`:""}><span class="wsl-i">${o?IC[o.ic]||IC[c.icon]||IC.star:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>`}</span><b>${o?esc(o.l):"Vazio"}</b></button>`;};
   const ord=areaKeys(true),grp=[];wVis().forEach(c=>{let G=grp.find(x=>x.k===c.area);if(!G)grp.push(G={k:c.area,cs:[]});G.cs.push(c);});
   grp.sort((x,y)=>{const i=ord.indexOf(x.k),j=ord.indexOf(y.k);return (i<0?99:i)-(j<0?99:j);});
   const used=keys.slice(0,n);
+  const oneB=c=>{const at=used.indexOf(c.id);return `<button type="button" class="trig" data-wpick="${esc(c.id)}" aria-pressed="${at===act}" style="--a:${(AREAS[c.area]||AREAS.body).color}">${IC[c.icon]||IC.star}<span>${esc(c.name)}</span>${at>=0&&at!==act?`<i class="wpk-n">${at+1}</i>`:""}</button>`;};
   const one=c=>{const a=AREAS[c.area]||AREAS.body;return `<div class="trig-c" style="--a:${a.color}"><div class="trig-h">${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></div><div class="trig-l">${c.opts.map(o=>{const k=optKey(c,o),at=used.indexOf(k),ask=o.ask||optKind(c,o)==="stat";return `<button type="button" class="trig" data-wpick="${esc(k)}" aria-pressed="${at===act}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span>${at>=0&&at!==act?`<i class="wpk-n">${at+1}</i>`:""}${ask?`<i class="wpk-a" title="Abre o app para informar o valor">…</i>`:""}</button>`;}).join("")}</div></div>`;};
-  openSheet(`<div><div class="small muted">Widget na tela inicial</div><h2>Botões do widget</h2></div>
+  openSheet(`<div><div class="small muted">Widget na tela inicial</div><h2>${WB?"Bolhas do widget":"Botões do widget"}</h2></div>
     <div class="wsls" style="--n:${n}">${keys.slice(0,n).map(cell).join("")}</div>
-    <p class="hint">Toque num lugar e depois no botão que vai nele. ${n<5?`Para ganhar mais lugares (até 5), aumente a largura do widget na tela inicial.`:""}${keys[act]&&keys[act].length?` <button class="link" data-wclear>Deixar o lugar ${act+1} vazio</button>`:""}</p>
-    <div class="trigp">${grp.map(G=>{const a=AREAS[G.k]||AREAS.body;return `<div class="trig-q" style="--a:${a.color}"><div class="trig-qh"><i></i><span>${esc(a.name||"")}</span></div>${G.cs.map(one).join("")}</div>`;}).join("")||`<p class="muted">Crie uma quest com bolhas e botões primeiro.</p>`}</div>
-    <p class="hint">No widget, tocar no botão já registra (fica verde com ✓). Botões com … pedem um valor: abrem o app nessa tela.</p>
+    <p class="hint">Toque num lugar e depois ${WB?"na bolha":"no botão"} que vai nele. ${n<5?`Para ganhar mais lugares (até 5), aumente a largura do widget na tela inicial.`:""}${keys[act]&&keys[act].length?` <button class="link" data-wclear>Deixar o lugar ${act+1} vazio</button>`:""}</p>
+    <div class="trigp">${grp.map(G=>{const a=AREAS[G.k]||AREAS.body;return `<div class="trig-q" style="--a:${a.color}"><div class="trig-qh"><i></i><span>${esc(a.name||"")}</span></div>${WB?`<div class="trig-l">${G.cs.map(oneB).join("")}</div>`:G.cs.map(one).join("")}</div>`;}).join("")||`<p class="muted">Crie uma quest com bolhas e botões primeiro.</p>`}</div>
+    <p class="hint">${WB?"No widget, toque na bolha: o radial dela abre por cima da tela inicial. Escolha o botão e confirme com ✓. Botões que pedem um valor abrem o app nessa tela.":"No widget, tocar no botão já registra (fica verde com ✓). Botões com … pedem um valor: abrem o app nessa tela."}</p>
     <div class="actions"><button type="button" class="btn gold" data-cancel>Pronto</button></div>`,sh=>{
     sh.addEventListener("click",async e=>{if(e.target.closest("[data-cancel]")){setTimeout(()=>{if(tab==="more")render();},0);return;}const t=e.target.closest("[data-wslot],[data-wpick],[data-wclear]");if(!t)return;e.stopPropagation();
       if(t.dataset.wslot!=null){WED.act=+t.dataset.wslot;vib(6);wEdit(w.id,null,true);return;}
@@ -3656,14 +3674,14 @@ function wEdit(id,slot,refresh){const w=WLIST.find(x=>x.id===id)||WLIST[0];if(!w
 function widgetHTML(){
   if(wNew()){const ws=WLIST;
     return `<details class="dd acc"><summary><span>Widget na tela inicial</span><span class="dd-n">${ws.length?`${ws.length} ${ws.length===1?"widget":"widgets"}`:"Nenhum"}</span></summary><section class="sec">
-    <p class="hint">Segure num espaço vazio da tela inicial, toque em Widgets e escolha Tracking. A largura define quantos botões cabem: 2 no pequeno, até 5 no maior. Tocar num botão registra na hora; os três pontinhos ou um lugar vazio abrem a escolha dos botões.</p>
-    ${ws.map((w,i)=>{const n=Math.max(2,Math.min(5,w.n||3));return `<div class="log"><div class="d"><b>${ws.length>1?`Widget ${i+1}`:"Seu widget"} · ${n} lugares</b><span>${w.keys.slice(0,n).map(k=>{const o=k&&findOpt(k)[1];return o?esc(o.l):"vazio";}).join(" · ")}</span></div><button class="btn sm gold" data-wedit="${w.id}">Escolher</button></div>`;}).join("")}
+    <p class="hint">${wBub()?"Segure num espaço vazio da tela inicial, toque em Widgets e escolha Tracking. A largura define quantas bolhas cabem: 2 no pequeno, até 5 no maior. Tocar numa bolha abre o radial dela por cima da tela inicial; os três pontinhos ou um lugar vazio abrem a escolha das bolhas.":"Segure num espaço vazio da tela inicial, toque em Widgets e escolha Tracking. A largura define quantos botões cabem: 2 no pequeno, até 5 no maior. Tocar num botão registra na hora; os três pontinhos ou um lugar vazio abrem a escolha dos botões."}</p>
+    ${ws.map((w,i)=>{const n=Math.max(2,Math.min(5,w.n||3));return `<div class="log"><div class="d"><b>${ws.length>1?`Widget ${i+1}`:"Seu widget"} · ${n} lugares</b><span>${w.keys.slice(0,n).map(k=>{const o=!k?null:k.includes(":")?findOpt(k)[1]:(x=>x&&{l:x.name})(wVis().find(x=>x.id===k));return o?esc(o.l):"vazio";}).join(" · ")}</span></div><button class="btn sm gold" data-wedit="${w.id}">Escolher</button></div>`;}).join("")}
     </section></details>`;}
   const vis=wVis(),sel=widgetCats().map(c=>c.id),auto=!Array.isArray(S.widget);
   return `<details class="dd acc"><summary><span>Widget na tela inicial</span><span class="dd-n">${sel.length} ${sel.length===1?"bolha":"bolhas"}</span></summary><section class="sec">
     <p class="hint">Para colocar: segure num espaço vazio da tela inicial do celular, toque em Widgets e escolha Tracking. O widget mostra o nível e até 4 bolhas. O + registra a última opção usada sem abrir o app; tocar na bolha abre o app nela.</p>
     <div class="kinds wsel">${vis.map(c=>{const on=sel.includes(c.id);return `<button type="button" class="kind" data-wcat="${esc(c.id)}" aria-pressed="${on}" style="--a:${(AREAS[c.area]||AREAS.body).color}" ${!on&&sel.length>=4?"disabled":""}>${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></button>`;}).join("")}</div>
-    <p class="hint">${auto?"Agora ele mostra as 4 bolhas que você mais usou nos últimos 14 dias. Toque para escolher as suas.":`Escolhidas por você (até 4). <button class="link" data-wauto>Voltar ao automático</button>`}${WPL()?" Instale o APK novo para o widget de botões (você escolhe de 2 a 5 botões e toca para registrar).":" O widget precisa do APK 1.0.10 ou mais novo."}</p></section></details>`;}
+    <p class="hint">${auto?"Agora ele mostra as 4 bolhas que você mais usou nos últimos 14 dias. Toque para escolher as suas.":`Escolhidas por você (até 4). <button class="link" data-wauto>Voltar ao automático</button>`}${WPL()?" Instale o APK novo para o widget de bolhas (de 2 a 5, com o radial por cima da tela inicial).":" O widget precisa do APK 1.0.10 ou mais novo."}</p></section></details>`;}
 
 /* ---------- Backup no Google Drive (APK): pasta oculta do app, como o WhatsApp ---------- */
 let DRV=null,DRVBUSY="",DRVFILES=null,DRVSNAPT=null,MSIG="";
