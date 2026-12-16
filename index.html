@@ -1267,6 +1267,43 @@ html[data-motion=off] #bg{transition:none}
 .rad-lb{display:flex;flex-direction:column;align-items:center;gap:2px}.rad-o.up .rad-lb{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:110px;flex-direction:column}
 .rad-cy,.k-cy{display:flex;flex-direction:column;align-items:center;gap:1px}.cy-r{quotes:none;display:block;white-space:nowrap}.cy-r::before,.cy-r::after{content:none}.rad-cy em,.k-cy em{font-style:normal}.rad-cy strong,.k-cy strong{font-weight:700;letter-spacing:.04em;font-size:11px;color:var(--fg)}
 .rad-cy,.k-cy{font-family:var(--f-display);font-weight:700;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.1;text-align:center;color:color-mix(in srgb,var(--a) 70%,var(--fg));text-shadow:0 1px 4px #000;max-width:92px}.k-cy{text-shadow:none;margin-top:-2px}
+/* v35: lançar em dia passado */
+button.track-d{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;margin:0;color:var(--fg);text-align:left;-webkit-tap-highlight-color:transparent}
+.track-dv{width:16px;height:16px;flex:none;color:var(--muted);transition:transform .2s ease}
+button.track-d.bk{color:var(--gold)}button.track-d.bk .track-dv{color:var(--gold)}
+.bk-bar{display:flex;align-items:center;gap:8px;margin-top:10px;padding:7px 6px 7px 12px;border-radius:var(--r-s);background:color-mix(in srgb,var(--gold) 13%,rgba(14,16,21,.6));box-shadow:inset 2px 0 0 var(--gold);font-size:13px;color:var(--fg);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);animation:pop .2s ease}
+.bk-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}.bk-t small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-family:var(--f-display);font-weight:700}.bk-t b{color:var(--gold);font-family:var(--f-display);font-size:16px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;animation:bkp 1.6s ease-in-out infinite}
+@keyframes bkp{50%{opacity:.25}}
+.bk-bar button{flex:none;border:0;background:none;color:var(--fg);font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 8px;border-radius:var(--r-xs)}
+.bk-bar .bk-off{background:var(--gold);color:var(--gold-ink)}.bk-bar .bk-ck{width:36px;height:34px;padding:0;display:grid;place-items:center;color:var(--gold)}.bk-ck svg{width:20px;height:20px}
+.bk-in{color:var(--gold);font-weight:700}
+.cpop-bk{font-style:normal;color:var(--gold);font-weight:700}
+.bk-l{display:flex;flex-direction:column;gap:6px}
+.bk-r{display:flex;align-items:center;gap:8px;border-radius:var(--r-s);background:var(--glass2);padding:4px 8px 4px 4px}
+.bk-r.on{box-shadow:inset 2px 0 0 var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.bk-d{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;background:none;border:0;padding:8px;text-align:left;color:var(--fg)}
+.bk-d b{font-family:var(--f-display);font-size:16px;letter-spacing:.03em;text-transform:capitalize}.bk-d span{font-size:12px;color:var(--muted)}
+.ck{display:flex;flex-direction:column;gap:16px}
+.ck-q{display:flex;flex-direction:column;gap:10px}
+.ck-c{display:flex;flex-direction:column;gap:4px;padding-left:2px}
+.ck-r{display:flex;align-items:center;gap:10px;padding:6px 0 6px 2px;border-radius:var(--r-xs);transition:background .15s}
+.ck-r.sel{background:color-mix(in srgb,var(--a) 12%,transparent)}
+.ck-i{position:relative;width:32px;height:32px;flex:none;border-radius:var(--r-xs);display:grid;place-items:center;background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}
+.ck-i svg{width:18px;height:18px}.ck-r.done .ck-i>svg{opacity:.55}
+.ck-ok{position:absolute;right:-4px;top:-4px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#0c0e12}.ck-ok svg{width:10px!important;height:10px!important}
+.ck-n{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.ck-n b{font-weight:700;overflow-wrap:anywhere}
+.ck-n small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.ck-f{border:0;background:none;padding:2px 0;color:var(--a);font-weight:700;font-size:12px;filter:brightness(1.15)}
+.ck-s{display:flex;align-items:center;gap:2px;flex:none}
+.ck-s b{min-width:26px;text-align:center;font-size:17px}
+.ck-b{width:36px;height:36px;border:0;border-radius:var(--r-xs);background:var(--surf2,rgba(255,255,255,.07));color:var(--fg);font-size:20px;line-height:1;display:grid;place-items:center;touch-action:manipulation}
+.ck-b:disabled{opacity:.3}
+.ck-r.sel .ck-s b{color:var(--a);filter:brightness(1.2)}
+.ck-v{flex:none;width:92px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-xs);padding:8px 10px;color:var(--fg);font:inherit;font-size:16px}
+.ck-foot{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom,0px));margin:0 -16px calc(-20px - env(safe-area-inset-bottom,0px));padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:rgb(20,23,29);z-index:2}
+.ck-foot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px;background:linear-gradient(180deg,transparent,rgb(20,23,29));pointer-events:none}
+.mm-ck{align-self:flex-start;margin-top:4px}
 </style>
 
 </head>
@@ -1283,7 +1320,7 @@ html[data-motion=off] #bg{transition:none}
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=33;window.WEB_DATE="2026-12-04T10:17:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=35;window.WEB_DATE="2026-12-16T08:30:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -1377,14 +1414,30 @@ const xpToReach=L=>Math.round(DECAY_K*(60*(L-1)+6*(L-1)*(L-2)));
 const decayW=age=>age<=7*864e5?1:age>=WIN?0:(WIN-age)/(23*864e5); // 100% até 7 dias, cai até 0 no dia 30
 const dayKey=d=>{d=new Date(d);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const monthKey=d=>dayKey(d).slice(0,7);
-function periodStart(p,since){const n=new Date();let s;
+/* v35: lançar em dia passado (últimos 7 dias). BACK = dia escolhido no TRACKING; VNOW = relógio virtual, ligado só enquanto a tela,
+   o radial, a folha da bolha e a recompensa desse dia são montados. Widget, lembretes e o resto continuam no relógio real. */
+let BACK=null,VNOW=0,BACKHID=0;const BACK_DAYS=7;
+function nowD(){return VNOW?new Date(VNOW):new Date();}
+function upTo(t){return !VNOW||t<=VNOW;}
+function backMin(){return dayKey(Date.now()-BACK_DAYS*864e5);}
+function backOk(dk){return !!dk&&dk<dayKey(new Date())&&dk>=backMin();}
+function dayEndT(dk){const d=new Date(dk+"T00:00");d.setDate(d.getDate()+1);return d.getTime()-1;}
+function atDay(dk,fn){const p=VNOW;VNOW=dk?dayEndT(dk):0;try{return fn();}finally{VNOW=p;}}
+function inBack(fn){return function(){const a=arguments,me=this;if(!BACK)return fn.apply(me,a);return atDay(BACK,()=>fn.apply(me,a));};}
+function backT(dk){const n=new Date(),d=new Date(dk+"T00:00");d.setHours(n.getHours(),n.getMinutes(),n.getSeconds(),0);return d.getTime();}
+function bkShort(dk){return new Date(dk+"T12:00").toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"}).replace(".","");}
+function bkLabel(dk){const t=dayKey(new Date()),y=dayKey(Date.now()-864e5);return dk===t?"Hoje":dk===y?"Ontem":bkShort(dk);}
+// descongela o XP do dia lançado em diante (ciclos semanais e mensais andam para frente) e congela de novo com os registros novos
+function thaw(dk){if(!S||!dk||dk>=dayKey(Date.now()-864e5)||dk<backMin())return;const x=Object.assign({},S.xpd||{});let ch=false;Object.keys(x).forEach(k=>{if(k>=dk){delete x[k];ch=true;}});
+  if(ch){S.xpd=x;XPC={key:""};saveState();}freezeDays();}
+function periodStart(p,since){const n=nowD();let s;
   if(p==="day")s=new Date(n.getFullYear(),n.getMonth(),n.getDate());
   else if(p==="week"){s=new Date(n.getFullYear(),n.getMonth(),n.getDate());const wd=(s.getDay()+6)%7;s.setDate(s.getDate()-wd);}
   else if(p==="month")s=new Date(n.getFullYear(),n.getMonth(),1);
   else if(p==="year")s=new Date(n.getFullYear(),0,1);
   else s=since?new Date(since):new Date(0);
   return s.getTime();}
-function periodKey(p){const n=new Date();if(p==="day")return "d"+dayKey(n);if(p==="week"){return "w"+dayKey(periodStart("week"));}if(p==="month")return monthKey(n);if(p==="year")return String(n.getFullYear());return "all";}
+function periodKey(p){const n=nowD();if(p==="day")return "d"+dayKey(n);if(p==="week"){return "w"+dayKey(periodStart("week"));}if(p==="month")return monthKey(n);if(p==="year")return String(n.getFullYear());return "all";}
 
 /* ---------- Modelo inicial (modelo de jogo, não dados) ---------- */
 function template(name,peso,alvo){
@@ -1494,7 +1547,7 @@ function goalProgress(g){
     return {cur,target,pct,done:cur>=target,claimed:false,pk:"m"+target,prev,n:i};}
   if(g.src==="manual"){cur=+g.current||0;pct=target?cur/target:0;}
   else if(g.src==="stat"){const v=statValById(g.statId);cur=v==null?+g.start:v;const span=(+g.start)-target;pct=span?((+g.start)-cur)/span:(cur===target?1:0);}
-  else{const from=periodStart(g.period,g.since),m=goalMatches(g);const ls=allLogs().filter(l=>new Date(l.t).getTime()>=from&&m(l));
+  else{const from=periodStart(g.period,g.since),m=goalMatches(g);const ls=allLogs().filter(l=>{const t=new Date(l.t).getTime();return t>=from&&upTo(t)&&m(l);});
     cur=g.src==="count"?ls.length:ls.reduce((a,l)=>a+(+l.value||0),0);pct=target?cur/target:0;}
   pct=Math.max(0,Math.min(1,pct));
   const pk=periodKey(g.period||"all");const claimed=(g.claims||[]).includes(pk);
@@ -1644,7 +1697,7 @@ function mapHTML(){if(!S)return "";const n=new Date();const m0=new Date(n.getFul
     <p class="hint">Dia forte: 75% ou mais das tasks diárias.</p></div>`;}
 function dk7(y,mo){return y+"-"+String(mo+1).padStart(2,"0");}
 function mapDayHTML(dk){const r=dayScore(dk);const dt=new Date(dk+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
-  return `<div class="mm-sel"><div class="mm-sh"><b>${esc(dt.charAt(0).toUpperCase()+dt.slice(1))}</b><span class="num">${r.sc==null?"sem tasks diárias":Math.round(r.sc*100)+"%"}</span></div>${r.rows.length?r.rows.map(x=>{const a=AREAS[x.q.area]||AREAS.body;return `<div class="mm-r" style="--a:${a.color}"><span>${esc(gName(x.g))}</span><b class="num${x.f0>=1?" ok":""}">${esc(fmtNum(x.v,1))}/${esc(fmtNum(+x.c.target,1))}${x.f0>=1?" ✓":""}</b></div>`;}).join(""):`<p class="small muted">Nenhuma task diária ativa neste dia.</p>`}</div>`;}
+  return `<div class="mm-sel"><div class="mm-sh"><b>${esc(dt.charAt(0).toUpperCase()+dt.slice(1))}</b><span class="num">${r.sc==null?"sem tasks diárias":Math.round(r.sc*100)+"%"}</span></div>${r.rows.length?r.rows.map(x=>{const a=AREAS[x.q.area]||AREAS.body;return `<div class="mm-r" style="--a:${a.color}"><span>${esc(gName(x.g))}</span><b class="num${x.f0>=1?" ok":""}">${esc(fmtNum(x.v,1))}/${esc(fmtNum(+x.c.target,1))}${x.f0>=1?" ✓":""}</b></div>`;}).join(""):`<p class="small muted">Nenhuma task diária ativa neste dia.</p>`}${backOk(dk)?`<button type="button" class="btn sm mm-ck" data-bkck="${dk}">Completar este dia</button>`:""}</div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mday],[data-mnav]");if(!b)return;const w=b.closest(".mmap-w");if(!w)return;e.stopPropagation();
   if(b.dataset.mnav){MAPM=Math.min(1,MAPM+(+b.dataset.mnav));MAPSEL=null;}else{MAPSEL=MAPSEL===b.dataset.mday?null:b.dataset.mday;}
   w.innerHTML=mapHTML();GV++;GC={};},true);
@@ -1677,12 +1730,12 @@ function sfx(kind,big){if(S&&S.fxSound===false)return;const c=ac();if(!c)return;
   if(big)[[1047,.16],[1319,.24],[1568,.32],[2093,.4]].forEach(([f,d])=>tone(c,p+d,f,0,.7,"triangle",.05));}
 function reward(c,o,l,r0){const kind=rwKind(c,o);let big=false,msg="";
   let cl=0;S.quests.forEach(q=>q.goals.forEach(g=>{cl+=(g.claims||[]).length;}));const a=aggGoal(c),p1=a?(a.p||goalProgress(a.g)):null;
-  if(p1&&p1.done&&r0&&r0.p&&!r0.p.done){big=true;msg={day:"Meta de hoje completa",week:"Meta da semana completa",month:"Meta do mês completa"}[a.g.period]||"Meta completa";}
+  if(p1&&p1.done&&r0&&r0.p&&!r0.p.done){big=true;msg={day:BACK?"Meta do dia completa":"Meta de hoje completa",week:"Meta da semana completa",month:"Meta do mês completa"}[a.g.period]||"Meta completa";}
   else if(r0&&cl>r0.cl){big=true;let tg=null,tt=0;S.quests.forEach(q=>q.goals.forEach(g=>{Object.values(g.claimT||{}).forEach(v=>{const t=new Date(v).getTime();if(t>tt){tt=t;tg=g;}});}));msg=tg&&Date.now()-tt<5000?tg.title+" ✓":"Task concluída";}
   sfx(kind,big);vib(big?[14,70,22]:9);if(!rwOn())return;
   document.querySelectorAll(".rw-w").forEach(x=>x.remove());const ar=AREAS[c.area]||AREAS.body;const xp=lxp(l),bon=((xpMap().b||{})[l.id])||0;
   const f0=r0&&r0.p?Math.min(1,r0.p.pct||0):0,f1=p1?Math.min(1,p1.pct||0):0;
-  const cy=a?({day:"hoje",week:"na semana",month:"no mês"}[a.g.period]||""):"";
+  const cy=a?({day:BACK?"no dia":"hoje",week:"na semana",month:"no mês"}[a.g.period]||""):"";
   const sh=v=>a&&a.g.unit==="R$"?"R$ "+fmtNum(v,0):a&&a.g.unit==="min"?(v>=60?String(+(v/60).toFixed(1)).replace(".",",")+"h":Math.round(v)+"m"):fmtNum(v,0);
   const w=document.createElement("div");w.className="rw-w";w.style.setProperty("--a",ar.color);
   w.innerHTML=`<div class="rw${big?" big":""}" role="status"><div class="rw-ic a-${kind}">${rwIcon(kind,c,o)}</div><b class="rw-t">${esc(big?msg:o.l)}</b>${big?`<span class="rw-s">${esc(o.l)}</span>`:""}
@@ -1810,11 +1863,13 @@ function afterXp(gain,area,extra){
   if(gain>0&&!RWQ)toast(`<b>+${fxp(gain)} XP</b> · ${esc(AREAS[area]?AREAS[area].short:"")}${extra||""}`);
   lvCheck(false);prevLevel=myLv().L;
 }
+function pushLog(l){l.id=uid();if(!l.t&&backOk(BACK)){l.t=new Date(backT(BACK)).toISOString();l.late=1;}l.t=l.t||new Date().toISOString();
+  l.area=l.area||KINDS[l.kind].area;l.xp=xpForLog(l);
+  const mk=monthKey(l.t);MONTHS[mk]=(MONTHS[mk]||[]).concat([l]);saveMonth(mk);
+  if(l.kind==="stat"){const st=S.stats.find(s=>s.id===l.statId);if(st&&st.start==null){st.start=l.value;saveState();}}}
 function addLog(l){
   if(!BUMP&&l.kind!=="stat"){const c=cats().find(c=>!c.off&&optMatch(c,l));if(c)BUMP=c.id;}
-  l.id=uid();l.t=l.t||new Date().toISOString();l.area=l.area||KINDS[l.kind].area;l.xp=xpForLog(l);
-  const mk=monthKey(l.t);MONTHS[mk]=(MONTHS[mk]||[]).concat([l]);saveMonth(mk);
-  if(l.kind==="stat"){const st=S.stats.find(s=>s.id===l.statId);if(st&&st.start==null){st.start=l.value;saveState();}}
+  pushLog(l);thaw(dayKey(l.t));
   const got=autoClaim();checkConq();render();const bon=(xpMap().b||{})[l.id]||0;afterXp(lxp(l)+got.reduce((a,x)=>a+x.xp,0),l.area,bon?` · <b class="sug-xp">bônus +${bon}</b>`:"");
   const nk=activeLinks().find(k=>linkFrom(k,l));if(SUGS&&nk&&pendingLinks().some(p=>p.k===nk))setTimeout(()=>showSug(nk),650);
   if(got.length)setTimeout(()=>toast(`✓ <b>${esc(got[got.length-1].t)}</b>${got.length>1?` e mais ${got.length-1}`:""} ${got.reduce((a,x)=>a+x.xp,0)?` · +${fxp(got.reduce((a,x)=>a+x.xp,0))} XP`:""}`),1600);
@@ -1826,7 +1881,7 @@ function autoClaim(){const got=[];if(!S)return got;S.quests.filter(q=>q.status==
 function reconcileClaims(){if(!S)return;let ch=false;S.quests.forEach(q=>q.goals.forEach(g=>{if(!(g.claims||[]).length)return;
   if(g.src==="steps"){const tot=stepTotal(g);const keep=g.claims.filter(k=>!(k[0]==="m"&&+k.slice(1)>tot));if(keep.length!==g.claims.length){g.claims=keep;ch=true;}}
   else if(g.src==="count"||g.src==="sum"){const p=goalProgress(g);if(p.claimed&&!p.done){g.claims=g.claims.filter(k=>k!==p.pk);if(g.claimT)delete g.claimT[p.pk];ch=true;}}}));if(ch)saveState();}
-function delLog(id){for(const mk in MONTHS){if(MONTHS[mk].some(x=>x.id===id)){MONTHS[mk]=MONTHS[mk].filter(x=>x.id!==id);saveMonth(mk);break;}}reconcileClaims();prevLevel=myLv().L;render();}
+function delLog(id){let dk=null;for(const mk in MONTHS){const x=MONTHS[mk].find(x=>x.id===id);if(x){dk=dayKey(x.t);MONTHS[mk]=MONTHS[mk].filter(x=>x.id!==id);saveMonth(mk);break;}}thaw(dk);reconcileClaims();prevLevel=myLv().L;render();}
 function findGoal(qid,gid){const q=S.quests.find(x=>x.id===qid);return [q,q&&q.goals.find(g=>g.id===gid)];}
 function claim(qid,gid){const [q,g]=findGoal(qid,gid);const p=goalProgress(g);if(!p.done||p.claimed)return;g.claims=(g.claims||[]).concat([p.pk]);g.claimT=Object.assign({},g.claimT,{[p.pk]:new Date().toISOString()});saveState();render();afterXp(g.src==="steps"&&g.statId?STEP_XP:0,q.area);}
 function completeQuest(qid){const q=S.quests.find(x=>x.id===qid);q.status="done";q.doneAt=new Date().toISOString();saveState();render();afterXp(+q.xp||0,q.area);}
@@ -2395,7 +2450,7 @@ function qsClick(e){const b=e.target.closest("button");if(!b)return false;const 
 function movePanel(k,dir){const L=PANEL_KEYS.slice();const i=L.indexOf(k),j=i+dir;if(i<0||j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];S.panelOrder=L;saveState();render();}
 function plusLabel(g){if(g.src==="sum")return g.unit==="R$"?"+ R$":"+ min";if(g.src==="stat")return "+";return "+1";}
 function plusBtn(q,g){return `<button class="plus" data-plus="${q.id}|${g.id}" aria-label="Adicionar em ${esc(g.title)}">${plusLabel(g)}</button>`;}
-function goalLogs(g){if(g.src==="steps")return allLogs().filter(l=>l.kind===g.kind);if(g.src!=="sum"&&g.src!=="count")return [];const from=periodStart(g.period,g.since),m=goalMatches(g);return allLogs().filter(l=>m(l)&&new Date(l.t).getTime()>=from);}
+function goalLogs(g){if(g.src==="steps")return allLogs().filter(l=>l.kind===g.kind);if(g.src!=="sum"&&g.src!=="count")return [];const from=periodStart(g.period,g.since),m=goalMatches(g);return allLogs().filter(l=>{const t=new Date(l.t).getTime();return m(l)&&t>=from&&upTo(t);});}
 function quickPlus(qid,gid){const [q,g]=findGoal(qid,gid);if(!g)return;
   if(g.src==="manual"){g.current=(+g.current||0)+1;saveState();render();toast(`<b>+1</b> · ${esc(g.title)}`);return;}
   if(g.src==="count"&&Array.isArray(g.trig)){const sp=trigSpecs(g).filter(x=>!x.o.ask);if(sp.length===1){BUMP=sp[0].c.id;addLog(optLog(sp[0].c,sp[0].o));return;}goalDetail(qid,gid);return;}
@@ -2456,7 +2511,7 @@ function remindHTML(q,g){
     <div class="seg"><button type="button" data-rmode="auto" aria-pressed="${r.mode==="auto"}">Automático</button><button type="button" data-rmode="times" aria-pressed="${r.mode==="times"||!r.mode}">Horários fixos</button><button type="button" data-rmode="interval" aria-pressed="${r.mode==="interval"}">Intervalo</button></div>
     ${cfg}<div class="field"><label>Dias</label>${days}</div>
     <div class="actions" style="justify-content:space-between">${r.on?`<button class="btn ghost" data-roff>Desligar</button>`:"<span></span>"}<button class="btn gold" data-rsave>${r.on?"Atualizar lembrete":"Ativar lembrete"}</button></div>
-    ${cal}<p class="hint">${IS_NATIVE()?(remNative()?"Cada aviso chega com Fiz e Não fiz: Fiz registra sem abrir o app. Se você já fez o que aquele horário pedia, o aviso não chega.":"O celular avisa no horário, mesmo com o app fechado. Quando a task fecha o ciclo, os avisos param até renovar."):NOTIF_OK()?"Com o app aberto ou em segundo plano, ele também avisa por notificação.":"Nesta versão de prévia, o aviso aparece dentro do app quando ele está aberto. Notificação do celular só na versão instalada."}</p></div></details>`;}
+    ${cal}<p class="hint">${IS_NATIVE()?(remNative()?"Cada aviso chega com ✅ Fiz e ❌ Não fiz: ✅ Fiz registra sem abrir o app. Se você já fez o que aquele horário pedia, o aviso não chega.":"O celular avisa no horário, mesmo com o app fechado. Quando a task fecha o ciclo, os avisos param até renovar."):NOTIF_OK()?"Com o app aberto ou em segundo plano, ele também avisa por notificação.":"Nesta versão de prévia, o aviso aparece dentro do app quando ele está aberto. Notificação do celular só na versão instalada."}</p></div></details>`;}
 function IS_NATIVE(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());}catch(e){return false;}}
 function NOTIF_OK(){try{return !IS_NATIVE()&&"Notification" in window&&window.self===window.top;}catch(e){return false;}}
 function askNotify(){try{if(NOTIF_OK()&&Notification.permission==="default")Notification.requestPermission();}catch(e){}}
@@ -2633,7 +2688,7 @@ function logDesc(l){
   return [K.label+(sub?" · "+sub:""),""];
 }
 function logRow(l){const [t,s]=logDesc(l);const a=AREAS[l.area]||AREAS.body;const K=KINDS[l.kind]||{icon:"star"};
-  return `<div class="log" style="--a:${a.color}"><div class="qicon">${(()=>{const [,o]=l.cat&&l.opt?findOpt(l.cat+":"+l.opt):[];return o&&IC[o.ic]?IC[o.ic]:l.kind==="treino"&&l.sub==="cardio"?IC.run:l.kind==="familia"&&l.sub==="casal"?IC.heart:IC[K.icon]||IC.star;})()}</div><div class="d"><b>${esc(t)}</b><span>${esc([s,l.note,new Date(l.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})].filter(Boolean).join(" · "))}</span></div>
+  return `<div class="log" style="--a:${a.color}"><div class="qicon">${(()=>{const [,o]=l.cat&&l.opt?findOpt(l.cat+":"+l.opt):[];return o&&IC[o.ic]?IC[o.ic]:l.kind==="treino"&&l.sub==="cardio"?IC.run:l.kind==="familia"&&l.sub==="casal"?IC.heart:IC[K.icon]||IC.star;})()}</div><div class="d"><b>${esc(t)}</b><span>${esc([s,l.note,l.late?"lançado depois":new Date(l.t).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})].filter(Boolean).join(" · "))}</span></div>
   <span class="x">${lxp(l)?"+"+fxp(lxp(l))+" XP":"·"}</span><button class="btn sm danger" data-dellog="${l.id}" aria-label="Apagar registro">${armed==="l"+l.id?"Confirmar?":"✕"}</button></div>`;}
 function moreHTML(){
   return `<div class="hero"><h1>Ajustes</h1></div>
@@ -2973,7 +3028,7 @@ function aggGoal(c){const gs=linkedGoals(c).map(x=>x[1]);if(!gs.length)return nu
   if(key.startsWith("steps")||(sel.length===1&&g0.src!=="count"))return {g:g0,n:1,sel};
   let cur=0,target=0;sel.forEach(g=>{const t=+g.target||0;target+=t;cur+=Math.min(t,+goalProgress(g).cur||0);});
   const per=g0.period;let extra=0;
-  if(g0.src==="count"&&per&&per!=="all"){const ps=periodStart(per);extra=Math.max(0,allLogs().filter(l=>new Date(l.t).getTime()>=ps&&optMatch(c,l)).length-cur);}
+  if(g0.src==="count"&&per&&per!=="all"){const ps=periodStart(per);extra=Math.max(0,allLogs().filter(l=>{const t=new Date(l.t).getTime();return t>=ps&&upTo(t)&&optMatch(c,l);}).length-cur);}
   const done=target>0&&cur>=target;
   return {g:{src:g0.src,period:per,unit:g0.src==="count"?"x":g0.unit,target},p:{cur,target,pct:target?cur/target:0,done,claimed:done,extra},n:sel.length,sel};}
 function ringInfo(c){const rs=ringsOf(c),all=linkedGoals(c).map(x=>x[1]),fora=all.filter(g=>!rs.some(r=>r.sel.includes(g)));
@@ -2989,7 +3044,7 @@ function ringsOf(c){const gs=linkedGoals(c).map(x=>x[1]).filter(g=>g.src!=="step
   RING_PERS.forEach(per=>{const sel=gs.filter(g=>g.period===per);if(!sel.length)return;const us=[...new Set(sel.map(g=>g.src==="count"?"x":(g.unit||"")))];let cur=0,target=0,g;
     if(us.length===1){sel.forEach(x=>{const t=+x.target||0;target+=t;cur+=Math.min(t,+goalProgress(x).cur||0);});g={src:us[0]==="x"?"count":"sum",period:per,unit:us[0],target};}
     else{sel.forEach(x=>{cur+=Math.min(1,+goalProgress(x).pct||0);});target=sel.length;g={src:"count",period:per,unit:"tasks",target,mixed:1};}
-    let extra=0;if(g.src==="count"&&!g.mixed){const ps=periodStart(per),ms=sel.map(goalMatches);extra=Math.max(0,allLogs().filter(l=>new Date(l.t).getTime()>=ps&&ms.some(m=>m(l))).length-cur);}
+    let extra=0;if(g.src==="count"&&!g.mixed){const ps=periodStart(per),ms=sel.map(goalMatches);extra=Math.max(0,allLogs().filter(l=>{const t=new Date(l.t).getTime();return t>=ps&&upTo(t)&&ms.some(m=>m(l));}).length-cur);}
     const done=target>0&&cur>=target-1e-9;out.push({g,p:{cur,target,pct:target?cur/target:0,done,claimed:done,extra},sel});});return out;}
 const CYL={day:"Diário",week:"Semanal",month:"Mensal"},CYS={day:"hoje",week:"semana",month:"mês"},CYS2={day:"hoje",week:"sem",month:"mês"};
 function catHTML(c){const a=AREAS[c.area]||AREAS.body;const rs=ringsOf(c);const cg=rs.length?rs[0]:aggGoal(c);let ring="",cnt="",sig="0";
@@ -3036,7 +3091,7 @@ function fitOrbs(){const t=tab==="track"?app.querySelector(".track"):document.qu
 window.addEventListener("resize",()=>{if(tab==="track")fitTrack();});
 try{const rf=()=>{if(tab==="track")fitOrbs();else ORBSZ=0;};document.fonts.ready.then(rf);document.fonts.addEventListener("loadingdone",rf);}catch(e){}
 function trackHTML(){setTimeout(fitTrack,0);const by={};cats().filter(c=>!c.off&&c.opts.length&&!(AREAS[c.area]||{}).off).forEach(c=>{(by[c.area]=by[c.area]||[]).push(c);});
-  const today=dayKey(new Date());const tl=allLogs().filter(l=>dayKey(l.t)===today);const xp=tl.reduce((a,l)=>a+lxp(l),0);
+  if(BACK&&!backOk(BACK))BACK=null;const today=dayKey(nowD());const tl=allLogs().filter(l=>dayKey(l.t)===today);const xp=tl.reduce((a,l)=>a+lxp(l),0);
   const t=xpWeek(),lv=myLv();
   const order=areaKeys().filter(k=>by[k]);
   const ts="orb",rs=brl(allLogs().filter(l=>l.kind==="dinheiro").reduce((x,l)=>x+(+l.value||0),0));
@@ -3045,8 +3100,9 @@ function trackHTML(){setTimeout(fitTrack,0);const by={};cats().filter(c=>!c.off&
   const sec=k=>{const a=AREAS[k];return `<section class="tg" style="--a:${a.color}"><h3 class="tg-h"><button class="tg-b" data-qsum="${esc(k)}" aria-label="Resumo de ${esc(a.name)}">${esc(a.name)}</button></h3><div class="tg-l n${by[k].length}">${by[k].map(catHTML).join("")}</div></section>`;};
   const rows=packs.map((r,i)=>{const v=ORBR.length===packs.length?ORBR[i]:0;return `<div class="tg-row${v&&v<64?" tight":""}${v&&ORBW[i]?" "+ORBW[i]:""}" data-n="${r.n}" data-k="${esc(r.ks.length===1?r.ks[0]:"")}"${v?` style="--orb:${v}px${ORBC[i]?`;--cols:${ORBC[i]}`:""}" data-o="${v}"`:""}>${r.ks.map(sec).join("")}</div>`;}).join("");
   return `<div class="track ts-${ts}${ORBSZ&&ORBSZ<64?" tight":""}"${ORBSZ?` style="--orb:${ORBSZ}px"`:""}>
-    <div class="track-h"><div><div class="track-d">${esc(new Date().toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"}).replace(/\./g,""))}</div><div class="track-s"><b class="num">${tl.length}</b> ${tl.length===1?"registro":"registros"} · <b class="num">+${fxp(xp)}</b> XP hoje</div>${(()=>{const pl=SUGS?pendingLinks():[];return pl.length?`<button class="track-bn" data-sugopen="${esc(pl[0].k.id)}">${IC.zap}<span>Bônus: ${pl.map(p=>`${esc((linkOpt(p.k)[1]||{}).l||"")} <b>+${fxp(p.k.xp)}</b>`).join(" · ")}</span></button>`:"";})()}</div>
+    <div class="track-h"><div><button type="button" class="track-d${BACK?" bk":""}" data-bpick aria-label="Escolher o dia para lançar">${esc(nowD().toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"}).replace(/\./g,""))}<svg class="track-dv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="track-s"><b class="num">${tl.length}</b> ${tl.length===1?"registro":"registros"} · <b class="num">+${fxp(xp)}</b> XP ${BACK?"no dia":"hoje"}</div>${(()=>{const pl=SUGS&&!BACK?pendingLinks():[];return pl.length?`<button class="track-bn" data-sugopen="${esc(pl[0].k.id)}">${IC.zap}<span>Bônus: ${pl.map(p=>`${esc((linkOpt(p.k)[1]||{}).l||"")} <b>+${fxp(p.k.xp)}</b>`).join(" · ")}</span></button>`:"";})()}</div>
 <div class="track-a"><button class="link" data-torg>Organizar</button></div></div>
+    ${BACK?`<div class="bk-bar" role="status"><i class="bk-dot" aria-hidden="true"></i><span class="bk-t"><small>Registrando em</small><b>${esc(bkShort(BACK))}</b></span><button type="button" class="bk-ck" data-bkck="${BACK}" aria-label="Checklist do dia">${IC.list||""}</button><button type="button" class="bk-off" data-bkoff>Hoje</button></div>`:""}
     <div class="track-rows">${rows||`<div class="zero-track"><p>Nada para registrar ainda.</p><p class="muted">Crie uma quest e, dentro dela, as bolhas com os botões que você quer tocar aqui.</p><button class="btn gold" data-newq2>+ Criar primeira quest</button></div>`}</div>
   </div>`;}
 function catLast(c){const id=((S.catLast||{})[c.id]);return c.opts.find(o=>o.id===id)||c.opts[0];}
@@ -3100,7 +3156,7 @@ function confirmPop(c,o,x,y,host){document.querySelectorAll(".cpop-w").forEach(e
   const w=document.createElement("div");w.className="cpop-w";w.style.setProperty("--a",a.color);(host||document.body).appendChild(w);
   const br=w.getBoundingClientRect(),W=w.offsetWidth||innerWidth,H=w.offsetHeight||innerHeight,k=W/(br.width||W);
   const px=x==null?W/2:(x-br.left)*k,py=y==null?H/2:(y-br.top)*k;
-  w.innerHTML=`<div class="cpop" role="dialog" aria-label="Confirmar registro"><span class="cpop-i">${IC[o.ic]||IC[c.icon]||IC.star}</span><div class="cpop-t"><small>${esc(c.name)}</small><b>${esc(o.l)}</b></div><button class="cpop-x" data-cpno aria-label="Cancelar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="cpop-ok" data-cpok aria-label="Registrar">${IC.check||"✓"}</button></div>`;
+  w.innerHTML=`<div class="cpop" role="dialog" aria-label="Confirmar registro"><span class="cpop-i">${IC[o.ic]||IC[c.icon]||IC.star}</span><div class="cpop-t"><small>${esc(c.name)}${BACK?` · <em class="cpop-bk">${esc(bkShort(BACK))}</em>`:""}</small><b>${esc(o.l)}</b></div><button class="cpop-x" data-cpno aria-label="Cancelar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="cpop-ok" data-cpok aria-label="Registrar">${IC.check||"✓"}</button></div>`;
   const p=w.firstChild,pw=p.offsetWidth,ph=p.offsetHeight;const nav=document.querySelector(".nav");const nb=nav?(nav.getBoundingClientRect().top-br.top)*k:H;
   const M=10,maxY=Math.min(H,nb)-ph-M;let top=py-ph-26;if(top<M)top=py+26;top=Math.max(M,Math.min(maxY,top));
   const left=Math.max(M,Math.min(W-pw-M,px-pw/2));p.style.left=left+"px";p.style.top=top+"px";
@@ -3125,13 +3181,65 @@ function vib(ms){try{if(navigator.userActivation&&!navigator.userActivation.hasB
   window.addEventListener("mouseup",e=>{if(!H||H.kind!=="m")return;finish(true);});
   app.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-cat]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const c=cats().find(k=>k.id===b.dataset.cat);if(c)catSheet(c);}});
 })();
+/* ---------- v35: completar dia passado ---------- */
+// escolher o dia: hoje + os 7 anteriores. Tocar no dia lança pelo TRACKING; "Checklist" abre a lista do dia inteiro
+function bkPick(){const rows=[];for(let i=0;i<=BACK_DAYS;i++){const dk=dayKey(Date.now()-i*864e5);const r=dayScore(dk);const n=allLogs().filter(l=>dayKey(l.t)===dk).length;
+    const dd=r.rows.filter(x=>x.f0>=1).length,cur=(BACK||dayKey(new Date()))===dk;
+    rows.push(`<div class="bk-r${cur?" on":""}"><button type="button" class="bk-d" data-bkgo="${dk}"><b>${esc(i?bkLabel(dk):"Hoje")}</b><span>${n} ${n===1?"registro":"registros"}${r.rows.length?` · ${dd}/${r.rows.length} diárias`:""}</span></button>${i?`<button type="button" class="btn sm ghost" data-bkck="${dk}">Checklist</button>`:""}</div>`);}
+  openSheet(`<h2>Lançar em outro dia</h2><p class="hint">Esqueceu de registrar? Escolha o dia. Dá para lançar até ${BACK_DAYS} dias atrás; o XP, a constância e o nível são recontados na hora.</p><div class="bk-l">${rows.join("")}</div>
+    <div class="actions"><button class="btn ghost" data-cancel>Fechar</button></div>`);}
+function bkGo(dk){BACK=backOk(dk)?dk:null;closeSheet();if(tab!=="track")tab="track";render();if(BACK)toast(`Lançando em <b>${esc(bkShort(BACK))}</b> · segure uma bolha como sempre`);}
+// checklist do dia: botões agrupados por quest → bolha; nada é lançado até confirmar
+let CK=null;
+function ckRows(dk){const by={};cats().filter(c=>!c.off&&c.opts.length&&!(AREAS[c.area]||{}).off).forEach(c=>{const os=c.opts.filter(o=>optKind(c,o)!=="stat");if(os.length)(by[c.area]=by[c.area]||[]).push([c,os]);});
+  const dl=allLogs().filter(l=>dayKey(l.t)===dk);
+  return areaKeys().filter(k=>by[k]).map(k=>{const a=AREAS[k];return `<div class="ck-q" style="--a:${a.color}"><div class="trig-qh"><i></i><span>${esc(a.name)}</span></div>${by[k].map(([c,os])=>`<div class="ck-c"><div class="trig-h">${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></div>${os.map(o=>{
+    const key=c.id+":"+o.id,had=dl.filter(l=>l.cat===c.id&&l.opt===o.id).length,tot=optTotal(c,o),dn=optDone(c,o);
+    let rem=0;optGoals(c,o).forEach(g=>{if(g.src!=="count"||!(+g.target>0))return;const p=goalProgress(g);rem=Math.max(rem,Math.ceil((+g.target)-(+p.cur||0)));});
+    const sub=[had?`já tinha ${had}`:"",tot?optTotTxt(tot):""].filter(Boolean).join(" · ");
+    const ctl=o.ask?`<input class="ck-v" data-ckv="${esc(key)}" inputmode="decimal" placeholder="${esc(optUnit(c,o)||"valor")}" aria-label="Valor de ${esc(o.l)}">`
+      :`<div class="ck-s"><button type="button" class="ck-b" data-ckd="${esc(key)}|-1" aria-label="Menos ${esc(o.l)}" disabled>−</button><b class="num" data-ckn="${esc(key)}">0</b><button type="button" class="ck-b" data-ckd="${esc(key)}|1" aria-label="Mais ${esc(o.l)}">+</button></div>`;
+    return `<div class="ck-r${dn?" done":""}"><span class="ck-i">${IC[o.ic]||IC.star}${dn?`<i class="ck-ok">${IC.check}</i>`:""}</span><div class="ck-n"><b>${esc(o.l)}</b>${sub||(!o.ask&&rem>0&&rem<=30)?`<small>${esc(sub)}${!o.ask&&rem>0&&rem<=30?`${sub?" · ":""}<button type="button" class="ck-f" data-ckf="${esc(key)}|${rem}">+${rem} p/ meta</button>`:""}</small>`:""}</div>${ctl}</div>`;}).join("")}</div>`).join("")}</div>`;}).join("");}
+function ckCount(){let n=0;Object.values(CK.n).forEach(v=>n+=v);Object.values(CK.v).forEach(v=>{if(v>0)n++;});return n;}
+function ckFoot(sh){const n=ckCount(),b=sh.querySelector("[data-ckgo]");if(!b)return;b.disabled=!n;b.textContent=n?`Lançar ${n} ${n===1?"registro":"registros"}`:"Lançar";}
+function bkSheet(dk){if(!backOk(dk)){toast(`Só dá para lançar até ${BACK_DAYS} dias atrás`);return;}CK={dk,n:{},v:{}};
+  const dt=new Date(dk+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  const body=atDay(dk,()=>ckRows(dk));
+  openSheet(`<div><div class="small muted">Completar o dia</div><h2>${esc(dt.charAt(0).toUpperCase()+dt.slice(1))}</h2></div>
+    <p class="hint">Marque o que você fez nesse dia. Nada é lançado até você confirmar.</p>
+    <div class="ck">${body||`<div class="hint">Nenhuma bolha com botões ainda.</div>`}</div>
+    <div class="actions ck-foot"><button class="btn ghost" data-cancel>Cancelar</button><button class="btn gold" data-ckgo disabled>Lançar</button></div>`,sh=>{
+    const setN=(key,v)=>{v=Math.max(0,Math.min(50,v));if(v)CK.n[key]=v;else delete CK.n[key];const el=sh.querySelector(`[data-ckn="${CSS.escape(key)}"]`);if(el){el.textContent=v;el.closest(".ck-r").classList.toggle("sel",v>0);}
+      const m=sh.querySelector(`[data-ckd="${CSS.escape(key+"|-1")}"]`);if(m)m.disabled=!v;ckFoot(sh);};
+    sh.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+      if(b.dataset.ckd){const i=b.dataset.ckd.lastIndexOf("|"),key=b.dataset.ckd.slice(0,i);setN(key,(CK.n[key]||0)+(+b.dataset.ckd.slice(i+1)));vib(6);return;}
+      if(b.dataset.ckf){const i=b.dataset.ckf.lastIndexOf("|"),key=b.dataset.ckf.slice(0,i);setN(key,+b.dataset.ckf.slice(i+1));vib(8);return;}
+      if(b.hasAttribute("data-ckgo")){bkCommit();return;}});
+    sh.addEventListener("input",e=>{const f=e.target.closest("[data-ckv]");if(!f)return;const v=num(f.value);if(isFinite(v)&&v>0)CK.v[f.dataset.ckv]=v;else delete CK.v[f.dataset.ckv];f.closest(".ck-r").classList.toggle("sel",isFinite(v)&&v>0);ckFoot(sh);});});}
+function bkCommit(){if(!CK||!backOk(CK.dk))return;const dk=CK.dk,ls=[];
+  Object.entries(CK.n).forEach(([key,n])=>{const [c,o]=findOpt(key);if(!c||!o)return;for(let j=0;j<n;j++)ls.push(optLog(c,o));});
+  Object.entries(CK.v).forEach(([key,v])=>{const [c,o]=findOpt(key);if(!c||!o)return;const l=optLog(c,o);l.value=optNeg(c,o)?-v:v;ls.push(l);});
+  if(!ls.length)return;const t0=Math.min(backT(dk),dayEndT(dk)-ls.length*1000);
+  ls.forEach((l,i)=>{l.t=new Date(t0+i*1000).toISOString();l.late=1;pushLog(l);});
+  thaw(dk);reconcileClaims();autoClaim();checkConq();CK=null;closeSheet();render();
+  const xp=ls.reduce((a,l)=>a+lxp(l),0),r=dayScore(dk),dd=r.rows.filter(x=>x.f0>=1).length;
+  vib([14,70,22]);toast(`<b>${esc(bkShort(dk))}</b> · ${ls.length} ${ls.length===1?"registro lançado":"registros lançados"}${xp?` · +${fxp(xp)} XP`:""}${r.rows.length?` · ${dd}/${r.rows.length} diárias`:""}`);
+  lvCheck(false);prevLevel=myLv().L;}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bpick],[data-bkgo],[data-bkck],[data-bkoff]");if(!b)return;
+  if(b.hasAttribute("data-bpick")){vib(6);bkPick();return;}
+  if(b.dataset.bkgo){bkGo(b.dataset.bkgo);return;}
+  if(b.dataset.bkck){e.stopPropagation();bkSheet(b.dataset.bkck);return;}
+  if(b.hasAttribute("data-bkoff")){BACK=null;render();toast("De volta para hoje");}});
+// saiu do app por mais de 3 min: volta para hoje (ninguém lança no dia errado sem perceber)
+document.addEventListener("visibilitychange",()=>{if(document.hidden){BACKHID=Date.now();return;}if(BACK&&BACKHID&&Date.now()-BACKHID>180000){BACK=null;render();}});
+trackHTML=inBack(trackHTML);catSheet=inBack(catSheet);radOpen=inBack(radOpen);rwSnap=inBack(rwSnap);reward=inBack(reward);
 /* toque: detalhes da categoria (tasks ligadas, registrar, últimos registros) */
 let CATOPEN=null;
 function catLogs(c){const ks=new Set(c.opts.map(o=>optKind(c,o)));return allLogs().filter(l=>l.cat?l.cat===c.id:ks.has(l.kind)).sort((a,b)=>a.t<b.t?1:-1);} // registro novo: pela bolha onde foi feito; antigo: pelo tipo
 function catSheet(c,refresh){SHREF=!!refresh;CATOPEN=c.id;const a=AREAS[c.area]||AREAS.body;const ks=new Set(c.opts.map(o=>optKind(c,o)).filter(k=>k!=="stat"));
   const goals=linkedGoals(c);
   const ls=catLogs(c).slice(0,6);
-  openSheet(`<div class="mgr-head" style="--a:${a.color}"><span class="qicon" style="width:52px;height:52px;border-radius:16px">${IC[c.icon]||IC.star}</span><div style="min-width:0"><div class="small muted">${esc(a.name)}</div><h2>${esc(c.name)}</h2></div></div>
+  openSheet(`<div class="mgr-head" style="--a:${a.color}"><span class="qicon" style="width:52px;height:52px;border-radius:16px">${IC[c.icon]||IC.star}</span><div style="min-width:0"><div class="small muted">${esc(a.name)}${BACK?` · <b class="bk-in">lançando em ${esc(bkShort(BACK))}</b>`:""}</div><h2>${esc(c.name)}</h2></div></div>
     <div class="kinds" style="--a:${a.color}">${c.opts.map(o=>{const dn=optDone(c,o);return `<button class="kind${dn?" kdone":""}" data-copt="${esc(o.id)}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span>${optCntHTML(c,o,"k-cy")}${dn?`<i class="k-ok" aria-label="tasks completas">${IC.check}</i>`:""}</button>`;}).join("")}</div>
     ${goals.length?`<div class="sec" style="gap:0"><h2 class="sub">Tasks desta bolha</h2><div class="quest" style="--a:${a.color}">${goals.map(([q,g])=>goalHTML(q,g,false)).join("")}</div></div>`:""}
     <details class="dd"><summary><span>Últimos registros</span><span class="dd-n num">${ls.length}</span></summary><div class="day-l">${ls.map(logRow).join("")||`<div class="hint">Nada registrado ainda.</div>`}</div></details>
@@ -3383,7 +3491,7 @@ function genPlan(){const out=[],now=Date.now();if(!S)return out;
   Object.keys(NOTIF_DEF).forEach(k=>{const c=ncfg(k);if(!c.on||!hm(c.t))return;const span=k==="mes"?32:k==="semana"?8:3;
     for(let i=0;i<span;i++){const d=new Date();d.setDate(d.getDate()+i);const at=nAt(d,hm(c.t));if(at<=now+60000)continue;let it=null;try{it=nItem(k,at);}catch(e){}if(it)out.push(Object.assign({at,k},it));}});
   return out.sort((a,b)=>a.at-b.at);}
-function remActs(g){return trigSpecs(g).filter(x=>!x.o.ask&&optMode(x.o)!=="stat").slice(0,2).map((x,i,A)=>({cat:x.c.id,opt:x.o.id,l:x.o.l,b:A.length>1?"Fiz · "+x.o.l:"Fiz",w:g.src==="sum"?Math.max(1,Math.round(Math.abs(+x.o.value||0))):1}));}
+function remActs(g){return trigSpecs(g).filter(x=>!x.o.ask&&optMode(x.o)!=="stat").slice(0,2).map((x,i,A)=>({cat:x.c.id,opt:x.o.id,l:x.o.l,b:A.length>1?"✅ Fiz · "+x.o.l:"✅ Fiz",w:g.src==="sum"?Math.max(1,Math.round(Math.abs(+x.o.value||0))):1}));}
 function taskPlan(fromT,toT){const out=[];if(!S)return out;
   liveQuests().forEach(q=>q.goals.filter(g=>!g.off&&g.remind&&g.remind.on).forEach(g=>{let until=0,pr=null;try{pr=goalProgress(g);if(pr.done&&g.src!=="steps")until=cycleEnd(g.period);}catch(e){}
     const days=g.remind.days||[0,1,2,3,4,5,6],times=remTimesOf(g),t=+g.target||0,isC=g.src==="count"||g.src==="sum";
@@ -3428,7 +3536,7 @@ function notifInner(){const now=Date.now();const tp=taskPlan(now,now+864e5),gp=g
   return `${perm}<details class="dd acc" data-nk="wake"><summary><span>Acordar e dormir</span><span class="dd-n">${esc(wk.w)} · ${esc(wk.b)}</span></summary><section class="sec">
     <div class="row2"><div class="field" style="min-width:0"><label for="wk-w">Acordo às</label><input id="wk-w" type="time" style="width:100%;min-width:0;box-sizing:border-box" data-wake="w" value="${esc(wk.w)}"></div><div class="field" style="min-width:0"><label for="wk-b">Durmo às</label><input id="wk-b" type="time" style="width:100%;min-width:0;box-sizing:border-box" data-wake="b" value="${esc(wk.b)}"></div></div>
     <p class="hint">Os lembretes automáticos das tasks se espalham dentro dessa janela. Ex.: água 8x por dia vira um aviso a cada ~2 h; escovar os dentes fica depois de acordar, no almoço e 1 h antes de dormir.</p></section></details>
-  <div class="log"><div class="d"><b>Testar lembrete</b><span>Chega em 5 s, com Fiz e Não fiz</span></div><button class="btn sm gold" data-remtest>Testar agora</button></div>
+  <div class="log"><div class="d"><b>Testar lembrete</b><span>Chega em 5 s, com ✅ Fiz e ❌ Não fiz</span></div><button class="btn sm gold" data-remtest>Testar agora</button></div>
   <details class="dd acc" data-nk="next" open><summary><span>Próximas 24 horas</span><span class="dd-n">${next.length?next.length+(next.length===1?" aviso":" avisos"):"nada agendado"}</span></summary><section class="sec nnext">
     ${next.length?next.slice(0,14).map(x=>`<div class="log nx"${x.go?" "+x.go+' role="button" tabindex="0"':""}><span class="nx-t num">${esc(nWhen(x.at))}</span><div class="d"><b>${esc(x.n)}</b><span>${esc(x.s)}</span></div>${x.go?`<span class="nx-go" aria-hidden="true">›</span>`:""}</div>`).join("")+(next.length>14?`<p class="hint">e mais ${next.length-14}</p>`:""):`<p class="hint">Nenhum aviso nas próximas 24 horas.</p>`}
     <p class="hint">${sm.on?"Os lembretes inteligentes não entram na lista: só chegam se você estiver ficando para trás.":"Toque num lembrete de task para abrir a task."}</p></section></details>
@@ -3483,7 +3591,7 @@ async function widgetData(){const lv=myLv(),today=dayKey(new Date()),tl=allLogs(
 function wPush(now){const W=WPL();if(!W||!S)return;clearTimeout(WT);WT=setTimeout(async()=>{try{const d=await widgetData(),js=JSON.stringify(d);if(js===WSIG)return;await W.update({data:js});WSIG=js;}catch(e){}},now?60:1500);}
 async function widgetDrain(){const W=WPL();if(!W||!S)return;let r;try{r=await W.drain();}catch(e){return;}
   let q=[];try{q=JSON.parse(r.queue||"[]");}catch(e){}let n=0;RWQ=true;
-  q.forEach(it=>{const c=cats().find(x=>x.id===it.cat),o=c&&c.opts.find(x=>x.id===it.opt);if(!c||!o)return;const l=optLog(c,o);if(it.t)l.t=new Date(+it.t).toISOString();addLog(l);n++;});
+  q.forEach(it=>{const c=cats().find(x=>x.id===it.cat),o=c&&c.opts.find(x=>x.id===it.opt);if(!c||!o)return;const l=optLog(c,o);l.t=new Date(it.t?+it.t:Date.now()).toISOString();addLog(l);n++;});
   RWQ=false;if(n){render();setTimeout(()=>toast(`<b>${n}</b> ${n===1?"registro feito":"registros feitos"} fora do app`),300);}
   if(r.task){const [qi,gi]=String(r.task).split("|");const q=S.quests.find(y=>y.id===qi),g=q&&q.goals.find(y=>y.id===gi);if(g)setTimeout(()=>{closeSheet();goalDetail(qi,gi);},350);}
   if(r.open){const c=cats().find(x=>x.id===r.open);if(tab!=="track"){tab="track";LASTHTML="";app.innerHTML="";render();}if(c)setTimeout(()=>catSheet(c),250);}
@@ -3551,16 +3659,16 @@ function remNative(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.
 let RSIG="";
 // "Testar agora": manda um aviso de verdade em 5 s, de uma task que ainda falta, com os botões Fiz / Não fiz.
 async function remTest(){const P=window.Capacitor&&window.Capacitor.Plugins,LN=P&&P.LocalNotifications,W=WPL();
-  if(!IS_NATIVE()||!W||!remNative()){toast("O teste com Fiz / Não fiz precisa do app instalado (APK 1.0.12 ou mais novo).");return;}
+  if(!IS_NATIVE()||!W||!remNative()){toast("O teste com ✅ Fiz / ❌ Não fiz precisa do app instalado (APK 1.0.12 ou mais novo).");return;}
   try{let pm=await LN.checkPermissions();if(pm.display!=="granted")pm=await LN.requestPermissions();if(pm.display!=="granted"){toast("As notificações estão bloqueadas para o Tracking. Libere em Configurações do Android → Apps → Tracking → Notificações.");return;}}catch(e){}
   let qg=null;liveQuests().some(q=>q.goals.some(g=>{if(remOk(g)&&remActs(g).length){let d=false;try{d=goalProgress(g).done;}catch(e){}if(!d){qg=[q,g];return true;}}return false;}));
   if(!qg)liveQuests().some(q=>q.goals.some(g=>{if(remOk(g)&&remActs(g).length){qg=[q,g];return true;}return false;}));
   if(!qg){toast("Nenhuma task com botão para testar.");return;}const [q,g]=qg,now=Date.now();
-  const base=taskPlan(now+30000,now+8*864e5).slice(0,299).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
-  base.unshift({id:1999,at:now+5000,title:gName(g),body:"Teste · toque em Fiz para registrar de verdade",q:q.id,g:g.id,left:1,cs:now,keys:[],acts:remActs(g),color:cssCol((AREAS[q.area]||AREAS.body).color)});
+  const base=taskPlan(now+30000,now+8*864e5).slice(0,299).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),skip:"❌ Não fiz",color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
+  base.unshift({id:1999,at:now+5000,title:gName(g),body:"Teste · toque em ✅ Fiz para registrar de verdade",q:q.id,g:g.id,left:1,cs:now,keys:[],acts:remActs(g),skip:"❌ Não fiz",color:cssCol((AREAS[q.area]||AREAS.body).color)});
   try{await W.reminders({list:JSON.stringify(base),snd:!(S.fxSound===false)});RSIG="";toast("Teste enviado: o aviso chega em 5 segundos. Pode bloquear a tela.");}catch(e){toast("Não consegui agendar o teste.");}}
 function remPush(force){const W=WPL();if(!W||!S||!remNative())return;const now=Date.now();
-  const list=taskPlan(now+30000,now+8*864e5).slice(0,300).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
+  const list=taskPlan(now+30000,now+8*864e5).slice(0,300).map((n,i)=>({id:1000+i,at:n.at,title:n.title,body:n.body,q:n.q.id,g:n.g.id,left:n.left,cs:n.cs,keys:(n.g.trig||[]).slice(),acts:remActs(n.g),skip:"❌ Não fiz",color:cssCol((AREAS[n.q.area]||AREAS.body).color)}));
   const snd=!(S.fxSound===false),sig=JSON.stringify(list)+snd;if(sig===RSIG&&!force)return;W.reminders({list:JSON.stringify(list),snd}).then(()=>{RSIG=sig;}).catch(()=>{});}
 function nativePlan(){const now=Date.now();if(!S)return [];
   const out=remNative()?[]:taskPlan(now+30000,now+15*864e5);
