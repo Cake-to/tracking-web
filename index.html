@@ -1329,7 +1329,7 @@ button.track-d.bk{color:var(--gold)}button.track-d.bk .track-dv{color:var(--gold
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=39;window.WEB_DATE="2026-12-16T19:10:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=40;window.WEB_DATE="2026-12-17T07:50:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3578,9 +3578,9 @@ document.addEventListener("change",e=>{if(!S)return;const t=e.target;
 let WSIG="",WT=null;const WICON={};
 function WPL(){const C=window.Capacitor;return C&&C.Plugins&&C.Plugins.TrackingWidget;}
 function cssCol(c){const m=/^var\((--[\w-]+)\)$/.exec(c||"");return (m?getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim():c)||"#f0c24b";}
-function iconPng(ic,col){const k=ic+"|"+col;if(WICON[k]!=null)return Promise.resolve(WICON[k]);
-  return new Promise(res=>{const svg=(IC[ic]||IC.star).replace("<svg ",`<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" color="${col}" `);const im=new Image();
-    im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=72;c.getContext("2d").drawImage(im,0,0,72,72);WICON[k]=c.toDataURL("image/png").split(",")[1];}catch(e){WICON[k]="";}res(WICON[k]);};
+function iconPng(ic,col,sz){sz=sz||72;const k=ic+"|"+col+"|"+sz;if(WICON[k]!=null)return Promise.resolve(WICON[k]);
+  return new Promise(res=>{const svg=(IC[ic]||IC.star).replace("<svg ",`<svg xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}" color="${col}" `);const im=new Image();
+    im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=sz;c.getContext("2d").drawImage(im,0,0,sz,sz);WICON[k]=c.toDataURL("image/png").split(",")[1];}catch(e){WICON[k]="";}res(WICON[k]);};
     im.onerror=()=>{WICON[k]="";res("");};im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);});}
 function wVis(){return cats().filter(c=>!c.off&&c.opts.length&&!(AREAS[c.area]||{}).off);}
 function widgetCats(){const vis=wVis();let ids;
@@ -3614,16 +3614,17 @@ async function wLoad(){const W=WPL();if(!W||!wNew()){WLIST=[];return WLIST;}let 
 async function wBtn(c,o){const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color),gs=optGoals(c,o),us=new Set(gs.map(g=>g.src==="count"?"x":(g.unit||"")));
   const parts=gs.map(g=>{let p={cur:0};try{p=goalProgress(g);}catch(e){}const t=+g.target||0,per=g.period||"";return {g:g.id,src:g.src,c:p.done?t:Math.max(0,Math.min(+p.cur||0,t)),t,per,r:per&&per!=="all"?cycleEnd(per):0};});
   const v=optMode(o)==="fix"?Math.abs(+o.value)||0:0;
-  return {l:o.l,b:c.name,col,icon:await iconPng(o.ic||c.icon,col),ask:!!o.ask||optKind(c,o)==="stat",val:optNeg(c,o)?-v:v,u:[...us][0]||"",mix:us.size>1,parts};}
+  return {l:o.l,b:c.name,col,icon:await iconPng(o.ic||c.icon,col,wBub()?144:72),ask:!!o.ask||optKind(c,o)==="stat",val:optNeg(c,o)?-v:v,u:[...us][0]||"",mix:us.size>1,parts};}
 // Bolha no widget: o mesmo anel do TRACKING (aggGoal) e os botões dela na ordem do radial.
 async function wBubData(c){const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color),cg=aggGoal(c);
-  const r={l:c.name,col,icon:await iconPng(c.icon,col),ring:true,opts:c.opts.map(o=>optKey(c,o)),u:"",parts:[]};
+  const r={l:c.name,col,icon:await iconPng(c.icon,col,144),ring:true,opts:c.opts.map(o=>optKey(c,o)),u:"",parts:[]};
   if(cg){const sel=(cg.sel||[]).filter(g=>g.src==="count"||g.src==="sum");
     if(sel.length&&sel.length===(cg.sel||[]).length){r.u=cg.g.unit||"";r.parts=sel.map(g=>{let p={cur:0};try{p=goalProgress(g);}catch(e){}const t=+g.target||0,per=g.period||"";return {g:g.id,src:g.src,c:p.done?t:Math.max(0,Math.min(+p.cur||0,t)),t,per,r:per&&per!=="all"?cycleEnd(per):0};});}
     else{const p=cg.p||goalProgress(cg.g),[n,v]=ringSegs(cg.g,p);Object.assign(r,{n,v,done:!!(p.done||p.claimed),txt:""});}}
   return r;}
 async function widgetData(){const lv=myLv(),today=dayKey(new Date()),tl=allLogs().filter(l=>dayKey(l.t)===today),nw=wNew();
-  const base={lv:lv.L,title:lvName(lv.L),xp:tl.reduce((a,l)=>a+lxp(l),0),logs:tl.length,day:today,dayEnd:cycleEnd("day")};
+  let lvT=null;try{lvT=lvTrend(null,lv);}catch(e){}
+  const base={lv:lv.L,title:lvName(lv.L),lvP:lv.max?1:lv.pct,lvMax:!!lv.max,...(lvT==null?{}:{lvT}),xp:tl.reduce((a,l)=>a+lxp(l),0),logs:tl.length,day:today,dayEnd:cycleEnd("day")};
   // todas as bolhas vão junto: um widget recém-colocado já nasce pronto (def), sem precisar abrir o app
   if(nw&&wBub()){const cs=new Set(wVis().map(c=>c.id));const bubs={},btns={};
     for(const id of cs){const c=wVis().find(x=>x.id===id);if(!c)continue;bubs[id]=await wBubData(c);for(const o of c.opts)btns[optKey(c,o)]=await wBtn(c,o);}
@@ -3643,6 +3644,7 @@ async function widgetDrain(){const W=WPL();if(!W||!S)return;let r;try{r=await W.
   if(r.task){const [qi,gi]=String(r.task).split("|");const q=S.quests.find(y=>y.id===qi),g=q&&q.goals.find(y=>y.id===gi);if(g)setTimeout(()=>{closeSheet();goalDetail(qi,gi);},350);}
   if(r.open){const c=cats().find(x=>x.id===r.open);if(tab!=="track"){tab="track";LASTHTML="";app.innerHTML="";render();}if(c)setTimeout(()=>catSheet(c),250);}
   if(r.wopt){const [c,o]=findOpt(r.wopt);if(c&&o){BACK=null; /* veio do widget: é agora */if(tab!=="track"){tab="track";LASTHTML="";app.innerHTML="";render();}setTimeout(()=>{closeSheet();doOpt(c,o);},300);}}
+  if(r.wtab&&["home","quests","track"].includes(r.wtab)){tab=r.wtab;LASTHTML="";app.innerHTML="";closeSheet();render();window.scrollTo(0,0);}
   if(r.wcfg){const [id,sl]=String(r.wcfg).split("|").map(Number);await wLoad();setTimeout(()=>wEdit(id,sl>=0?sl:null),r.wopt?0:300);}
   else wLoad().then(()=>{if(tab==="more"&&!layer.querySelector(".sheet"))render();});
   WSIG="";wPush(true);}
