@@ -1198,6 +1198,16 @@ html[data-motion=off] #bg{transition:none}
 .cat-c em{font-style:normal;font-family:var(--f-display);font-weight:700;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:5px;color:color-mix(in srgb,var(--a) 45%,var(--muted))}
 .cat-c b.num{color:var(--fg);font-weight:700}.cat-c i{font-style:normal}
 .cat-c .tick{margin-left:4px;color:var(--a);font-weight:800}
+.cat-l.lg{font-size:.86em!important;letter-spacing:-.01em!important}
+.fr-t{display:flex;flex-direction:column}
+.fr-r{display:grid;grid-template-columns:minmax(min-content,1fr) repeat(4,minmax(28px,auto));gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid #ffffff0f}
+.fr-r:last-child{border-bottom:0}
+.fr-r>b{text-align:right;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.fr-r .fr-m{color:var(--a)}.fr-r .fr-p{color:var(--muted);font-weight:600}
+.fr-h{padding:0 0 4px;align-items:end}.fr-h>b{font-family:var(--f-display);font-size:8.5px;line-height:1.15;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.fr-n{display:flex;align-items:center;gap:8px;min-width:0}.fr-n svg{width:20px;height:20px;flex:none;color:var(--a)}
+.fr-n>span{display:flex;flex-direction:column;min-width:0}.fr-n b{font-weight:600;line-height:1.2}.fr-n small{font-size:11px;line-height:1.2;color:var(--muted)}
+.fr-p0{display:flex;flex-direction:column;gap:12px}.fr-g .tot-r{cursor:pointer}
 .cat-c.ok b.num,.cat-c.ok i{color:color-mix(in srgb,var(--a) 70%,var(--fg))}
 .cat-c .cat-x{margin-left:4px}
 .track.tight .cat-c{font-size:11px}.track.tight .cat-c em{font-size:9px;margin-right:4px}
@@ -1329,7 +1339,7 @@ button.track-d.bk{color:var(--gold)}button.track-d.bk .track-dv{color:var(--gold
 
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=40;window.WEB_DATE="2026-12-17T07:50:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=41;window.WEB_DATE="2026-12-17T08:30:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -1580,10 +1590,10 @@ function weeksHistory(){ // todas as semanas desde o início, mais recente prime
   if(!S)return [];const cur=periodStart("week");const first=new Date(weekKey(Math.min(new Date(S.createdAt).getTime(),...allLogs().map(l=>new Date(l.t).getTime()),Date.now()))+"T00:00").getTime();
   const out=[];for(let ws=cur;ws>=first-1000;){const we=new Date(ws);we.setDate(we.getDate()+7);const x=xpTotals(ws,we.getTime()),T=periodSum(ws,we.getTime());const end=Math.min(we.getTime(),Date.now());out.push({ws,we:we.getTime(),xp:x.total,by:x.by,L:lvAt(end),T,current:ws===cur});const p=new Date(ws);p.setDate(p.getDate()-7);ws=p.getTime();}
   return out;}
-function streak(){const days=new Set(allLogs().map(l=>dayKey(l.t)));let n=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function streak(){const days=new Set(coreLogs().map(l=>dayKey(l.t)));let n=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1);}return n;}
 /* v20: resumo genérico de um período: tasks (pelos botões) e stats */
 function taskAmt(g,n,v){const u=(g.unit||"").trim();return g.src==="sum"?fmtVal(v,u):(u&&!/^x$|^vezes?$/i.test(u)?fmtNum(n)+" "+(n===1?u.replace(/ões$/,"ão").replace(/ães$/,"ão").replace(/s$/,""):u):fmtNum(n)+(n===1?" vez":" vezes"));}
-function periodSum(fromT,toT){const L=allLogs().filter(l=>{const t=new Date(l.t).getTime();return (!fromT||t>=fromT)&&(!toT||t<toT);});
+function periodSum(fromT,toT){const L=coreLogs().filter(l=>{const t=new Date(l.t).getTime();return (!fromT||t>=fromT)&&(!toT||t<toT);});
   const tasks=[];S.quests.filter(q=>q.type==="main"&&!q.archived).forEach(q=>q.goals.filter(g=>!g.off&&(g.src==="count"||g.src==="sum")).forEach(g=>{const m=goalMatches(g),ls=L.filter(m);if(!ls.length)return;const n=ls.length,v=g.src==="sum"?ls.reduce((x,l)=>x+(+l.value||0),0):n;tasks.push({q,g,n,v,txt:taskAmt(g,n,v)});}));
   tasks.sort((a,b)=>b.n-a.n);
   const stats=(S.stats||[]).map(st=>{let d=null;if(statIsSum(st)){const tr=new Set(st.trig||[]);const ls=L.filter(l=>l.cat&&l.opt&&tr.has(l.cat+":"+l.opt));if(ls.length)d=ls.reduce((x,l)=>x+(+l.value||0),0);}
@@ -1614,7 +1624,7 @@ function conqDefs(){if(!S)return [];const qs=S.quests.filter(q=>q.type==="main"&
   const map={};L.forEach(c=>map[c.id]=c);CQD={sig,list:L,map};return L;}
 function cqMap(){conqDefs();return CQD.map;}
 let CQC={key:""},QVIEW="q";
-function conqCalc(){const ls=allLogs(),lv=(S.lv&&S.lv.hist)||{},cur=myLv().L;const DEF=conqDefs(),CQ=cqMap();
+function conqCalc(){const ls=coreLogs(),lv=(S.lv&&S.lv.hist)||{},cur=myLv().L;const DEF=conqDefs(),CQ=cqMap();
   const key=ls.length+"|"+(ls[0]?ls[0].id:"")+"|"+(ls.length?ls[ls.length-1].id:"")+"|"+Object.keys(lv).join()+"|"+cur+"|"+CQD.sig+"|"+JSON.stringify(S.links||[]);if(CQC.key===key)return CQC.r;
   const R={};DEF.forEach(c=>R[c.id]={v:0,at:[null,null,null]});
   const hit=(id,v,t)=>{const r=R[id];if(!r)return;r.v=v;CQ[id].t.forEach((th,i)=>{if(!r.at[i]&&v>=th-1e-9)r.at[i]=t;});};
@@ -1678,6 +1688,7 @@ function totalsHTML(){if(!S)return "";const L=allLogs();const mk=dayKey(new Date
       return `<div class="tot-r"><span class="tot-i">${IC[o.ic]||IC.star}</span><span class="tot-n">${esc(o.l)}${rec?`<em class="tot-rec">recorde do mês</em>`:""}</span><span class="tot-v"><b class="num">${esc(val(c,o,x))}</b><small class="num">${esc(val(c,o,cm))} no mês</small></span></div>`;}).join("")}</div>`).join("")}</div>`).join("")}
   </section></details>`;}
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.matches&&d.matches("[data-totd]"))TOTOPEN=d.open;},true);
+document.addEventListener("click",e=>{const r=e.target.closest("[data-fcat]");if(!r)return;const c=cats().find(x=>x.id===r.dataset.fcat);if(c)catSheet(c);});
 /* v26: Mapa do mês — cada dia pintado pela % das tasks diárias (parcial vale menos, como no nível) */
 let MAPM=0,MAPSEL=null;
 function dayGoals(dk){const t=new Date(dk+"T12:00").getTime(),out=[];S.quests.filter(q=>q.type==="main"&&!q.archived).forEach(q=>q.goals.forEach(g=>{
@@ -1715,7 +1726,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 let RWQ=false,AC=null,LVGLOW=0;
 function rwOn(){return !(S&&S.fxAnim===false)&&motionKey()!=="off";}
 function rwSnap(c){let cl=0;S.quests.forEach(q=>q.goals.forEach(g=>{cl+=(g.claims||[]).length;}));const a=aggGoal(c);return {p:a?Object.assign({},a.p||goalProgress(a.g)):null,cl};}
-const RW_IC={drop:"drink",cup:"drink",coffee:"drink",glass:"drink",apple:"bite",carrot:"bite",egg:"chomp",burger:"chomp",utensils:"chomp",pizza:"chomp",dumbbell:"pump",run:"pump",bike:"pump",zap:"pump",yoga:"breathe",brain:"breathe",leaf:"breathe",sun:"breathe",moon:"breathe",heart:"beat",home:"beat",users:"beat",baby:"beat",book:"flip",pen:"flip",grad:"flip",coin:"coin",piggy:"coin",wallet:"coin",bank:"coin"};
+const RW_IC={drop:"drink",cup:"drink",coffee:"drink",espresso:"drink",tea:"drink",potion:"drink",herb:"breathe",glass:"drink",apple:"bite",carrot:"bite",egg:"chomp",burger:"chomp",utensils:"chomp",pizza:"chomp",dumbbell:"pump",run:"pump",bike:"pump",zap:"pump",yoga:"breathe",brain:"breathe",leaf:"breathe",sun:"breathe",moon:"breathe",heart:"beat",home:"beat",users:"beat",baby:"beat",book:"flip",pen:"flip",grad:"flip",coin:"coin",piggy:"coin",wallet:"coin",bank:"coin"};
 function rwKind(c,o){return RW_IC[o.ic]||RW_IC[c.icon]||"pop";}
 const RW_SVG={
   drink:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="rwg"><path d="M13 9h22l-3 31H16z"/></clipPath></defs><g clip-path="url(#rwg)"><rect class="rw-water" x="8" y="14" width="32" height="30" fill="currentColor" opacity=".5"/></g><path d="M13 9h22l-3 31H16z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle class="rw-bub b1" cx="21" cy="35" r="1.5" fill="currentColor"/><circle class="rw-bub b2" cx="27" cy="33" r="1.1" fill="currentColor"/></svg>`,
@@ -1748,7 +1759,7 @@ function reward(c,o,l,r0){const kind=rwKind(c,o);let big=false,msg="";
   const sh=v=>a&&a.g.unit==="R$"?"R$ "+fmtNum(v,0):a&&a.g.unit==="min"?(v>=60?String(+(v/60).toFixed(1)).replace(".",",")+"h":Math.round(v)+"m"):fmtNum(v,0);
   const w=document.createElement("div");w.className="rw-w";w.style.setProperty("--a",ar.color);
   w.innerHTML=`<div class="rw${big?" big":""}" role="status"><div class="rw-ic a-${kind}">${rwIcon(kind,c,o)}</div><b class="rw-t">${esc(big?msg:o.l)}</b>${big?`<span class="rw-s">${esc(o.l)}</span>`:""}
-    <span class="rw-x">${xp>0?`+${fxp(xp)} XP`:esc(c.name)}${bon?` <em>bônus +${bon}</em>`:""}</span>
+    <span class="rw-x">${xp>0?`+${fxp(xp)} XP`:isLoose(c,o)?(optMode(o)==="one"?`${freeStat(c,o).d}º hoje`:`${esc(freeVal(c,o,freeStat(c,o),"d"))} hoje`):esc(c.name)}${bon?` <em>bônus +${bon}</em>`:""}</span>
     ${p1?`<div class="rw-bar"><i style="--f0:${f0.toFixed(3)};--f1:${f1.toFixed(3)}"></i></div><small class="rw-p">${esc(sh(p1.cur))}/${esc(sh(p1.target))} ${esc(cy)}${p1.extra&&r0&&r0.p&&p1.extra>(r0.p.extra||0)?` · +${p1.extra} além da meta`:""}</small>`:""}</div>`;
   document.body.appendChild(w);const card=w.firstChild;const kill=()=>{w.classList.add("out");setTimeout(()=>w.remove(),260);};
   const tk=()=>{if(w.isConnected)kill();};["touchstart","mousedown"].forEach(ev=>document.addEventListener(ev,tk,{capture:true,passive:true,once:true}));requestAnimationFrame(()=>w.classList.add("on"));setTimeout(kill,big?1700:1150);}
@@ -1976,7 +1987,7 @@ function render(){GV++;GC={};setTimeout(ghostPrep,0);
     if(!Array.isArray(S.links)){const off=S.linksOff||[];S.links=[];LINKS.forEach(k=>{const from=[];cs.forEach(c=>c.opts.forEach(o=>{if(optKind(c,o)===k.from.kind&&(!k.from.subs||k.from.subs.includes(o.sub)))from.push(optKey(c,o));}));
       const to=k.to.cat+":"+k.to.opt;if(from.length&&findOpt(to)[1])S.links.push({id:k.id,from,to,min:k.min,xp:k.xp,t:k.t,on:!off.includes(k.id)});});}
     S.v=18;saveState();}
-  syncAreas();ensureCats();ensureTrig();ensureRemind();applyNext();tagLogs();freezeDays();
+  syncAreas();ensureCats();ensureTrig();ensureRemind();ensureCons();applyNext();tagLogs();freezeDays();
   const ti=document.getElementById("topinfo");if(ti&&mode!=="loading"){const th=topHTML();if(ti._h!==th){ti._h=th;ti.innerHTML=th;}}
   document.querySelectorAll(".nav .tab").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));
   if(mode==="loading"){return;}
@@ -2095,7 +2106,7 @@ function heroHTML(){return lvHeroHTML();}
 function ladderHTML(){return lvLadderHTML();}
 function weeksPanel(){const h=seasonsHTML();return `<button class="wk-open" data-wksum><span>Resumo da semana passada</span><span class="chev">›</span></button>`+(h?`<details class="dd"><summary><span>Semanas anteriores</span><span class="dd-n">nível no fim de cada</span></summary>${h}</details>`:"");}
 function wkStart(){const s=new Date();s.setHours(0,0,0,0);s.setDate(s.getDate()-(s.getDay()+6)%7);return s.getTime();}
-function wkData(ws){const we=ws+7*864e5,ls=allLogs().filter(l=>{const t=new Date(l.t).getTime();return t>=ws&&t<we;});
+function wkData(ws){const we=ws+7*864e5,ls=coreLogs().filter(l=>{const t=new Date(l.t).getTime();return t>=ws&&t<we;});
   const days={};areaKeys().forEach(k=>days[k]=new Set());S.quests.filter(q=>q.type==="main"&&!q.archived&&days[q.area]).forEach(q=>{const ms=q.goals.filter(g=>!g.off&&(g.src==="count"||g.src==="sum")).map(goalMatches);ls.forEach(l=>{if(ms.some(m=>m(l)))days[q.area].add(dayKey(l.t));});});
   let tasks=0;S.quests.forEach(q=>q.goals.forEach(g=>Object.values(g.claimT||{}).forEach(t=>{const x=new Date(t).getTime();if(x>=ws&&x<we&&g.src!=="steps")tasks++;})));
   const active=new Set(ls.map(l=>dayKey(l.t))).size;
@@ -2133,15 +2144,16 @@ function homeHTML(){
     hero:["Personagem",heroHTML()],
     rings:["Tasks",rings?`<section class="sec"><div class="sec-head"><h2>${pn("rings","Tasks")}</h2></div><div class="rings ${ORG?"org":""}">${rings}</div></section>`:""],
     stats:["Stats",`<section class="sec"><h2>${pn("stats","Stats")}</h2>${stats||`<div class="empty">Nenhuma stat ainda.</div>`}</section>`],
+    cont:["Contagens",freePanelHTML()],
     jornada:["Mapa do mês",`<section class="sec mmap-s"><div class="sec-head"><h2>${pn("jornada","Mapa do mês")}</h2></div><div class="mmap-w">${mapHTML()}</div>${totalsHTML()}${conqMini()}</section>`],
   };
-  const keys=Object.keys(PANELS);const PO=(S.panelOrder||[]).filter(k=>PANELS[k]);keys.forEach(k=>{if(!PO.includes(k))PO.push(k);});PANEL_KEYS=PO;
+  const keys=Object.keys(PANELS);const PO=(S.panelOrder||[]).filter(k=>PANELS[k]);keys.forEach(k=>{if(PO.includes(k))return;const j=k==="cont"?PO.indexOf("jornada"):-1;if(j>=0)PO.splice(j,0,k);else PO.push(k);});PANEL_KEYS=PO;
   const HID=S.panelHidden||{};
   const bar=`<div class="orgbar">${ORG?`<span class="small muted">Use as setas para mudar a ordem dos painéis e das tasks.</span><button class="btn sm gold" data-org>Concluir</button>`:`<span></span><button class="pencil" data-qs aria-label="Personalizar painel">${IC.pen}</button>`}</div>`;
   return bar+PO.filter(k=>PANELS[k][1]&&!HID[k]).map((k,i)=>ORG?`<div class="pwrap"><div class="pmove"><b>${pn(k,PANELS[k][0])}</b><span><button class="btn sm" data-pmv="${k}|-1" aria-label="Subir painel">▲</button><button class="btn sm" data-pmv="${k}|1" aria-label="Descer painel">▼</button></span></div>${PANELS[k][1]}</div>`:PANELS[k][1]).join("");
 }
 let PANEL_KEYS=[];
-const PANEL_DEF={hero:"Personagem",ladder:"Níveis",rings:"Tasks",stats:"Stats",jornada:"Mapa do mês",weeks:"Semanas"};
+const PANEL_DEF={hero:"Personagem",ladder:"Níveis",rings:"Tasks",stats:"Stats",cont:"Contagens",jornada:"Mapa do mês",weeks:"Semanas"};
 function pn(k,d){return esc(((S&&S.panelNames)||{})[k]||d);}
 /* ---------- Fundos ---------- */
 /* ---------- Cenas de fundo (ilustrações originais em SVG) ---------- */
@@ -2951,15 +2963,22 @@ Object.assign(IC,{
   bank:`<svg ${P}><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>`,
   receipt:`<svg ${P}><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>`,
   trend:`<svg ${P}><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>`});
+Object.assign(IC,{
+  cigarette:`<svg ${P}><rect x="2" y="14.5" width="17" height="4" rx="1"/><path d="M7 14.5v4"/><path d="M21.5 14.5v4"/><path d="M19 11.5c-1.6-1.4.6-2.6-.4-4.4S16.4 4.6 18 2.5"/></svg>`,
+  espresso:`<svg ${P}><path d="M6 10h10v3.5a4.5 4.5 0 0 1-4.5 4.5h-1A4.5 4.5 0 0 1 6 13.5z"/><path d="M16 11h1.3a2.2 2.2 0 0 1 0 4.4H15.5"/><path d="M3.5 21h15"/><path d="M9 3.5c-.9 1 .9 2 0 3.2M13 3.5c-.9 1 .9 2 0 3.2"/></svg>`,
+  tea:`<svg ${P}><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11.5h1.4a2.4 2.4 0 0 1 0 4.8H16.4"/><path d="M10.5 7.5c-2.2-1-2.6-3.6-.6-5.6 2 1.3 2.3 3.9.6 5.6zM10.5 7.5 10 5"/></svg>`,
+  herb:`<svg ${P}><path d="M12 21.5V15"/><path d="M12 15C9.8 11.2 10 6.2 12 2.5c2 3.7 2.2 8.7 0 12.5z"/><path d="M12 15c-3.6-.5-6.4-2.9-7.6-6.6 3.6.4 6.3 2.7 7.6 6.6z"/><path d="M12 15c3.6-.5 6.4-2.9 7.6-6.6-3.6.4-6.3 2.7-7.6 6.6z"/><path d="M12 15.5c-2.6 1.4-5.6 1.4-8.2.3 2.4-1.6 5.5-1.6 8.2-.3zM12 15.5c2.6 1.4 5.6 1.4 8.2.3-2.4-1.6-5.5-1.6-8.2-.3z"/></svg>`,
+  potion:`<svg ${P}><path d="M9.5 2.5h5M10.5 2.5v5.2a7 7 0 1 0 3 0V2.5"/><path d="M5.6 14.5h12.8"/><circle cx="10" cy="17.5" r=".6"/><circle cx="13.6" cy="18.6" r=".6"/></svg>`});
 const ICON_GROUPS=[["Corpo e saúde",["dumbbell","run","walk","bike","swim","yoga","ball","mountain","flame","zap","heart","pulse","scale","bed","eye","medkit","pill","tooth","shower","brain","smile"]],
-  ["Comida e bebida",["drop","bottle","glass","coffee","beer","wine","apple","carrot","egg","utensils","burger","pot","cig"]],
+  ["Comida e bebida",["drop","bottle","glass","coffee","beer","wine","apple","carrot","egg","utensils","burger","pot"]],
+  ["Consumíveis",["cigarette","espresso","tea","herb","potion","cig"]],
   ["Mente e espírito",["moon","sun","cloud","leaf","sprout","tree","candle","sparkle","bookopen","book"]],
   ["Casa",["home","broom","trash","washer","sofa","wrench","key","cart","bag","bulb","car","paw","fish"]],
   ["Família e social",["baby","users","ring","gift","cake","chat","phone","phoneoff","camera","plane","pin"]],
   ["Trabalho e estudo",["grad","lang","pen","code","laptop","briefcase","mail","folder","list","calc","rocket","flag","hourglass","clock","cal","bell","check","target","trophy","star"]],
   ["Dinheiro",["coin","piggy","card","wallet","bank","receipt","trend","chart"]],
   ["Lazer",["music","headphones","mic","game","dice","tv","palette"]]];
-const ICON_PT={dumbbell:"academia treino força peso musculação",run:"corrida correr cardio",walk:"caminhada andar passos",bike:"bicicleta pedalar ciclismo",swim:"natação nadar piscina",yoga:"yoga alongamento",ball:"futebol esporte bola",mountain:"trilha montanha escalada",flame:"fogo caloria foco",zap:"energia raio",heart:"amor coração casal saúde",pulse:"saúde batimento",scale:"peso balança",bed:"sono dormir cama descanso",eye:"olhos visão tela",medkit:"remédio saúde médico",pill:"remédio vitamina suplemento",tooth:"dente escovar dentista higiene",shower:"banho higiene ducha",brain:"mente cérebro",smile:"humor feliz",drop:"água beber",bottle:"garrafa água",glass:"copo",coffee:"café",beer:"cerveja álcool bebida",wine:"vinho bebida",apple:"fruta vitamina",carrot:"verdura legume cenoura",egg:"ovo proteína",utensils:"comida refeição",burger:"lanche comida proteína",pot:"cozinhar panela receita",cig:"cigarro fumar vício",moon:"noite sono lua",sun:"sol dia banho de sol",cloud:"nuvem tempo",leaf:"meditação natureza folha",sprout:"planta crescer jardim",tree:"árvore natureza",candle:"vela oração espiritual fé",sparkle:"brilho espiritual gratidão",bookopen:"leitura bíblia livro estudo",book:"livro leitura",home:"casa lar",broom:"limpar faxina vassoura",trash:"lixo",washer:"roupa lavar máquina",sofa:"sala descanso sofá",wrench:"conserto ferramenta manutenção",key:"chave",cart:"mercado compras",bag:"compras sacola",bulb:"ideia lâmpada",car:"carro dirigir",paw:"pet cachorro gato animal",fish:"peixe pet aquário",baby:"filho bebê criança",users:"família amigos pessoas",ring:"casamento aliança casal",gift:"presente",cake:"aniversário bolo festa",chat:"conversa mensagem",phone:"ligar telefone",phoneoff:"sem celular desligar tela",camera:"foto câmera",plane:"viagem avião",pin:"lugar local passeio",grad:"estudo formatura curso",lang:"idioma inglês língua",pen:"escrever diário",code:"programar código",laptop:"computador trabalho",briefcase:"trabalho emprego",mail:"email",folder:"pasta arquivo",list:"lista tarefas",calc:"conta calculadora",rocket:"projeto lançar",flag:"meta objetivo",hourglass:"tempo foco",clock:"hora tempo",cal:"agenda calendário",bell:"lembrete",check:"feito ok",target:"meta alvo",trophy:"conquista troféu",star:"estrela favorito",coin:"dinheiro moeda",piggy:"guardar poupança cofrinho",card:"cartão gasto",wallet:"carteira",bank:"banco investimento",receipt:"conta boleto",trend:"investimento crescer",chart:"gráfico",music:"música",headphones:"podcast música ouvir",mic:"cantar falar podcast",game:"jogo videogame",dice:"jogo tabuleiro",tv:"série filme tv",palette:"arte pintura desenho"};
+const ICON_PT={dumbbell:"academia treino força peso musculação",run:"corrida correr cardio",walk:"caminhada andar passos",bike:"bicicleta pedalar ciclismo",swim:"natação nadar piscina",yoga:"yoga alongamento",ball:"futebol esporte bola",mountain:"trilha montanha escalada",flame:"fogo caloria foco",zap:"energia raio",heart:"amor coração casal saúde",pulse:"saúde batimento",scale:"peso balança",bed:"sono dormir cama descanso",eye:"olhos visão tela",medkit:"remédio saúde médico",pill:"remédio vitamina suplemento",tooth:"dente escovar dentista higiene",shower:"banho higiene ducha",brain:"mente cérebro",smile:"humor feliz",drop:"água beber",bottle:"garrafa água",glass:"copo",coffee:"café",beer:"cerveja álcool bebida",wine:"vinho bebida",apple:"fruta vitamina",carrot:"verdura legume cenoura",egg:"ovo proteína",utensils:"comida refeição",burger:"lanche comida proteína",pot:"cozinhar panela receita",cig:"proibido fumar parar cigarro",cigarette:"cigarro fumar",espresso:"cafezinho café expresso xícara",tea:"chá xícara",herb:"erva folha planta chá",potion:"poção consumível frasco",moon:"noite sono lua",sun:"sol dia banho de sol",cloud:"nuvem tempo",leaf:"meditação natureza folha",sprout:"planta crescer jardim",tree:"árvore natureza",candle:"vela oração espiritual fé",sparkle:"brilho espiritual gratidão",bookopen:"leitura bíblia livro estudo",book:"livro leitura",home:"casa lar",broom:"limpar faxina vassoura",trash:"lixo",washer:"roupa lavar máquina",sofa:"sala descanso sofá",wrench:"conserto ferramenta manutenção",key:"chave",cart:"mercado compras",bag:"compras sacola",bulb:"ideia lâmpada",car:"carro dirigir",paw:"pet cachorro gato animal",fish:"peixe pet aquário",baby:"filho bebê criança",users:"família amigos pessoas",ring:"casamento aliança casal",gift:"presente",cake:"aniversário bolo festa",chat:"conversa mensagem",phone:"ligar telefone",phoneoff:"sem celular desligar tela",camera:"foto câmera",plane:"viagem avião",pin:"lugar local passeio",grad:"estudo formatura curso",lang:"idioma inglês língua",pen:"escrever diário",code:"programar código",laptop:"computador trabalho",briefcase:"trabalho emprego",mail:"email",folder:"pasta arquivo",list:"lista tarefas",calc:"conta calculadora",rocket:"projeto lançar",flag:"meta objetivo",hourglass:"tempo foco",clock:"hora tempo",cal:"agenda calendário",bell:"lembrete",check:"feito ok",target:"meta alvo",trophy:"conquista troféu",star:"estrela favorito",coin:"dinheiro moeda",piggy:"guardar poupança cofrinho",card:"cartão gasto",wallet:"carteira",bank:"banco investimento",receipt:"conta boleto",trend:"investimento crescer",chart:"gráfico",music:"música",headphones:"podcast música ouvir",mic:"cantar falar podcast",game:"jogo videogame",dice:"jogo tabuleiro",tv:"série filme tv",palette:"arte pintura desenho"};
 function icGrid(btn){const seen=new Set();const gs=ICON_GROUPS.map(([n,ks])=>[n,ks.filter(k=>IC[k]&&!seen.has(k)&&seen.add(k))]);const rest=ICON_LIST.filter(k=>IC[k]&&!seen.has(k));if(rest.length)gs.push(["Outros",rest]);
   return `<input class="icq" type="search" placeholder="Buscar: casa, pet, estudo…" aria-label="Buscar ícone"><div class="icgs">${gs.map(([n,ks])=>`<div class="icgsec"><div class="icgh">${esc(n)}</div><div class="icgrid">${ks.map(k=>btn(k).replace("<button ",`<button data-k="${esc(k+" "+(ICON_PT[k]||"")+" "+n.toLowerCase())}" `)).join("")}</div></div>`).join("")}<div class="hint icnone" hidden>Nenhum ícone com esse nome.</div></div>`;}
 document.addEventListener("input",e=>{if(!e.target.matches||!e.target.matches(".icq"))return;const pop=e.target.closest(".icpop");const q=e.target.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");let n=0;
@@ -2982,6 +3001,51 @@ const DEFAULT_CATS=[
 ];
 function cats(){return (S&&S.cats)||DEFAULT_CATS;}
 function ownCats(){if(!S.cats)S.cats=JSON.parse(JSON.stringify(DEFAULT_CATS));return S.cats;}
+/* v40: contagem livre — botão que nenhuma task (nem stat) conta só soma: "hoje N", totais por dia/semana/mês.
+   Fica fora de XP, constância, nível, conquistas e sequência. Bolha sem task: anel dinâmico (1 registro = anel cheio, N = N partes). */
+let LOOSE={k:"",s:new Set()},CORE={ls:null,k:"",v:[]};
+function usedKeys(){const u=new Set();S.quests.forEach(q=>{if(q.archived||q.status!=="active"||q.type!=="main")return;q.goals.forEach(g=>{if(!g.off&&Array.isArray(g.trig))g.trig.forEach(k=>u.add(k));});});(S.stats||[]).forEach(st=>{if(statIsSum(st))(st.trig||[]).forEach(k=>u.add(k));});return u;}
+function looseKeys(){if(!S)return LOOSE.s;const u=usedKeys(),ks=[];cats().forEach(c=>c.opts.forEach(o=>{const k=optKey(c,o);if(optKind(c,o)!=="stat"&&!u.has(k))ks.push(k);}));const k=ks.join(",");if(k!==LOOSE.k)LOOSE={k,s:new Set(ks)};return LOOSE.s;}
+function isLoose(c,o){return looseKeys().has(optKey(c,o));}
+function isLooseLog(l){return !!(l&&l.cat&&l.opt&&looseKeys().has(l.cat+":"+l.opt));}
+function coreLogs(){const ls=allLogs(),f=looseKeys();if(!f.size)return ls;if(CORE.ls===ls&&CORE.k===LOOSE.k)return CORE.v;CORE={ls,k:LOOSE.k,v:ls.filter(l=>!(l.cat&&l.opt&&f.has(l.cat+":"+l.opt)))};return CORE.v;}
+function freeBounds(){const d=nowD(),y=d.getFullYear(),m=d.getMonth(),t0=new Date(y,m,d.getDate()).getTime();
+  return {t0,t1:new Date(y,m,d.getDate()+1).getTime(),w0:new Date(y,m,d.getDate()-((d.getDay()+6)%7)).getTime(),m0:new Date(y,m,1).getTime(),pm0:new Date(y,m-1,1).getTime(),dd:d.getDate()};}
+// contagem de um botão (o) ou da bolha toda (o=null): hoje, semana, mês, mês passado e sempre (n = vezes, v = soma dos valores)
+function freeStat(c,o){const B=freeBounds(),r={d:0,w:0,m:0,pm:0,a:0,dv:0,wv:0,mv:0,pmv:0,av:0,dd:B.dd};
+  allLogs().forEach(l=>{if(l.cat!==c.id||(o&&l.opt!==o.id))return;const t=new Date(l.t).getTime(),v=+l.value||0;r.a++;r.av+=v;if(t>=B.t1)return;
+    if(t>=B.t0){r.d++;r.dv+=v;}if(t>=B.w0){r.w++;r.wv+=v;}if(t>=B.m0){r.m++;r.mv+=v;}else if(t>=B.pm0){r.pm++;r.pmv+=v;}});return r;}
+function freeVal(c,o,r,k){return o&&optMode(o)!=="one"?fmtVal(r[k+"v"],optUnit(c,o)):fmtNum(r[k]);}
+const FREE_MAX=24;
+function freeRing(id,n){const prev=RPREV[id];RPREV[id]=n;if(n<=0)return `<circle cx="50" cy="50" r="44" class="cr-bg"/>`;
+  const m=Math.min(n,FREE_MAX),R=44,C=2*Math.PI*R,gap=m>1?Math.max(C*.018,2)+(m>12?2:m>6?3.5:5):0,seg=C/m-gap,p0=prev==null?m:Math.min(m,prev);let h="";
+  for(let i=0;i<m;i++){const deg=(i*360/m)+(gap/2/C*360),nw=i>=p0;
+    h+=`<circle cx="50" cy="50" r="${R}" class="cr-bg" style="stroke-dasharray:${seg.toFixed(2)} ${C.toFixed(1)}" transform="rotate(${deg.toFixed(2)} 50 50)"/>`;
+    h+=`<circle cx="50" cy="50" r="${R}" class="cr-fg" data-to="${seg.toFixed(2)}" style="stroke-dasharray:${nw?0:seg.toFixed(2)} ${C.toFixed(1)};stroke-opacity:${nw?0:1}" transform="rotate(${deg.toFixed(2)} 50 50)"/>`;}
+  return h;}
+function freeCatHTML(c){const a=AREAS[c.area]||AREAS.body,r=freeStat(c,null),n=r.d;const c0=fmtNum(n);
+  const cnt=`<span class="cat-cs"><span class="cat-c"><em>Hoje</em> <b class="num">${BUMP===c.id?`<b class="roll">${esc(c0)}</b>`:esc(c0)}</b></span></span>`;
+  const lg=!/\s/.test(c.name)&&c.name.length>9?" lg":"";
+  return `<button class="cat free" data-cat="${esc(c.id)}" style="--a:${a.color}" aria-label="${esc(c.name)}: ${n} hoje. Toque para detalhes, segure para registrar"><span class="cat-r"><svg viewBox="0 0 100 100" aria-hidden="true" data-sig="n${n}"><g transform="rotate(-90 50 50)">${freeRing(c.id+"|free",n)}</g></svg><span class="cat-i">${IC[c.icon]||IC.star}</span></span><span class="cat-l${lg}">${esc(c.name)}</span>${cnt}</button>`;}
+// detalhe: tabela dos botões que só contam
+function freeTableHTML(c){const os=c.opts.filter(o=>isLoose(c,o));if(!os.length)return "";const rs=os.map(o=>[o,freeStat(c,o)]);
+  const avg=(o,r)=>{const x=(optMode(o)==="one"?r.m:r.mv)/Math.max(1,r.dd);return x>0?(optMode(o)==="one"?String(+x.toFixed(1)).replace(".",","):fmtVal(+x.toFixed(1),optUnit(c,o)))+"/dia no mês":"nada no mês";};
+  return `<div class="sec" style="gap:6px;--a:${(AREAS[c.area]||AREAS.body).color}"><h2 class="sub">Contagem</h2><div class="fr-t" role="table">
+    <div class="fr-r fr-h" role="row"><span></span><b>Hoje</b><b>Sem.</b><b>Mês</b><b title="Mês passado">Ant.</b></div>
+    ${rs.map(([o,r])=>`<div class="fr-r" role="row"><span class="fr-n">${IC[o.ic]||IC.star}<span><b>${esc(o.l)}</b><small>${esc(avg(o,r))}</small></span></span><b class="num">${esc(freeVal(c,o,r,"d"))}</b><b class="num">${esc(freeVal(c,o,r,"w"))}</b><b class="num fr-m">${esc(freeVal(c,o,r,"m"))}</b><b class="num fr-p">${esc(freeVal(c,o,r,"pm"))}</b></div>`).join("")}
+  </div><small class="hint">${os.length===c.opts.length?"Estes botões só contam: sem meta, sem XP e fora do nível.":"Os botões acima só contam (nenhuma task usa). Ligue um deles a uma task em O que conta, se quiser uma meta."}</small></div>`;}
+// aba Nível: contagens do mês por bolha
+function freePanelHTML(){if(!S)return "";const ord=areaKeys();const cs=cats().filter(c=>!c.off&&!(AREAS[c.area]||{}).off&&c.opts.some(o=>isLoose(c,o))).sort((a,b)=>ord.indexOf(a.area)-ord.indexOf(b.area));
+  const grp=cs.map(c=>({c,rs:c.opts.filter(o=>isLoose(c,o)).map(o=>[o,freeStat(c,o)]).filter(([,r])=>r.a>0)})).filter(x=>x.rs.length);if(!grp.length)return "";
+  const mn=nowD().toLocaleDateString("pt-BR",{month:"long"});
+  return `<section class="sec"><div class="sec-head"><h2>${pn("cont","Contagens")}</h2><span class="small muted">${esc(mn)}</span></div><div class="fr-p0">
+    ${grp.map(({c,rs})=>{const a=AREAS[c.area]||AREAS.body;return `<div class="fr-g" style="--a:${a.color}"><div class="trig-h">${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></div>${rs.map(([o,r])=>{const cur=optMode(o)==="one"?r.m:r.mv,pv=optMode(o)==="one"?r.pm:r.pmv,df=cur-pv;
+      return `<div class="tot-r" data-fcat="${esc(c.id)}"><span class="tot-i">${IC[o.ic]||IC.star}</span><span class="tot-n">${esc(o.l)}</span><span class="tot-v"><b class="num">${esc(freeVal(c,o,r,"m"))}</b><small class="num">${pv||cur?`mês passado ${esc(freeVal(c,o,r,"pm"))}`:""} · hoje ${esc(freeVal(c,o,r,"d"))}</small></span></div>`;}).join("")}</div>`;}).join("")}
+  </div></section>`;}
+function ensureCons(){if(!S||S.consV)return;S.consV=1;
+  const ks=areaKeys(),area=ks.find(k=>/mente|corpo/i.test((AREAS[k]||{}).name||""))||(ks.includes("body")?"body":null);
+  if(area&&!cats().some(c=>/consum/i.test(c.name))){const c=newCat(area,"Consumíveis","potion");[["Cigarro","cigarette"],["Café","espresso"],["Chá","tea"]].forEach(([l,ic])=>{const o=addOpt(c,l);if(o)o.ic=ic;});syncAreas();}
+  saveState();}
 function optKind(c,o){return o.kind||c.kind;}
 let BUMP=null;const RPREV={};
 function ringSegs(g,p){let n,v;
@@ -3042,7 +3106,7 @@ function aggGoal(c){const gs=linkedGoals(c).map(x=>x[1]);if(!gs.length)return nu
   return {g:{src:g0.src,period:per,unit:g0.src==="count"?"x":g0.unit,target},p:{cur,target,pct:target?cur/target:0,done,claimed:done,extra},n:sel.length,sel};}
 function ringInfo(c){const rs=ringsOf(c),all=linkedGoals(c).map(x=>x[1]),fora=all.filter(g=>!rs.some(r=>r.sel.includes(g)));
   const head=`<div class="ts-h">Anéis da bolha</div>`,nm=g=>esc(g.base||baseOf(g)),PN={day:"Diário",week:"Semanal",month:"Mensal"};
-  if(!rs.length){const cg=aggGoal(c);return `<div class="ce-ring">${head}<small class="hint">${cg?`O anel mostra <b>${esc(cg.g.title||cg.sel[0].title)}</b>. Anéis aparecem para tasks diárias, semanais e mensais.`:"Nenhuma task conta os botões desta bolha, então o anel fica vazio."}</small></div>`;}
+  if(!rs.length){const cg=aggGoal(c);return `<div class="ce-ring">${head}<small class="hint">${cg?`O anel mostra <b>${esc(cg.g.title||cg.sel[0].title)}</b>. Anéis aparecem para tasks diárias, semanais e mensais.`:"Nenhuma task conta os botões desta bolha, então ela só conta: o anel se divide pelos registros de hoje (1 = anel cheio, 5 = 5 partes). Para ter meta, ligue um botão a uma task em O que conta."}</small></div>`;}
   const pos=i=>rs.length===1?"Anel":i===0?"Anel de dentro":i===rs.length-1?"Anel de fora":"Anel do meio";
   return `<div class="ce-ring">${head}${rs.map((r,i)=>{const u=r.g.unit==="x"||r.g.mixed?"":" "+esc(r.g.unit);
     const f=r.g.mixed?`${r.sel.map(nm).join(" + ")} <small class="muted">(1 parte por task)</small>`:r.sel.length>1?`${r.sel.map(g=>`${nm(g)} <b>${fmtNum(+g.target)}</b>`).join(" + ")} = <b>${fmtNum(r.p.target)}</b>${u}`:`${nm(r.sel[0])} <b>${fmtNum(r.p.target)}</b>${u}`;
@@ -3056,7 +3120,7 @@ function ringsOf(c){const gs=linkedGoals(c).map(x=>x[1]).filter(g=>g.src!=="step
     let extra=0;if(g.src==="count"&&!g.mixed){const ps=periodStart(per),ms=sel.map(goalMatches);extra=Math.max(0,allLogs().filter(l=>{const t=new Date(l.t).getTime();return t>=ps&&upTo(t)&&ms.some(m=>m(l));}).length-cur);}
     const done=target>0&&cur>=target-1e-9;out.push({g,p:{cur,target,pct:target?cur/target:0,done,claimed:done,extra},sel});});return out;}
 const CYL={day:"Diário",week:"Semanal",month:"Mensal"},CYS={day:"hoje",week:"semana",month:"mês"},CYS2={day:"hoje",week:"sem",month:"mês"};
-function catHTML(c){const a=AREAS[c.area]||AREAS.body;const rs=ringsOf(c);const cg=rs.length?rs[0]:aggGoal(c);let ring="",cnt="",sig="0";
+function catHTML(c){if(!linkedGoals(c).length)return freeCatHTML(c);const a=AREAS[c.area]||AREAS.body;const rs=ringsOf(c);const cg=rs.length?rs[0]:aggGoal(c);let ring="",cnt="",sig="0";
   let full=false;if(cg){const p=cg.p||goalProgress(cg.g);
     if(rs.length){const R=RING_R[rs.length];full=rs.every(r=>r.p.done);ring=rs.map((r,i)=>segRing(c.id+"|"+r.g.period,r.g,r.p,r.p.done,R[i])).join("");sig=rs.map(r=>(r.p.done?"f":"")+r.p.cur+"/"+r.p.target).join(",");}
     else{full=p.claimed||p.done;ring=segRing(c.id,cg.g,p,full);sig=(full?"f":"")+p.cur+"/"+p.target;}
@@ -3142,7 +3206,7 @@ function optTotal(c,o){const gs=optGoals(c,o);if(!gs.length)return null;const us
   if(us.size>1){const d=gs.filter(g=>{try{return goalProgress(g).done;}catch(e){return false;}}).length;return {u:"x",cur:d,target:gs.length};}
   let cur=0,target=0;gs.forEach(g=>{let p={cur:0};try{p=goalProgress(g);}catch(e){}const t=+g.target||0;cur+=Math.max(0,Math.min(+p.cur||0,t));target+=t;});return {u:[...us][0],cur,target};}
 function optTotTxt(r){const f=v=>r.u==="min"?(v>=60?String(+(v/60).toFixed(1)).replace(".",",")+"h":Math.round(v)+"m"):r.u==="R$"?(v>=1000?String(+(v/1000).toFixed(1)).replace(".",",")+"k":String(Math.round(v))):fmtNum(v,0);return (r.u==="R$"?"R$ ":"")+f(r.cur)+"/"+f(r.target);}
-function optCntHTML(c,o,cls){const r=optTotal(c,o);if(!r)return "";return `<small class="${cls}"><q class="cy-r"><strong class="num">${esc(optTotTxt(r))}</strong></q></small>`;}
+function optCntHTML(c,o,cls){const r=optTotal(c,o);if(!r){if(!isLoose(c,o))return "";const f=freeStat(c,o);return `<small class="${cls}"><q class="cy-r"><em>hoje</em> <strong class="num">${esc(freeVal(c,o,f,"d"))}</strong></q></small>`;}return `<small class="${cls}"><q class="cy-r"><strong class="num">${esc(optTotTxt(r))}</strong></q></small>`;}
 function optDone(c,o){const gs=optGoals(c,o);return gs.length>0&&gs.every(g=>{try{return goalProgress(g).done;}catch(e){return false;}});}
 function radOpen(c,x,y){const el=document.createElement("div");el.className="radial";document.body.appendChild(el);
   const br=el.getBoundingClientRect(),W=el.offsetWidth||innerWidth,H=el.offsetHeight||innerHeight,k=W/(br.width||W);const z={k,l:br.left,t:br.top};x=(x-br.left)*k;y=(y-br.top)*k;
@@ -3250,6 +3314,7 @@ function catSheet(c,refresh){SHREF=!!refresh;CATOPEN=c.id;const a=AREAS[c.area]|
   const ls=catLogs(c).slice(0,6);
   openSheet(`<div class="mgr-head" style="--a:${a.color}"><span class="qicon" style="width:52px;height:52px;border-radius:16px">${IC[c.icon]||IC.star}</span><div style="min-width:0"><div class="small muted">${esc(a.name)}${BACK?` · <b class="bk-in">lançando em ${esc(bkShort(BACK))}</b>`:""}</div><h2>${esc(c.name)}</h2></div></div>
     <div class="kinds" style="--a:${a.color}">${c.opts.map(o=>{const dn=optDone(c,o);return `<button class="kind${dn?" kdone":""}" data-copt="${esc(o.id)}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span>${optCntHTML(c,o,"k-cy")}${dn?`<i class="k-ok" aria-label="tasks completas">${IC.check}</i>`:""}</button>`;}).join("")}</div>
+    ${freeTableHTML(c)}
     ${goals.length?`<div class="sec" style="gap:0"><h2 class="sub">Tasks desta bolha</h2><div class="quest" style="--a:${a.color}">${goals.map(([q,g])=>goalHTML(q,g,false)).join("")}</div></div>`:""}
     <details class="dd"><summary><span>Últimos registros</span><span class="dd-n num">${ls.length}</span></summary><div class="day-l">${ls.map(logRow).join("")||`<div class="hint">Nada registrado ainda.</div>`}</div></details>
     <div class="actions" style="justify-content:space-between"><button class="btn ghost" data-cedit="${esc(c.id)}">Editar bolha</button><button class="btn ghost" data-cancel>Fechar</button></div>`,sh=>{
@@ -3481,7 +3546,7 @@ function dailyLeft(at){const today=dayKey(at)===dayKey(Date.now()),out=[];
   liveQuests().forEach(q=>q.goals.filter(g=>!g.off&&(g.src==="count"||g.src==="sum")&&g.period==="day"&&+g.target>0).forEach(g=>{let cur=0;if(today){try{cur=+goalProgress(g).cur||0;}catch(e){}}if(cur<+g.target)out.push({q,g,cur,t:+g.target});}));return out;}
 const BD_FR=["Bora começar mais um dia.","Um passo de cada vez, todo dia.","Este dia conta. Vamos nessa.","Constância vence intensidade.","Mais um dia para subir de nível.","Pequenas vitórias somam.","Seu eu do futuro agradece."];
 function nItem(k,at){if(!S)return null;const d=new Date(at),ahead=Math.round((new Date(dayKey(at)+"T12:00")-new Date(dayKey(Date.now())+"T12:00"))/864e5);
-  const nm=String(S.name||"").trim().split(/\s+/)[0]||"",hasToday=allLogs().some(l=>dayKey(l.t)===dayKey(Date.now()));
+  const nm=String(S.name||"").trim().split(/\s+/)[0]||"",hasToday=coreLogs().some(l=>dayKey(l.t)===dayKey(Date.now()));
   if(k==="bomdia"){const n=dailyLeft(at).length,st=ahead===0?streak():ahead===1&&hasToday?streak():0;
     return {title:`Bom dia${nm?", "+nm:""}!`,body:[BD_FR[Math.floor(at/864e5)%BD_FR.length],n?(n===1?"Hoje tem 1 task diária.":`Hoje tem ${n} tasks diárias.`):"",st>=2?`Sequência de ${st} dias.`:""].filter(Boolean).join(" "),extra:{go:"track"}};}
   if(k==="reta"){const L=dailyLeft(at);if(!L.length)return null;
@@ -3596,6 +3661,7 @@ function wFmt(u,v){return u==="R$"?(v>=1000?String(+(v/1000).toFixed(1)).replace
 let WLIST=[],WED=null;
 function wNew(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.name==="TrackingWidget");return !!(h&&h.methods.some(m=>m.name==="setSlots"));}catch(e){return false;}}
 // APK 1.0.16+: o widget mostra bolhas e abre o radial delas por cima da tela inicial (no 1.0.15 eram botões soltos)
+function wTally(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.name==="TrackingWidget");return !!(h&&h.methods.some(m=>m.name==="tally"));}catch(e){return false;}}
 function wBub(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.name==="TrackingWidget");return !!(h&&h.methods.some(m=>m.name==="bubbles"));}catch(e){return false;}}
 function wAll(){const r=[];wVis().forEach(c=>c.opts.forEach(o=>r.push({c,o,k:optKey(c,o)})));return r;}
 function wDefault(){if(wBub()){const ks=widgetCats().map(c=>c.id);const ord=areaKeys();wVis().slice().sort((a,b)=>ord.indexOf(a.area)-ord.indexOf(b.area)).forEach(c=>{if(ks.length<5&&!ks.includes(c.id))ks.push(c.id);});while(ks.length<5)ks.push("");return ks.slice(0,5);}
@@ -3614,10 +3680,11 @@ async function wLoad(){const W=WPL();if(!W||!wNew()){WLIST=[];return WLIST;}let 
 async function wBtn(c,o){const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color),gs=optGoals(c,o),us=new Set(gs.map(g=>g.src==="count"?"x":(g.unit||"")));
   const parts=gs.map(g=>{let p={cur:0};try{p=goalProgress(g);}catch(e){}const t=+g.target||0,per=g.period||"";return {g:g.id,src:g.src,c:p.done?t:Math.max(0,Math.min(+p.cur||0,t)),t,per,r:per&&per!=="all"?cycleEnd(per):0};});
   const v=optMode(o)==="fix"?Math.abs(+o.value)||0:0;
-  return {l:o.l,b:c.name,col,icon:await iconPng(o.ic||c.icon,col,wBub()?144:72),ask:!!o.ask||optKind(c,o)==="stat",val:optNeg(c,o)?-v:v,u:[...us][0]||"",mix:us.size>1,parts};}
+  return {l:o.l,b:c.name,col,icon:await iconPng(o.ic||c.icon,col,wBub()?144:72),ask:!!o.ask||optKind(c,o)==="stat",val:optNeg(c,o)?-v:v,u:[...us][0]||"",mix:us.size>1,parts,...(wTally()&&isLoose(c,o)?(()=>{const f=freeStat(c,o),one=optMode(o)==="one";return {tally:{c:one?f.d:f.dv,per:"day",r:cycleEnd("day")},inc:one?1:(v||1),tu:one?"":optUnit(c,o)};})():{})};}
 // Bolha no widget: o mesmo anel do TRACKING (aggGoal) e os botões dela na ordem do radial.
 async function wBubData(c){const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color),cg=aggGoal(c);
   const r={l:c.name,col,icon:await iconPng(c.icon,col,144),ring:true,opts:c.opts.map(o=>optKey(c,o)),u:"",parts:[]};
+  if(!linkedGoals(c).length){r.n=0;r.txt="";if(wTally())r.tally={c:freeStat(c,null).d,per:"day",r:cycleEnd("day")};return r;} // só contagem: anel pelos registros de hoje
   if(cg){const sel=(cg.sel||[]).filter(g=>g.src==="count"||g.src==="sum");
     if(sel.length&&sel.length===(cg.sel||[]).length){r.u=cg.g.unit||"";r.parts=sel.map(g=>{let p={cur:0};try{p=goalProgress(g);}catch(e){}const t=+g.target||0,per=g.period||"";return {g:g.id,src:g.src,c:p.done?t:Math.max(0,Math.min(+p.cur||0,t)),t,per,r:per&&per!=="all"?cycleEnd(per):0};});}
     else{const p=cg.p||goalProgress(cg.g),[n,v]=ringSegs(cg.g,p);Object.assign(r,{n,v,done:!!(p.done||p.claimed),txt:""});}}
