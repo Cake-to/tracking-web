@@ -1,12 +1,12 @@
 {
-  "build": 51,
+  "build": 56,
   "minNative": 6,
-  "label": "versão 51",
-  "date": "2026-12-28T10:57:40.808Z",
+  "label": "versão 56",
+  "date": "2026-12-29T22:02:48.773Z",
   "files": [
     {
       "p": "index.html",
-      "h": "c7774695bd60ac3e9ba45722f80133700a834789f227036c1136c5df905404b7"
+      "h": "57508f61cabc30b06dad4dc44cebb1cef92bba8b2d3d64e86d7a0d82f64d9c2a"
     },
     {
       "p": "manifest.webmanifest",
@@ -18,11 +18,11 @@
     },
     {
       "p": "icon-192.png",
-      "h": "d0d2461981c0467d58fc91fa9aacdc8a210cdbc1a16121a05a73ee3dd39e3ee3"
+      "h": "8aa983ccc3fbf72c634d4762f9ad324ef8d497ee2abeffd3173c01ed3abdec40"
     },
     {
       "p": "icon-512.png",
-      "h": "56f14b1d1a933c25ff42f423ff03305a0bcb1256ab29e19e458c0cad1765a01e"
+      "h": "ef792c68dc4a4de2e3c8162a4d50bc3009ad3a9c731894bf3415089bbf053a4f"
     }
   ]
 }
