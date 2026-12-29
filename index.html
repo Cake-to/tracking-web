@@ -1230,6 +1230,8 @@ html[data-motion=off] #bg{transition:none}
 .st-form .st-h-sum{display:none}.st-form.is-sum .st-h-sum{display:block}.st-form.is-sum .st-h-med{display:none}
 .chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg);cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--gold);flex:none}
 .stat-src{margin-top:2px;line-height:1.3}
+.m-bar{position:relative;display:block;width:100%;height:4px;border-radius:9px;background:rgba(255,255,255,.08)}.m-bar i{display:block;height:100%;border-radius:9px;background:var(--a)}.m-bar em{position:absolute;top:-3px;width:2px;height:10px;margin-left:-1px;border-radius:2px;background:var(--fg);opacity:.7}
+.m-form [hidden]{display:none}.m-form input[type=date]{min-width:0;color-scheme:dark}
 .top-rs+.top-rs{margin-left:0}
 /* bolhas de uma quest nunca quebram linha; o título é que encolhe */
 .ts-orb .tg-l{flex-wrap:nowrap}
@@ -1453,7 +1455,7 @@ body,body.on-track{position:fixed;inset:0;display:flex;flex-direction:column;pad
 </div></section><section class="pane" data-p="home"><div class="wrap pw"></div></section></div><section class="pane px" data-p="x" hidden><div class="wrap pw"></div></section></main>
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=56;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=57;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -1713,7 +1715,7 @@ function weeksHistory(){ // todas as semanas desde o início, mais recente prime
   if(!S)return [];const cur=periodStart("week");const first=new Date(weekKey(Math.min(new Date(S.createdAt).getTime(),...allLogs().map(l=>new Date(l.t).getTime()),Date.now()))+"T00:00").getTime();
   const out=[];for(let ws=cur;ws>=first-1000;){const we=new Date(ws);we.setDate(we.getDate()+7);const x=xpTotals(ws,we.getTime()),T=periodSum(ws,we.getTime());const end=Math.min(we.getTime(),Date.now());out.push({ws,we:we.getTime(),xp:x.total,by:x.by,L:lvAt(end),T,current:ws===cur});const p=new Date(ws);p.setDate(p.getDate()-7);ws=p.getTime();}
   return out;}
-function streak(){const days=new Set(coreLogs().filter(l=>!l.hcs).map(l=>dayKey(l.t)));let n=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function streak(){const days=new Set(coreLogs().filter(l=>!l.hcs&&!l.sha).map(l=>dayKey(l.t)));let n=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1);}return n;}
 /* v20: resumo genérico de um período: tasks (pelos botões) e stats */
 function taskAmt(g,n,v){const u=(g.unit||"").trim();return g.src==="sum"?fmtVal(v,u):(u&&!/^x$|^vezes?$/i.test(u)?fmtNum(n)+" "+(n===1?u.replace(/ões$/,"ão").replace(/ães$/,"ão").replace(/s$/,""):u):fmtNum(n)+(n===1?" vez":" vezes"));}
 function periodSum(fromT,toT){const L=coreLogs().filter(l=>{const t=new Date(l.t).getTime();return (!fromT||t>=fromT)&&(!toT||t<toT);});
@@ -1723,7 +1725,7 @@ function periodSum(fromT,toT){const L=coreLogs().filter(l=>{const t=new Date(l.t
     else{const se=statSeries(st.id).filter(x=>{const t=new Date(x.t).getTime();return !toT||t<toT;});const before=se.filter(x=>fromT&&new Date(x.t).getTime()<fromT).pop(),inR=se.filter(x=>!fromT||new Date(x.t).getTime()>=fromT);
       const b0=before||(inR[0]&&!fromT?{value:statStart(st)}:inR[0]);if(inR.length&&b0&&b0.value!=null)d=inR[inR.length-1].value-b0.value;}
     return {st,d,txt:d==null?"":(d>0?"+":d<0?"−":"")+fmtStat(st,Math.abs(d))};}).filter(x=>x.d!=null&&x.d!==0);
-  return {regs:L.length,days:new Set(L.filter(l=>!l.hcs).map(l=>dayKey(l.t))).size,tasks,stats};}
+  return {regs:L.length,days:new Set(L.filter(l=>!l.hcs&&!l.sha).map(l=>dayKey(l.t))).size,tasks,stats};}
 /* ---------- Conquistas: marcos acumulados do histórico (bronze, prata e ouro) ---------- */
 // Só leem os registros, nunca alteram. As que o histórico já tinha batido entram com a data em que bateram.
 const CQT=[{n:"Bronze",c:"#c98b55",xp:25},{n:"Prata",c:"#cfd5de",xp:50},{n:"Ouro",c:"#f0c24b",xp:100}];
@@ -1761,7 +1763,7 @@ function conqCalc(){const ls=coreLogs(),lv=(S.lv&&S.lv.hist)||{},cur=myLv().L;co
     ST.forEach(x=>{let v=null;if(x.sh0&&dk>=x.sh0)return;if(x.sum){if(l.cat&&l.opt&&x.tr.has(l.cat+":"+l.opt)){x.cum+=(+l.value||0);v=x.cum;}}else if(l.kind==="stat"&&l.statId===x.st.id&&isFinite(+l.value)&&l.value!==null){v=+l.value;if(x.s0==null)x.s0=v;}
       if(v==null||x.s0==null)return;const tg=+x.st.target,span=tg-x.s0;if(!span)return;const f=Math.max(0,Math.min(1,(v-x.s0)/span));const pct=Math.floor(f*100);if(pct>x.best){x.best=pct;hit(x.c.id,pct,t);}});
     if(b[l.id])hit("combo",R.combo.v+1,t);
-    if(!l.hcs&&!seen.has(dk)){seen.add(dk);const dt=new Date(dk+"T12:00").getTime();run=prev!=null&&Math.round((dt-prev)/864e5)===1?run+1:1;prev=dt;best=Math.max(best,run);hit("seq",best,t);
+    if(!l.hcs&&!l.sha&&!seen.has(dk)){seen.add(dk);const dt=new Date(dk+"T12:00").getTime();run=prev!=null&&Math.round((dt-prev)/864e5)===1?run+1:1;prev=dt;best=Math.max(best,run);hit("seq",best,t);
       const w=weekKey(dt);wk[w]=(wk[w]||0)+1;if(wk[w]===7)hit("semana",++fw,t);
       const mk=dk.slice(0,7),[y,m]=mk.split("-").map(Number);mo[mk]=(mo[mk]||0)+1;if(mo[mk]===new Date(y,m,0).getDate())hit("mes",++fm,t);}});
   ST.filter(x=>x.sh0).forEach(x=>x.st.hist.forEach(([d,v])=>{const span=+x.st.target-x.s0;if(!span)return;const pct=Math.floor(Math.max(0,Math.min(1,(v-x.s0)/span))*100);if(pct>x.best){x.best=pct;hit(x.c.id,pct,d===dayKey(Date.now())?new Date().toISOString():new Date(d+"T12:00").toISOString());}}));
@@ -2027,7 +2029,7 @@ function afterXp(gain,area,extra){
 }
 function pushLog(l){l.id=uid();if(!l.t&&backOk(BACK)){l.t=new Date(backT(BACK)).toISOString();l.late=1;}l.t=l.t||new Date().toISOString();
   l.area=l.area||KINDS[l.kind].area;l.xp=xpForLog(l);
-  const mk=monthKey(l.t);MONTHS[mk]=(MONTHS[mk]||[]).concat([l]);saveMonth(mk);
+  const mk=monthKey(l.t);MONTHS[mk]=(MONTHS[mk]||[]).concat([l]);saveMonth(mk);mCover(l);
   if(l.kind==="stat"){const st=S.stats.find(s=>s.id===l.statId);if(st&&st.start==null){st.start=l.value;saveState();}}}
 function addLog(l){
   if(!BUMP&&l.kind!=="stat"){const c=cats().find(c=>!c.off&&optMatch(c,l));if(c)BUMP=c.id;}
@@ -2376,16 +2378,17 @@ function homeHTML(){
     rings:["Tasks",rings?`<section class="sec"><div class="sec-head"><h2>${pn("rings","Tasks")}</h2></div><div class="rings ${ORG?"org":""}">${rings}</div></section>`:""],
     stats:["Stats",`<section class="sec"><h2>${pn("stats","Stats")}</h2>${stats||`<div class="empty">Nenhuma stat ainda.</div>`}</section>`],
     saude:["Corpo hoje",hcPanelHTML()],
+    dinheiro:["Dinheiro",mPanelHTML()],
     cont:["Contagens",freePanelHTML()],
     jornada:["Mapa do mês",`<section class="sec mmap-s"><div class="sec-head"><h2>${pn("jornada","Mapa do mês")}</h2></div><div class="mmap-w">${mapHTML()}</div>${totalsHTML()}${conqMini()}</section>`],
   };
-  const keys=Object.keys(PANELS);const PO=(S.panelOrder||[]).filter(k=>PANELS[k]);keys.forEach(k=>{if(PO.includes(k))return;const j=k==="cont"?PO.indexOf("jornada"):k==="saude"?PO.indexOf("ladder")+1||-1:-1;if(j>=0)PO.splice(j,0,k);else PO.push(k);});PANEL_KEYS=PO;
+  const keys=Object.keys(PANELS);const PO=(S.panelOrder||[]).filter(k=>PANELS[k]);keys.forEach(k=>{if(PO.includes(k))return;const j=k==="cont"?PO.indexOf("jornada"):k==="saude"||k==="dinheiro"?PO.indexOf("ladder")+1||-1:-1;if(j>=0)PO.splice(j,0,k);else PO.push(k);});PANEL_KEYS=PO;
   const HID=S.panelHidden||{};
   const bar=`<div class="orgbar">${ORG?`<span class="small muted">Use as setas para mudar a ordem dos painéis e das tasks.</span><button class="btn sm gold" data-org>Concluir</button>`:`<span></span><button class="pencil" data-qs aria-label="Personalizar painel">${IC.pen}</button>`}</div>`;
   return bar+PO.filter(k=>PANELS[k][1]&&!HID[k]).map((k,i)=>ORG?`<div class="pwrap"><div class="pmove"><b>${pn(k,PANELS[k][0])}</b><span><button class="btn sm" data-pmv="${k}|-1" aria-label="Subir painel">▲</button><button class="btn sm" data-pmv="${k}|1" aria-label="Descer painel">▼</button></span></div>${PANELS[k][1]}</div>`:PANELS[k][1]).join("");
 }
 let PANEL_KEYS=[];
-const PANEL_DEF={hero:"Personagem",ladder:"Níveis",rings:"Tasks",stats:"Stats",saude:"Corpo hoje",cont:"Contagens",jornada:"Mapa do mês",weeks:"Semanas"};
+const PANEL_DEF={hero:"Personagem",ladder:"Níveis",rings:"Tasks",stats:"Stats",saude:"Corpo hoje",dinheiro:"Dinheiro",cont:"Contagens",jornada:"Mapa do mês",weeks:"Semanas"};
 function pn(k,d){return esc(((S&&S.panelNames)||{})[k]||d);}
 /* ---------- Fundos ---------- */
 /* ---------- Cenas de fundo (ilustrações originais em SVG) ---------- */
@@ -2719,7 +2722,7 @@ function drawDetail0(){
   layer.innerHTML=`<div class="scrim${LST()}" data-close><div class="sheet${LST()}" role="dialog" aria-modal="true" style="--a:${a.color}">
     <div><div class="ed-tag" style="--a:${a.color}">${ringIcon(g)}<span>Task · ${esc(a.name)}</span></div><h2>${esc(g.title)}</h2><div class="small muted">${esc(per)}</div></div>
     <div class="bigprog ${p.done?"goal done":""}" style="padding:0;border:0"><div class="bigval">${big}</div><div class="pbar"><i style="width:${(p.pct*100).toFixed(1)}%"></i></div><div class="gfoot"><span>${Math.round(p.pct*100)}%</span>${claimB}</div></div>
-    ${add}${list}
+    ${g.src==="steps"&&g.kind==="dinheiro"?mTaskHTML():""}${add}${list}
     ${remindHTML(q,g)}
     <details class="edit"><summary class="small muted" style="cursor:pointer">Editar task</summary><div class="sec" style="gap:10px;margin-top:10px">
       <div class="field"><label for="d-title">${canAuto(g)&&!g.fixName?"Nome (alvo e ciclo entram sozinhos)":"Nome da task"}</label><div class="icname"><button type="button" class="icsel" data-icsel aria-expanded="false" aria-controls="d-icpop" aria-label="Trocar ícone"><span class="icsel-i">${ringIcon(g)}</span><span class="icsel-p" aria-hidden="true">✎</span></button><input id="d-title" maxlength="80" value="${esc(canAuto(g)&&!g.fixName?(g.base||baseOf(g)):g.title)}"></div>
@@ -3010,7 +3013,7 @@ function statSheet(id){
     <div class="row2"><div class="field"><label for="s-unit">Unidade</label><input id="s-unit" maxlength="10" value="${esc(st.unit)}" placeholder="ex: cm"></div>
     <div class="field"><label for="s-dir">Objetivo</label><select id="s-dir"><option value="down" ${st.dir==="down"?"selected":""}>Diminuir</option><option value="up" ${st.dir==="up"?"selected":""}>Aumentar</option></select></div></div>
     <div class="row2"><div class="field" style="grid-column:1/-1"><label for="s-target">Alvo</label><input id="s-target" inputmode="decimal" value="${st.target!=null?esc(String(st.target).replace(".",",")):""}" placeholder="opcional"></div></div>
-    ${shOn(st)?`<p class="hint">O valor vem da sua planilha. ${st.sh==="g"&&st.mode==="soma"?"Os botões continuam registrando no diário, mas não somam aqui.":""} Para mudar, abra Ajustes → Planilha financeira.</p>`:""}<div class="ts-sec st-mode"${shOn(st)?" hidden":""}><div class="ts-h">Como mede</div><div class="seg2" role="radiogroup" aria-label="Como mede"><button type="button" role="radio" data-smode="medida" aria-pressed="${!sum}" aria-checked="${!sum}">Eu anoto o valor</button><button type="button" role="radio" data-smode="soma" aria-pressed="${sum}" aria-checked="${sum}">Soma de botões</button></div>
+    ${shOn(st)?`<p class="hint">O valor vem da sua planilha. ${st.sh==="g"&&st.mode==="soma"?"Os botões continuam registrando no diário, mas não somam aqui.":""} ${st.sh==="g"?"Prazo da meta, valor mínimo e gasto por dia ficam no painel Dinheiro.":""} Para mudar a planilha, abra Ajustes → Planilha financeira.</p>`:""}<div class="ts-sec st-mode"${shOn(st)?" hidden":""}><div class="ts-h">Como mede</div><div class="seg2" role="radiogroup" aria-label="Como mede"><button type="button" role="radio" data-smode="medida" aria-pressed="${!sum}" aria-checked="${!sum}">Eu anoto o valor</button><button type="button" role="radio" data-smode="soma" aria-pressed="${sum}" aria-checked="${sum}">Soma de botões</button></div>
       <p class="hint st-h-med">Você registra o valor atual quando quiser, como o peso na balança.</p>
       <div class="st-h-sum"><p class="hint">Soma o valor de cada registro nesses botões. Botão que subtrai (como "Retirei") desconta.</p>${trigPicker(null,st.trig||[])}</div></div>
     <label class="chk"><input type="checkbox" id="s-top" ${st.top?"checked":""}> Mostrar no topo, ao lado do nível</label>
@@ -4673,13 +4676,13 @@ document.addEventListener("visibilitychange",()=>{LF.touch=false;if(!document.hi
    fica em "rpg.sheet", só neste aparelho, fora do backup e do código. Os valores viram duas stats (st.sh). */
 let SH=LS.get("rpg.sheet")||{},SHBUSY=false;
 const SH_RE=/^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]{20,}\/exec$/,SH_EVERY=15*6e4;
-const SH_GS="/**\n * @OnlyCurrentDoc\n * Tracking: entrega ao app só dois números desta planilha, o guardado e o disponível.\n * Nada mais sai daqui, e nada é alterado. Quem tiver o endereço gerado vê esses dois números: não compartilhe.\n */\nvar BLOCO = 'Contas';        // título do bloco, na coluna A da aba do ano\nvar TOTAL = 'Tenho hoje';    // linha com a soma de todas as contas\nvar GUARDADO = 'Guardado';   // linha do dinheiro guardado\n// O que entra no disponível. Vazio = tudo menos o guardado. Para escolher as contas: ['Conta A', 'Conta B']\nvar DISPONIVEL = [];\n\nfunction doGet() {\n  var r;\n  try {\n    r = saldos_();\n  } catch (e) {\n    r = { erro: String(e.message || e) };\n  }\n  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// Rode esta função no editor para conferir os dois números antes de publicar.\nfunction testar() {\n  console.log(JSON.stringify(saldos_()));\n}\n\nfunction saldos_() {\n  var ano = new Date().getFullYear();\n  // abas com nome de ano (2026, 2027...): a mais recente que já começou e que tem o bloco\n  var abas = SpreadsheetApp.getActive().getSheets().filter(function (s) {\n    return /^\\d{4}$/.test(s.getName().trim()) && +s.getName() <= ano;\n  }).sort(function (a, b) { return +b.getName() - +a.getName(); });\n  for (var i = 0; i < abas.length; i++) {\n    var v = ler_(abas[i].getDataRange().getValues());\n    if (v) return v;\n  }\n  throw new Error('Não achei o bloco \"' + BLOCO + '\" com \"' + TOTAL + '\" e \"' + GUARDADO + '\" na aba do ano.');\n}\n\nfunction ler_(linhas) {\n  var limpa = function (x) { return String(x).trim().replace(/:$/, '').toLowerCase(); };\n  var dentro = false, total = null, guardado = null, soma = 0, achadas = {};\n  for (var i = 0; i < linhas.length; i++) {\n    var l = linhas[i], a = limpa(l[0]);\n    if (a) dentro = a === limpa(BLOCO);\n    if (!dentro) continue;\n    var nums = l.filter(function (x) { return typeof x === 'number' && isFinite(x); });\n    if (!nums.length) continue;\n    var n = nums[nums.length - 1], tem = function (nome) { return l.some(function (x) { return limpa(x) === limpa(nome); }); };\n    DISPONIVEL.forEach(function (nome) {\n      if (tem(nome) && !achadas[nome]) { achadas[nome] = true; soma += n; }\n    });\n    if (total === null && tem(TOTAL)) total = n;\n    else if (guardado === null && tem(GUARDADO)) guardado = n;\n  }\n  if (total === null || guardado === null) return null;\n  var c = function (x) { return Math.round(x * 100) / 100; };\n  DISPONIVEL.forEach(function (nome) {\n    if (!achadas[nome]) throw new Error('Não achei a conta \"' + nome + '\" no bloco \"' + BLOCO + '\".');\n  });\n  return { guardado: c(guardado), disponivel: c(DISPONIVEL.length ? soma : total - guardado) };\n}\n";
+const SH_GS="/**\n * Tracking: entrega ao app só dois números da planilha do ano, o guardado e o disponível.\n * Nada mais sai daqui, e nada é alterado. Quem tiver o endereço gerado vê esses dois números: não compartilhe.\n */\nvar BLOCO = 'Contas';        // título do bloco, na coluna A da aba do ano\nvar TOTAL = 'Tenho hoje';    // linha com a soma de todas as contas\nvar GUARDADO = 'Guardado';   // linha do dinheiro guardado\n// O que entra no disponível. Vazio = tudo menos o guardado. Para escolher as contas: ['Conta A', 'Conta B']\nvar DISPONIVEL = [];\n// Um arquivo por ano: cole o link entre as aspas. Em cada ano novo, acrescente uma linha.\n// Ano sem link usa este arquivo, onde o código está.\nvar PLANILHAS = {\n  2027: '',\n};\n\nfunction doGet() {\n  var r;\n  try {\n    r = saldos_();\n  } catch (e) {\n    r = { erro: String(e.message || e) };\n  }\n  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);\n}\n\n// Rode esta função no editor para conferir os dois números antes de publicar.\nfunction testar() {\n  console.log('Hoje o app mostra: ' + JSON.stringify(saldos_()));\n  Object.keys(PLANILHAS).forEach(function (ano) {\n    if (!PLANILHAS[ano]) return;\n    var v = doAno_(+ano);\n    console.log('Planilha de ' + ano + ': ' + (!v ? 'não achei a aba ' + ano + ' com o bloco ' + BLOCO : v.vazio ? 'ainda sem saldos' : JSON.stringify(v.saldos)));\n  });\n}\n\nfunction saldos_() {\n  var hoje = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'yyyy-MM').split('-');\n  var ano = +hoje[0], janeiro = +hoje[1] === 1;\n  var v = doAno_(ano);\n  if (v && !(janeiro && v.vazio)) return v.saldos;\n  // ano novo ainda sem saldos: em janeiro continua valendo o ano anterior; depois disso, só se faltar a aba do ano\n  var a = doAno_(ano - 1);\n  if (a) return a.saldos;\n  if (v) return v.saldos;\n  throw new Error('Não achei o bloco \"' + BLOCO + '\" com \"' + TOTAL + '\" e \"' + GUARDADO + '\" na aba do ano.');\n}\n\n// Aba com o nome do ano, no arquivo daquele ano. Link errado ou sem acesso dá erro, e o app mantém o último valor.\nfunction doAno_(ano) {\n  var link = String(PLANILHAS[ano] || '').trim();\n  var arquivo = link ? SpreadsheetApp.openByUrl(link) : SpreadsheetApp.getActive();\n  var aba = arquivo.getSheets().filter(function (s) { return s.getName().trim() === String(ano); })[0];\n  var v = aba ? ler_(aba.getDataRange().getValues()) : null;\n  if (v) v.saldos.ano = ano; // o app usa para não contar a troca de planilha como dinheiro guardado\n  return v;\n}\n\nfunction ler_(linhas) {\n  var limpa = function (x) { return String(x).trim().replace(/:$/, '').toLowerCase(); };\n  var dentro = false, total = null, guardado = null, soma = 0, achadas = {}, vazio = true;\n  for (var i = 0; i < linhas.length; i++) {\n    var l = linhas[i], a = limpa(l[0]);\n    if (a) dentro = a === limpa(BLOCO);\n    if (!dentro) continue;\n    var nums = l.filter(function (x) { return typeof x === 'number' && isFinite(x); });\n    if (!nums.length) continue;\n    if (nums.some(function (x) { return x !== 0; })) vazio = false;\n    var n = nums[nums.length - 1], tem = function (nome) { return l.some(function (x) { return limpa(x) === limpa(nome); }); };\n    DISPONIVEL.forEach(function (nome) {\n      if (tem(nome) && !achadas[nome]) { achadas[nome] = true; soma += n; }\n    });\n    if (total === null && tem(TOTAL)) total = n;\n    else if (guardado === null && tem(GUARDADO)) guardado = n;\n  }\n  if (total === null || guardado === null) return null;\n  var c = function (x) { return Math.round(x * 100) / 100; };\n  DISPONIVEL.forEach(function (nome) {\n    if (!achadas[nome]) throw new Error('Não achei a conta \"' + nome + '\" no bloco \"' + BLOCO + '\".');\n  });\n  return { vazio: vazio, saldos: { guardado: c(guardado), disponivel: c(DISPONIVEL.length ? soma : total - guardado) } };\n}\n";
 function wSheet(){try{const h=(window.Capacitor.PluginHeaders||[]).find(p=>p.name==="TrackingWidget");return !!(h&&h.methods.some(m=>m.name==="sheet"));}catch(e){return false;}} // APK com os saldos no widget
 function shSrc(){return "da planilha"+(SH.url&&SH.at?" · lido "+hcWhen(SH.at):SH.url?"":" · desconectada");}
 function shSave(o){SH=Object.assign({},SH,o);LS.set("rpg.sheet",SH);}
-function shPush(){const W=WPL();if(W&&wSheet())W.sheet({url:SH.url||"",g:SH.g==null?null:+SH.g,d:SH.d==null?null:+SH.d,at:+SH.at||0}).catch(()=>{});}
+function shPush(){const W=WPL();if(W&&wSheet())W.sheet({url:SH.url||"",g:SH.g==null?null:+SH.g,d:SH.d==null?null:+SH.d,at:+SH.at||0,y:+SH.y||0}).catch(()=>{});}
 // aceita só dois números de verdade; qualquer outra resposta (página de login, erro) não mexe em nada
-function shParse(j){if(j&&j.erro)throw new Error("sheet:"+String(j.erro).slice(0,160));const ok=v=>typeof v==="number"&&isFinite(v);if(!j||!ok(j.guardado)||!ok(j.disponivel))throw new Error("format");return {g:j.guardado,d:j.disponivel};}
+function shParse(j){if(j&&j.erro)throw new Error("sheet:"+String(j.erro).slice(0,160));const ok=v=>typeof v==="number"&&isFinite(v);if(!j||!ok(j.guardado)||!ok(j.disponivel))throw new Error("format");return {g:j.guardado,d:j.disponivel,y:Number.isInteger(j.ano)?j.ano:0};}
 async function shFetch(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
   try{const r=await fetch(url,{cache:"no-store",credentials:"omit",redirect:"follow",signal:c.signal});const x=await r.text();let j;try{j=JSON.parse(x);}catch(e){throw new Error("access");}return shParse(j);}
   catch(e){if(/^(sheet:|format|access)/.test(e.message||""))throw e;throw new Error(navigator.onLine===false||e.name==="AbortError"?"offline":"access");}finally{clearTimeout(t);}}
@@ -4696,16 +4699,17 @@ function shLink(){S.sheet=S.sheet||{};const R=(S.stats=S.stats||[]);
 function shApply(v,at){if(!S)return;let ch=false;if(!(S.sheet&&S.sheet.on)){shLink();ch=true;}const dk=dayKey(at);
   S.stats.forEach(st=>{const x=st.sh&&v[st.sh];if(x==null)return;const h=(st.hist||[]).slice(),l=h[h.length-1];if(l&&+l[1]===x)return;
     if(l&&l[0]>=dk)h[h.length-1]=[l[0],x];else h.push([dk,x]);st.hist=h.slice(-730);ch=true;});
-  shSave({g:v.g,d:v.d,at,err:""});if(!ch)return;
+  shSave(Object.assign({g:v.g,d:v.d,at,err:""},v.y==null?{}:{y:v.y}));const add=mSee(v.g,at,v.y);if(!ch)return;
   hcBust();const got=autoClaim();
   S.quests.forEach(q=>q.goals.forEach(t=>{if(t.shMax!=null&&t.src==="steps")t.shMax=Math.max(+t.shMax||0,...(t.claims||[]).filter(k=>k[0]==="m").map(k=>+k.slice(1)||0));}));
-  saveState();checkConq();if(got.length)setTimeout(()=>toast(`✓ <b>${esc(got[got.length-1].t)}</b>`),500);}
+  saveState();checkConq();if(got.length)setTimeout(()=>toast(`✓ <b>${esc(got[got.length-1].t)}</b>`),500);
+  if(add)mLog(add,at,got.length?2600:500);}
 function shDraw(){if(tab==="more"){const b=document.querySelector(".sh-box");if(b&&!b.contains(document.activeElement))b.innerHTML=shInner();const n=document.querySelector("[data-shsum]");if(n)n.textContent=shSum();}
   if(!layer.querySelector(".sheet")&&!(tab==="more"&&document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render();}
 async function shSync(force){if(!S||!SH.url||SHBUSY)return false;SHBUSY=true;const url=SH.url;let ok=false;
   try{const W=WPL();
     // o widget pode ter lido com o app fechado
-    if(W&&wSheet())try{const n=await W.sheetGet();if(SH.url===url&&n&&+n.at>(+SH.at||0)&&typeof n.g==="number"&&typeof n.d==="number")shApply({g:n.g,d:n.d},+n.at);}catch(e){}
+    if(W&&wSheet())try{const n=await W.sheetGet();if(SH.url===url&&n&&+n.at>(+SH.at||0)&&typeof n.g==="number"&&typeof n.d==="number")shApply({g:n.g,d:n.d,y:typeof n.y==="number"?n.y:undefined},+n.at);}catch(e){}
     if(!force&&Date.now()-(+SH.at||0)<SH_EVERY)ok=true;
     else{const v=await shFetch(url);if(SH.url!==url)return false;shApply(v,Date.now());ok=true;}
   }catch(e){if(SH.url===url)shSave({err:e.message});}finally{SHBUSY=false;if(SH.url===url)shPush();shDraw();}
@@ -4713,11 +4717,11 @@ async function shSync(force){if(!S||!SH.url||SHBUSY)return false;SHBUSY=true;con
 async function shConnect(url){url=String(url||"").trim();if(!SH_RE.test(url)){toast("Cole o endereço que termina em /exec");return;}
   if(SHBUSY)return;SHBUSY=true;shDraw();let v,er="";try{v=await shFetch(url);}catch(e){er=e.message;}SHBUSY=false;
   if(er){SH=Object.assign({},SH,{err:er});shDraw();toast("Não consegui ler a planilha");return;}
-  SH={url};shApply(v,Date.now());shPush();if(document.activeElement)document.activeElement.blur();WSIG="";wPush(true);shDraw();toast("Planilha conectada");}
+  SH={url};mReset();shApply(v,Date.now());shPush();if(document.activeElement)document.activeElement.blur();WSIG="";wPush(true);shDraw();toast("Planilha conectada");}
 function shOff(){const g=S.stats.find(st=>st.sh==="g"),d=S.stats.find(st=>st.sh==="d");
   if(g)delete g.sh;S.sheet={on:false};if(d){S.sheet.d=d;S.stats=S.stats.filter(st=>st!==d);}
   if(g&&g.mode!=="soma"&&!allLogs().some(l=>l.kind==="stat"&&l.statId===g.id))g.top=false;
-  SH={};LS.set("rpg.sheet",null);hcBust();reconcileClaims();saveState();shPush();WSIG="";wPush(true);render();shDraw();toast("Planilha desligada. Seus registros continuam aqui.");}
+  SH={};mReset();LS.set("rpg.sheet",null);hcBust();reconcileClaims();saveState();shPush();WSIG="";wPush(true);render();shDraw();toast("Planilha desligada. Seus registros continuam aqui.");}
 function shSum(){return SH.url?(SH.err?"Sem leitura":"Conectada"):S&&S.sheet&&S.sheet.on?"Reconectar":"Desligada";}
 let SHASK=false;
 function shInner(){
@@ -4739,6 +4743,95 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   if(k==="copy"){try{await navigator.clipboard.writeText(SH_GS);toast("Código copiado");}catch(err){toast("Este aparelho não deixou copiar");}return;}
   if(k==="ask"||k==="keep"){SHASK=k==="ask";shDraw();return;}
   if(k==="off"){SHASK=false;shOff();}},true);
+/* ---------- v57: dinheiro automático ----------
+   S.money = {auto,min,opt,pay,hold,b,cr}. b = {v: referência, l: último lido, d: dia, y: planilha do ano}: subiu "min" ou mais acima da
+   referência, vira registro sozinho (l.sha). A referência só anda na virada do dia, então rendimento miúdo e correção no mesmo dia não contam.
+   cr = guardados à mão que a planilha ainda não mostrou. Troca de planilha (y) e primeira leitura só acertam a referência. */
+const M_MIN=50,M_DAY=864e5;
+function mCfg(){return Object.assign({auto:true,min:M_MIN},S&&S.money);}
+function mSet(o){const n=Object.assign({},S.money,o);if(JSON.stringify(n)===JSON.stringify(S.money))return;S.money=n;saveState();}
+function mReset(){if(S&&S.money){delete S.money.b;delete S.money.cr;}}
+function mStat(){return ((S&&S.stats)||[]).find(x=>x.sh==="g"&&shOn(x));}
+const mR=x=>Math.round(x*100)/100;
+// botões que podem receber o registro: os de guardar, com o de valor livre na frente
+function mOpts(){const st=mStat(),tr=new Set((st&&st.trig)||[]),out=[];cats().forEach(c=>{if(c.off)return;c.opts.forEach(o=>{if(!optNeg(c,o)&&o.sub!=="retirei"&&optMode(o)!=="stat"&&(tr.has(optKey(c,o))||optKind(c,o)==="dinheiro"))out.push([c,o]);});});
+  const w=x=>({ask:0,one:1,fix:2})[optMode(x[1])];return out.sort((a,b)=>w(a)-w(b));}
+function mBtn(){const L=mOpts(),k=mCfg().opt;return L.find(([c,o])=>optKey(c,o)===k)||L[0]||null;}
+function mSee(x,at,y){if(y===undefined||x==null)return 0;const M=mCfg(),dk=dayKey(at);
+  if(!M.b||M.b.y!==y){mSet({b:{v:x,l:x,d:dk,y},cr:[]});return 0;}
+  const b=Object.assign({},M.b);if(dk>b.d){b.v=b.l;b.d=dk;}b.l=x;
+  const rise=mR(x-b.v),ids=new Set((M.cr||[]).length?allLogs().map(l=>l.id):[]);let rest=rise,cr=(M.cr||[]).filter(c=>at-c.t<7*M_DAY&&ids.has(c.id)).map(c=>Object.assign({},c)),add=0;
+  if(rise>0){if(M.auto){cr.forEach(c=>{if(rest<=0||(rise<M.min&&rest<c.v-.01))return;const u=Math.min(rest,c.v);c.v=mR(c.v-u);rest=mR(rest-u);b.v=mR(b.v+u);});cr=cr.filter(c=>c.v>.01);if(rest>0&&rest>=M.min)add=rest;}
+    if(!M.auto||rise>=M.min)b.v=x;}
+  mSet({b,cr});return add;}
+function mLog(v,at,wait){const B=mBtn();if(!B)return;const l=optLog(...B);l.value=v;l.sha=1;l.t=new Date(at).toISOString();l.note="pela planilha";
+  const q=RWQ;RWQ=true;try{addLog(l);}finally{RWQ=q;}BUMP=null;setTimeout(()=>toast(`<b>${esc(brl(v))}</b> guardados, registrado pela planilha`),wait);}
+// guardado: por um botão de guardar, ou direto no detalhe da task (sem botão)
+function mIsDep(l,L){return +l.value>0&&(l.cat&&l.opt?(L||mOpts()).some(([c,o])=>optKey(c,o)===l.cat+":"+l.opt):l.kind==="dinheiro");}
+// guardou e também apertou o botão: vale o registro da pessoa, e o automático encolhe ou sai. O que sobrar espera a planilha subir
+function mCover(l){const M=mCfg();if(!M.b||!M.auto||l.sha||!mStat()||!mIsDep(l))return;
+  let v=+l.value,ch=false;const t=new Date(l.t).getTime();
+  allLogs().filter(a=>a.sha&&Math.abs(new Date(a.t).getTime()-t)<2*M_DAY).forEach(a=>{if(v<=.01)return;const u=Math.min(v,+a.value),left=mR(a.value-u),mk=monthKey(a.t);v=mR(v-u);
+    MONTHS=Object.assign({},MONTHS,{[mk]:left<Math.max(1,M.min)?MONTHS[mk].filter(x=>x!==a):MONTHS[mk].map(x=>x===a?Object.assign({},a,{value:left}):x)});saveMonth(mk);thaw(dayKey(a.t));ch=true;});
+  if(ch){hcBust();reconcileClaims();}
+  if(v>.01)mSet({cr:(M.cr||[]).concat([{id:l.id,v:mR(v),t:Date.now()}])});}
+/* datas */
+const mD=dk=>new Date(dk+"T12:00"),mDays=(a,b)=>Math.round((mD(b)-mD(a))/M_DAY);
+function mFmt(dk,yr){const d=mD(dk);return d.toLocaleDateString("pt-BR",Object.assign({day:"numeric",month:"short"},yr&&d.getFullYear()!==new Date().getFullYear()?{year:"numeric"}:{})).replace(/\./g,"");}
+// próxima entrada de dinheiro, sempre depois de hoje: dia 31 em mês curto vira o último dia
+function mNext(p,td){if(!p)return null;if(p.m==="data")return p.date>td?p.date:null;const ds=(p.days||[]).slice().sort((a,b)=>a-b);if(!ds.length)return null;const n=mD(td);
+  for(let i=0;i<3;i++){const y=n.getFullYear(),m=n.getMonth()+i,last=new Date(y,m+1,0).getDate();for(const d of ds){const k=dayKey(new Date(y,m,Math.min(d,last),12).getTime());if(k>td)return k;}}return null;}
+function mSpend(){const v=shVal("d"),p=mCfg().pay,td=dayKey(Date.now());if(v==null||!p)return {none:true};const next=mNext(p,td);if(!next)return {past:true};
+  const h=mCfg().hold,hold=h&&h.until>td?+h.v||0:0,left=mR(v-hold),n=mDays(td,next);return {next,n,hold,left,day:left/n};}
+/* meta: alvo é o da stat (st.target), prazo em st.due, ponto de partida em st.t0 = [dia, valor] */
+function mGoal(){const st=mStat();if(!st||!(+st.target>0))return null;const v=statVal(st),T=+st.target,left=mR(T-v),td=dayKey(Date.now()),due=st.due||null,r={v,T,left,due,pct:Math.max(0,Math.min(1,v/T)),done:left<=0};
+  if(!due||r.done)return r;r.days=mDays(td,due);if(r.days<=0){r.late=true;return r;}r.per=Math.ceil(left/Math.max(1,r.days/30.4375));
+  if(st.t0){const all=mDays(st.t0[0],due),el=mDays(st.t0[0],td),v0=+st.t0[1];if(all>0&&T>v0){const ex=v0+(T-v0)*Math.min(1,el/all);r.ex=Math.max(0,Math.min(1,ex/T));if(el>=7){const d=mR(v-ex),tol=(T-v0)*.05;r.pace=d>=tol?1:d<-tol?-1:0;r.gap=Math.abs(Math.round(d));}}}
+  return r;}
+function mR0(v){return "R$ "+fmtNum(v,0);}
+function mGoalSub(G){return G.done?"Meta batida":!G.due?"Sem prazo. Toque para escolher uma data":G.late?`O prazo era ${mFmt(G.due,true)}. Toque para escolher outro`:
+  (G.days<=31?`em ${G.days} ${G.days===1?"dia":"dias"}`:`${mR0(G.per)} por mês até ${mFmt(G.due,true)}`)+(G.pace==null?"":G.pace>0?` · ${mR0(G.gap)} à frente`:G.pace<0?` · ${mR0(G.gap)} atrás do ritmo`:" · no ritmo");}
+function mBar(G){return `<span class="m-bar"><i style="width:${(G.pct*100).toFixed(1)}%"></i>${G.ex!=null&&!G.done&&!G.late?`<em style="left:${(G.ex*100).toFixed(1)}%"></em>`:""}</span>`;}
+function mPanelHTML(){if(!mStat())return "";const M=mCfg(),X=mSpend(),G=mGoal(),b=mBtn();const L=mOpts(),dep=allLogs().find(l=>mIsDep(l,L));
+  const sp=X.none?["–","Toque e diga quando entra dinheiro"]:X.past?["–","A data já passou. Toque para marcar a próxima"]:X.day<=0?["R$ 0",(X.hold?"O que você separou já usa todo o disponível":"O disponível acabou")+` · entra dinheiro ${mFmt(X.next)}`]:[(X.day<10?brl(Math.floor(X.day*100)/100):mR0(Math.floor(X.day)))+"<small>por dia</small>",`${X.n} ${X.n===1?"dia":"dias"} até entrar dinheiro, ${mFmt(X.next)}${X.hold?` · ${mR0(X.hold)} separados`:""}`];
+  return `<section class="sec m-sec"><div class="sec-head"><h2>${pn("dinheiro","Dinheiro")}</h2>${SH.at?`<span class="small muted">lido ${esc(hcWhen(+SH.at))}</span>`:""}</div><div class="hc-g">
+    <button class="hc-t w" data-money="pay" style="--a:var(--money)"><span class="hc-h">${IC.wallet}Pode gastar</span><span class="hc-v">${sp[0]}</span><span class="hc-s">${esc(sp[1])}</span></button>
+    <button class="hc-t w" data-money="goal" style="--a:var(--money)"><span class="hc-h">${IC.target}Meta${G?` de ${esc(mR0(G.T))}`:""}</span>${G?`<span class="hc-v">${G.done?esc(mR0(G.v)):`${esc(mR0(Math.ceil(G.left)))}<small>faltam</small>`}</span>${mBar(G)}<span class="hc-s">${esc(mGoalSub(G))}</span>`:`<span class="hc-s">Toque para escolher quanto quer juntar e até quando</span>`}</button>
+    <button class="hc-t w" data-money="auto" style="--a:var(--money)"><span class="hc-h">${IC.piggy}Último guardado</span>${dep?`<span class="hc-v">${esc(brl(+dep.value))}</span>`:""}<span class="hc-s">${dep?esc(hcWhen(new Date(dep.t).getTime()).replace(/^(?!hoje|ontem).*$/,mFmt(dayKey(dep.t),true)))+(dep.sha?" · pela planilha":"")+" · ":""}${!b?"Falta um botão de guardar para registrar":M.auto?`registra sozinho a partir de ${esc(brl(M.min))}`:"registro automático desligado"}</span></button>
+  </div></section>`;}
+function mTaskHTML(){if(!mStat())return "";const G=mGoal();return `<button class="hc-t w" data-money="goal" style="--a:var(--money)"><span class="hc-h">${IC.target}${G?`Meta de ${esc(mR0(G.T))}`:"Meta com prazo"}</span>${G?mBar(G)+`<span class="hc-s">${G.done?"":`Faltam ${esc(mR0(Math.ceil(G.left)))} · `}${esc(mGoalSub(G))}</span>`:`<span class="hc-s">Toque para escolher quanto quer juntar e até quando</span>`}</button>`;}
+const mIn=v=>v==null||v===""?"":esc(String(v).replace(".",","));
+function moneySheet(at){const st=mStat();if(!st)return;const M=mCfg(),p=M.pay||{m:"mes"},td=dayKey(Date.now()),tm=dayKey(Date.now()+M_DAY),L=mOpts(),cur=mBtn(),h=M.hold&&M.hold.until>td?M.hold.v:"";
+  const by=[];L.forEach(([c,o])=>{let g=by.find(x=>x[0]===c);if(!g)by.push(g=[c,[]]);g[1].push(o);});detail=null;
+  openSheet(`<h2>Dinheiro</h2><form class="sec m-form" style="gap:18px">
+    <div class="sec" data-ms="pay"><h2 class="sub">Quanto dá para gastar</h2>
+      <div class="field"><label>Quando entra dinheiro</label><div class="seg2" role="radiogroup" aria-label="Quando entra dinheiro">${[["mes","Todo mês"],["data","Numa data"]].map(([k,t])=>`<button type="button" role="radio" data-mpay="${k}" aria-pressed="${p.m===k}" aria-checked="${p.m===k}">${t}</button>`).join("")}</div></div>
+      <div class="field" data-mf="mes"${p.m==="mes"?"":" hidden"}><label for="m-days">Dia do mês</label><input id="m-days" inputmode="text" autocomplete="off" value="${esc((p.days||[]).join(", "))}" placeholder="ex: 5 ou 5, 20"></div>
+      <div class="field" data-mf="data"${p.m==="data"?"":" hidden"}><label for="m-date">Data da próxima entrada</label><input id="m-date" type="date" min="${tm}" value="${esc(p.date||"")}"></div>
+      <div class="field"><label for="m-hold">Separar para contas até lá (R$)</label><input id="m-hold" inputmode="decimal" autocomplete="off" value="${mIn(h)}" placeholder="opcional"></div>
+      <p class="hint">Disponível da planilha, menos o que você separar, dividido pelos dias que faltam. O separado zera quando o dinheiro entra.</p></div>
+    <div class="sec" data-ms="goal"><h2 class="sub">Meta com prazo</h2>
+      <div class="row2"><div class="field"><label for="m-target">Quero ter (R$)</label><input id="m-target" inputmode="decimal" autocomplete="off" value="${mIn(st.target)}" placeholder="ex: 10.000"></div><div class="field"><label for="m-due">Até</label><input id="m-due" type="date" min="${tm}" value="${esc(st.due||"")}"></div></div>
+      <p class="hint">Hoje você tem ${esc(brl(statVal(st)))} guardados. A meta é o total que você quer ter, e não quanto falta.</p></div>
+    <div class="sec" data-ms="auto"><h2 class="sub">Guardar sem apertar botão</h2>
+      <label class="chk"><input type="checkbox" id="m-auto" ${M.auto?"checked":""}> Registrar quando o guardado subir</label>
+      <div class="field"><label for="m-min">A partir de (R$)</label><input id="m-min" inputmode="decimal" autocomplete="off" value="${mIn(M.min)}"></div>
+      ${L.length>1?`<div class="field"><label for="m-opt">Registrar no botão</label><select id="m-opt">${by.map(([c,os])=>`<optgroup label="${esc(((AREAS[c.area]||{}).name||"")+" → "+c.name)}">${os.map(o=>`<option value="${esc(optKey(c,o))}"${cur&&cur[1]===o?" selected":""}>${esc(o.l)}</option>`).join("")}</optgroup>`).join("")}</select></div>`:L.length?"":`<p class="hint">Crie um botão de guardar em uma bolha para o app ter onde registrar.</p>`}
+      <p class="hint">Subidas menores que esse valor no dia ficam de fora, como o rendimento. Se você também apertar o botão, conta uma vez só. Tirar dinheiro não apaga registro.</p></div>
+    <div class="actions"><button type="button" class="btn ghost" data-cancel>Cancelar</button><button class="btn gold" type="submit">Salvar</button></div></form>`,sh=>{
+    const sec=at&&sh.querySelector(`[data-ms="${at}"]`);if(sec&&at!=="pay")sh.scrollTop=sec.offsetTop-sh.offsetTop-12;
+    sh.addEventListener("click",e=>{const b=e.target.closest("[data-mpay]");if(!b)return;sh.querySelectorAll("[data-mpay]").forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.setAttribute("aria-checked",on);});sh.querySelectorAll("[data-mf]").forEach(f=>f.hidden=f.dataset.mf!==b.dataset.mpay);});
+    sh.addEventListener("submit",e=>{e.preventDefault();const V=id=>{const i=sh.querySelector("#"+id);return i?i.value.trim():"";},m=sh.querySelector('[data-mpay][aria-pressed="true"]').dataset.mpay;
+      const amt=(id,nm)=>{const t=V(id).replace(/^R\$\s*/i,"").replace(/^(\d{1,3})((?:\.\d{3})+)$/,(x)=>x.replace(/\./g,""));if(!t)return null;const n=num(t);if(!isFinite(n)||n<0){toast("Confira o valor em "+nm);return NaN;}return mR(n);};
+      let pay=null;if(m==="mes"){const ds=(V("m-days").match(/\d+/g)||[]).map(Number);if(ds.some(d=>d<1||d>31)){toast("O dia do mês vai de 1 a 31");return;}if(ds.length)pay={m,days:[...new Set(ds)].sort((a,b)=>a-b)};}
+      else if(V("m-date")){if(V("m-date")<=td&&V("m-date")!==p.date){toast("Escolha uma data depois de hoje");return;}pay={m,date:V("m-date")};}
+      const hold=amt("m-hold","Separar"),T=amt("m-target","Meta"),mn=amt("m-min","A partir de"),due=V("m-due")||null;if([hold,T,mn].some(x=>x!==null&&isNaN(x)))return;
+      if(due&&!T){toast("Diga quanto quer juntar");return;}if(due&&due<=td&&due!==st.due){toast("Escolha um prazo depois de hoje");return;}
+      const next=mNext(pay,td);if(hold&&!next){toast("Diga antes quando entra dinheiro");return;}
+      const tg=T||null;if(due&&(due!==st.due||tg!==st.target||!st.t0))st.t0=[td,statVal(st)];if(!due)delete st.t0;if(due)st.due=due;else delete st.due;st.target=tg;
+      const o={auto:sh.querySelector("#m-auto").checked,min:mn==null?M_MIN:Math.max(.01,mn),pay,hold:hold?{v:hold,until:next}:null};const op=V("m-opt");if(op&&(M.opt||!cur||op!==optKey(...cur)))o.opt=op;
+      S.money=Object.assign({},S.money,o);hcBust();checkConq();saveState();closeSheet();render();toast("Dinheiro atualizado");});});}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-money]");if(!b||!S)return;e.stopPropagation();moneySheet(b.dataset.money);},true);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)shSync(false);});
 (function shStart(n){if(S&&mode!=="loading"){shSync(false);return;}if(n<60)setTimeout(()=>shStart(n+1),500);})(0);
 boot();
