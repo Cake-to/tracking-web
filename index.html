@@ -1457,7 +1457,7 @@ body,body.on-track{position:fixed;inset:0;display:flex;flex-direction:column;pad
 <div id="bg" aria-hidden="true"><i class="bgdx"></i></div>
 <input type="file" id="avfile" accept="image/*" hidden><input type="file" id="bgfile" accept="image/*" hidden>
 <header class="top"><div class="top-in"><div class="top-row" id="topinfo"></div><div id="topday"></div></div></header>
-<nav class="nav" aria-label="Menu"><div class="nav-in"><button class="tab" data-tab="quests">Quests</button><button class="tab tcenter" data-tab="track" id="fab" aria-label="Tracking: registrar"><span class="rec" aria-hidden="true"></span><span class="tw">Tracking<span class="tw-s" aria-hidden="true"><span>Tracking</span></span></span></button><button class="tab" data-tab="home">Nível</button></div></nav>
+<nav class="nav" aria-label="Menu"><div class="nav-in"><button class="tab" data-tab="quests">Quests</button><button class="tab tcenter" data-tab="track" id="fab" aria-label="Tracking: registrar"><span class="rec" aria-hidden="true"></span><span class="tw">Tracking<span class="tw-s" aria-hidden="true"><span>Tracking</span></span></span></button><button class="tab" data-tab="home">Stats</button></div></nav>
 <main id="stage"><div id="strip"><section class="pane" data-p="quests"><div class="wrap pw"></div></section><section class="pane" data-p="track"><div class="wrap pw" id="app" aria-live="polite">
   <div class="hero">
     <div class="who"><div class="badge"><span class="lvl">nível</span><span class="lv">…</span></div><div><h1>Tracking</h1><div class="cls">Carregando sua ficha…</div></div></div>
@@ -1465,7 +1465,7 @@ body,body.on-track{position:fixed;inset:0;display:flex;flex-direction:column;pad
 </div></section><section class="pane" data-p="home"><div class="wrap pw"></div></section></div><section class="pane px" data-p="x" hidden><div class="wrap pw"></div></section></main>
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=65;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=66;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -2171,7 +2171,7 @@ function render(){GV++;setTimeout(ghostPrep,0);
   if(!S){app.innerHTML=onboardHTML();return;}
   if(!FIRSTIN){FIRSTIN=true;requestAnimationFrame(()=>enterFx(0));}
   lvMaybe();if(prevLevel==null){prevLevel=myLv().L;weekRecapCheck();}
-  if(S.xpMig){delete S.xpMig;saveState();setTimeout(()=>toast(`<b>XP refeito com a regra nova</b> · você está no nível ${myLv().L}. Veja em Nível → De onde vem o XP.`),1200);}
+  if(S.xpMig){delete S.xpMig;saveState();setTimeout(()=>toast(`<b>XP refeito com a regra nova</b> · você está no nível ${myLv().L}. Veja em Ajustes → De onde vem o XP.`),1200);}
   if(S&&S.lastWeek&&S.lastWeek!==weekKey(Date.now())){prevLevel=myLv().L;weekRecapCheck();}
   if(detail&&layer.querySelector(".sheet"))setTimeout(drawDetail,0);
   dayPaint();if(FIG3&&(tab!=="home"||!FIG3.cv.isConnected))figDrop();setTimeout(()=>{try{if(!AC_DONE&&S&&allLogs().length){AC_DONE=true;if(autoClaim().length)render();checkConq();}maybeWeekly()}catch(e){}},0);
@@ -2246,7 +2246,7 @@ function lvCheck(silent){if(!S)return;const re=!!S.lv&&S.lvRule!==LV_RULE;const 
   if(nv.g>old.g){LVGLOW=Date.now()+2600;const f=old.hist&&old.hist[old.g];if(RWQ)setTimeout(()=>levelUp(nv.g,f||S.createdAt,null),1500);else levelUp(nv.g,f||S.createdAt,null);return;}
   const up=areaKeys().find(k=>nv.q[k]>((old.q||{})[k]||0)&&(old.q||{})[k]);
   if(up){if(RWQ)setTimeout(()=>levelUp(nv.q[up],null,up),1500);else levelUp(nv.q[up],null,up);return;}
-  if(nv.g<old.g)setTimeout(()=>toast(`▼ <b>Nível ${nv.g} · ${esc(lvName(nv.g))}</b> · a constância caiu. Veja em Nível o que faltou.`),900);
+  if(nv.g<old.g)setTimeout(()=>toast(`▼ <b>Nível ${nv.g} · ${esc(lvName(nv.g))}</b> · a constância caiu. Veja em Stats o que faltou.`),900);
   else{const dn=areaKeys().find(k=>nv.q[k]<((old.q||{})[k]||0));if(dn)setTimeout(()=>toast(`▼ ${esc((AREAS[dn]||{}).name||"")} · <b>${esc(lvName(nv.q[dn]))}</b>`),900);}}
 function lvMaybe(){if(!S)return;const ls=allLogs();const sig=dayKey(new Date())+"|"+ls.length+"|"+(ls[0]?ls[0].id:"")+"|"+xpSig();if(sig===LVSIG)return;const first=!LVSIG;LVSIG=sig;lvCheck(first&&!S.lv);}
 // o que mais puxou a constância para baixo (para mostrar o que faltou)
@@ -2390,7 +2390,7 @@ function homeHTML(){
     weeks:["Semanas",weeksPanel()],
     hero:["Personagem",heroHTML()],
     rings:["Tasks",rings?`<section class="sec"><div class="sec-head"><h2>${pn("rings","Tasks")}</h2></div><div class="rings ${ORG?"org":""}">${rings}</div></section>`:""],
-    stats:["Stats",`<section class="sec"><h2>${pn("stats","Stats")}</h2>${stats||`<div class="empty">Nenhuma stat ainda.</div>`}</section>`],
+    stats:["Minhas stats",`<section class="sec"><h2>${pn("stats","Minhas stats")}</h2>${stats||`<div class="empty">Nenhuma stat ainda.</div>`}</section>`],
     saude:["Corpo hoje",hcPanelHTML()],
     cont:["Contagens",freePanelHTML()],
     jornada:["Mapa do mês",`<section class="sec mmap-s"><div class="sec-head"><h2>${pn("jornada","Mapa do mês")}</h2></div><div class="mmap-w">${mapHTML()}</div>${totalsHTML()}${conqMini()}</section>`],
@@ -2401,7 +2401,7 @@ function homeHTML(){
   return bar+PO.filter(k=>PANELS[k][1]&&!HID[k]).map((k,i)=>ORG?`<div class="pwrap"><div class="pmove"><b>${pn(k,PANELS[k][0])}</b><span><button class="btn sm" data-pmv="${k}|-1" aria-label="Subir painel">▲</button><button class="btn sm" data-pmv="${k}|1" aria-label="Descer painel">▼</button></span></div>${PANELS[k][1]}</div>`:PANELS[k][1]).join("");
 }
 let PANEL_KEYS=[];
-const PANEL_DEF={hero:"Personagem",ladder:"Níveis",rings:"Tasks",stats:"Stats",saude:"Corpo hoje",cont:"Contagens",jornada:"Mapa do mês",weeks:"Semanas"};
+const PANEL_DEF={hero:"Personagem",ladder:"Níveis",rings:"Tasks",stats:"Minhas stats",saude:"Corpo hoje",cont:"Contagens",jornada:"Mapa do mês",weeks:"Semanas"};
 function pn(k,d){return esc(((S&&S.panelNames)||{})[k]||d);}
 /* ---------- Fundos ---------- */
 /* ---------- Cenas de fundo (ilustrações originais em SVG) ---------- */
@@ -2848,7 +2848,7 @@ function openSheet(html,onMount,refresh){refresh=refresh||SHREF;SHREF=false;cons
   const f=layer.querySelector(touch?"button.kind":"input,select,button.kind");f&&f.focus({preventScroll:true});}
 function closeSheet(){const sc=layer.querySelector(".scrim");if(sc&&motionKey()!=="off"){const g=document.createElement("div");g.className="sh-ghost";g.setAttribute("aria-hidden","true");g.appendChild(sc);document.body.appendChild(g);requestAnimationFrame(()=>sc.classList.add("out"));setTimeout(()=>g.remove(),480);}layer.innerHTML="";detail=null;mgr=null;QS=false;}
 /* registrar valor de stat (ex.: peso). A folha "Registrar" antiga, de tipos fixos, saiu na v27: registro é sempre pela bolha. */
-function logSheet(kind,statId){const ms=(S.stats||[]).filter(st=>!statIsSum(st)&&!shOn(st));if(!ms.length){toast("Crie uma stat em Nível → Stats");return;}
+function logSheet(kind,statId){const ms=(S.stats||[]).filter(st=>!statIsSum(st)&&!shOn(st));if(!ms.length){toast("Crie uma stat em Stats → Minhas stats");return;}
   if(!ms.some(st=>st.id===statId))statId=ms[0].id;const st0=ms.find(st=>st.id===statId);const a=AREAS[st0.area]||AREAS.body;const last=latestStat(statId);
   openSheet(`<h2>Registrar ${esc(st0.name)}</h2><form id="logf" class="sec" style="gap:12px;--a:${a.color}">
     ${ms.length>1?`<div class="field"><label for="l-stat">Stat</label><select id="l-stat">${ms.map(s=>`<option value="${esc(s.id)}" ${s.id===statId?"selected":""}>${esc(s.name)}${s.unit?` (${esc(s.unit)})`:""}</option>`).join("")}</select></div>`:`<input type="hidden" id="l-stat" value="${esc(statId)}">`}
@@ -3579,7 +3579,7 @@ function questEdit(qid,refresh){const q=S.quests.find(x=>x.id===qid);if(!q)retur
     <div class="sec" style="gap:8px"><h2 class="sub">Bolhas no Tracking</h2>
       ${cs.map(c=>`<div class="ce-o qe-c"><span class="qicon" style="--a:${a.color}">${IC[c.icon]||IC.star}</span><span class="qe-l"><b>${esc(c.name)}</b><small>${c.opts.length} ${c.opts.length===1?"opção":"opções"}${c.off?" · oculto":""}</small></span><button class="btn sm" data-qecat="${esc(c.id)}">Editar</button></div>`).join("")||`<div class="hint">Nenhuma bolha ainda.</div>`}
       <div class="ce-o ce-new">${icPick("pend:qe",PENDIC.qe,"Escolher ícone da bolha nova")}<input id="qe-newcat" maxlength="20" placeholder="Nome da bolha"><button class="btn sm gold" data-qeaddcat>Criar</button></div></div>
-    <p class="hint">O nome muda em todo o app: Tracking, Nível, avisos e tasks. Os registros continuam os mesmos.</p>
+    <p class="hint">O nome muda em todo o app: Tracking, Stats, avisos e tasks. Os registros continuam os mesmos.</p>
     ${a.custom?`<button class="btn sm danger" data-qearch style="align-self:flex-start">${QARM===q.id?"Toque de novo para arquivar":"Arquivar quest"}</button>`:""}
     <div class="actions" style="justify-content:space-between"><button class="btn ghost" data-mgr2="${q.id}">Editar tasks</button><button class="btn gold" data-qesave>Salvar</button></div>`,sh=>{
     bindSw(sh,v=>{col=v;const cv=sh.querySelector("#qe-cover");if(cv)cv.style.setProperty("--a",v);});
@@ -4083,7 +4083,7 @@ function hcStepOk(c,o){return optMode(o)==="ask"&&optKind(c,o)!=="stat"&&/passo/
 function hcInner(){const P=HCP();
   if(!P)return `<p class="hint">Para ler a pulseira, instale o APK 1.0.21 ou mais novo por cima deste. Seus dados ficam.</p>`;
   if(HCST&&HCST.supported===false)return `<p class="hint">A leitura da pulseira precisa do Android 14 ou mais novo. O deste celular é mais antigo.</p>`;
-  if(!hcOn())return `<p class="small muted">Mostra passos, batimento e exercícios da pulseira na aba Nível. O Tracking lê do Conexão Saúde, que já vem no Android: o app da pulseira precisa mandar os dados para lá. É só leitura e fica neste celular.</p>
+  if(!hcOn())return `<p class="small muted">Mostra passos, batimento e exercícios da pulseira na aba Stats. O Tracking lê do Conexão Saúde, que já vem no Android: o app da pulseira precisa mandar os dados para lá. É só leitura e fica neste celular.</p>
     <button class="btn gold" data-hc="connect"${HCBUSY?" disabled":""}>Conectar</button><button class="link" data-hc="open">Abrir o Conexão Saúde</button>`;
   const cf=hcCfg(),sr=hcSrcs(),miss=[["steps","passos"],["heart","batimento"],["exercise","exercícios"]].filter(x=>!HC[x[0]]).map(x=>x[1]);const [sc,so]=hcBtn(cf.st);
   return `<div class="log"><div class="qicon">${IC.pulse}</div><div class="d"><b>${sr.length?esc(sr.join(", ")):hcAny()?"Conectado":HC.err?"A leitura falhou":"Conectado, sem dados"}</b><span>lido ${esc(hcWhen(+HC.at))}</span></div><button class="btn sm" data-hc="sync"${HCBUSY?" disabled":""}>Atualizar</button></div>
