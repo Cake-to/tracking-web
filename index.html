@@ -1218,6 +1218,13 @@ html[data-motion=off] #bg{transition:none}
 .hc-b div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted);min-width:0}
 .hc-b i{display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--gold);opacity:.45}.hc-b div:last-child i{opacity:1}
 .hc-b b{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.hr-v{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}.hr-v svg{width:54px;height:24px;flex:0 1 54px;min-width:0;overflow:visible}
+.hr-p{--a:#ff4d5e}.hr-p .m-main{--a:#ff4d5e}.hr-p .hc-h svg{color:#ff4d5e}
+.hr-c{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:visible}.hr-c text{font:500 10.5px var(--f-body,inherit);fill:var(--muted);font-variant-numeric:tabular-nums}
+.hr-c .g{stroke:var(--line);stroke-width:1}.hr-c .b{fill:#ff4d5e;opacity:.38}.hr-c .on .b{opacity:.95}.hr-c .m{fill:var(--fg);opacity:.75}.hr-c .on .m{opacity:1}.hr-c .l{fill:none;stroke:#ff4d5e;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.hr-c .dt{fill:#ff4d5e}.hr-c .cx{stroke:var(--fg);stroke-width:1;opacity:.55}.hr-c .cd{fill:#ff4d5e;stroke:var(--bg);stroke-width:2}
+.hr-d{display:flex;align-items:center;justify-content:space-between;gap:8px}.hr-d h2{margin:0;flex:1;text-align:center}.hr-d button{appearance:none;border:0;background:var(--surf);color:inherit;width:44px;height:44px;border-radius:14px;font-size:20px;line-height:1}.hr-d button:disabled{opacity:.3}
+.hr-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.hr-3 span{display:block;font-size:12px;color:var(--muted)}.hr-3 b{font-family:var(--f-display);font-size:22px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.hr-r{min-height:18px;text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.hr-r b{color:var(--fg)}
 .hc-f select{width:100%}.hc-box .nrow>.field{padding:10px 12px}.hc-box .nrow>.hc-f{padding:0 12px 12px}
 .drv-box{display:flex;flex-direction:column;gap:10px}.drv-box .link{align-self:flex-start}
 .lv5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}.lv5 i{height:8px;border-radius:4px;background:#ffffff14;overflow:hidden;position:relative;display:block}.lv5 i.on{background:var(--gold)}.lv5 i b{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:4px}.lv-weak{margin-top:8px;line-height:1.5}
@@ -1458,7 +1465,7 @@ body,body.on-track{position:fixed;inset:0;display:flex;flex-direction:column;pad
 </div></section><section class="pane" data-p="home"><div class="wrap pw"></div></section></div><section class="pane px" data-p="x" hidden><div class="wrap pw"></div></section></main>
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=64;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=65;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -2095,7 +2102,7 @@ function topHTML(){
   if(!S)return `<div><div class="top-name">Tracking</div><div class="top-sub">Criar personagem</div></div>`;
   const t=xpWeek(),lv=myLv();const n=new Date();
   const wd=n.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".",""),dm=n.toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}).replace(".","");
-  return `<div class="top-who"><button class="avatar${needBk()?" bkdot":""}" data-avatar aria-label="Perfil">${avatarHTML()}</button><div style="min-width:0"><div class="top-name${S.name.length>12?" lg":""}">${esc(S.name)}</div><div class="top-sub${Date.now()<LVGLOW?" glow":""}"><span>Nível ${lv.L}</span>${(S.stats||[]).filter(st=>st.top).sort((a,b)=>(shOn(b)?1:0)-(shOn(a)?1:0)).slice(0,2).map(st=>`<span class="top-rs num${shOn(st)?" sh":""}"${shOn(st)?` role="button" tabindex="0" aria-label="${esc(st.name)}: abrir Dinheiro"`:` aria-label="${esc(st.name)}"`}>${IC[statIcon(st)]||""}${esc(fmtStat(st,statVal(st))).replace(/,(\d)$/,",$10").replace(/^(-?)R\$\s*/,"$1<small>R$$</small> ")}</span>`).join("")}${(h=>h?`<span class="top-rs num hr${Date.now()-HC.heartData.at>108e5?" old":""}" aria-label="Batimento, medido ${esc(hcWhen(HC.heartData.at))}">${HEART_IC}${h}</span>`:"")(hcBpm())}</div>${lvBar(lv,null,"xtop")}</div></div>
+  return `<div class="top-who"><button class="avatar${needBk()?" bkdot":""}" data-avatar aria-label="Perfil">${avatarHTML()}</button><div style="min-width:0"><div class="top-name${S.name.length>12?" lg":""}">${esc(S.name)}</div><div class="top-sub${Date.now()<LVGLOW?" glow":""}"><span>Nível ${lv.L}</span>${(S.stats||[]).filter(st=>st.top).sort((a,b)=>(shOn(b)?1:0)-(shOn(a)?1:0)).slice(0,2).map(st=>`<span class="top-rs num${shOn(st)?" sh":""}"${shOn(st)?` role="button" tabindex="0" aria-label="${esc(st.name)}: abrir Dinheiro"`:` aria-label="${esc(st.name)}"`}>${IC[statIcon(st)]||""}${esc(fmtStat(st,statVal(st))).replace(/,(\d)$/,",$10").replace(/^(-?)R\$\s*/,"$1<small>R$$</small> ")}</span>`).join("")}${(h=>h?`<span class="top-rs num hr${Date.now()-HC.heartData.at>108e5?" old":""}" role="button" tabindex="0" aria-label="Batimento, medido ${esc(hcWhen(HC.heartData.at))}: abrir histórico">${HEART_IC}${h}</span>`:"")(hcBpm())}</div>${lvBar(lv,null,"xtop")}</div></div>
 `;}
 // data e resumo do dia, à direita, em todas as abas (a barra é fixa, então não some ao rolar)
 function dayHTML(){if(!S)return "";if(BACK&&!backOk(BACK))BACK=null;const dk=dayKey(nowD()),tl=allLogs().filter(l=>dayKey(l.t)===dk),xp=tl.reduce((a,l)=>a+lxp(l),0);
@@ -3942,11 +3949,11 @@ function hcWhen(t){const k=dayKey(t),n=Date.now();return (k===dayKey(n)?"hoje":k
 function hcRefresh(){topPaint();if(tab==="more"){const b=document.querySelector(".hc-box");if(b)b.innerHTML=hcInner();const n=document.querySelector("[data-hcsum]");if(n)n.textContent=hcSum();}else if(!layer.querySelector(".sheet"))render();}
 async function hcSync(){const P=HCP();if(!P||HCBUSY||!S)return false;HCBUSY=true;
   try{HCST=await P.getStatus();
-    if(!HCST.connected){if(HC){HC=null;LS.set("rpg.hc",null);}}
+    if(!HCST.connected){if(HC){HC=null;LS.set("rpg.hc",null);HR=null;HRM={};LS.set("rpg.hr",null);}}
     else{const r=await P.read({days:HC_DAYS,steps:hcCfg().src==="all"?"all":"band"});if(r&&r.connected){
       // uma parte que falhou agora mantém a última leitura boa
       if(r.err&&HC)["stepsData","heartData","restData","exData"].forEach(k=>{if(!r[k]&&HC[k]&&String(r.err).includes(k+":"))r[k]=HC[k];});
-      HC=r;LS.set("rpg.hc",HC);hcApply();}}
+      HC=r;LS.set("rpg.hc",HC);hcApply();hrSync(tab==="heart");}}
     return true;
   }catch(e){return false;}finally{HCBUSY=false;hcRefresh();}}
 /* registro automático */
@@ -3997,7 +4004,7 @@ function hcPanelHTML(){if(!S||!hcOn())return "";const td=dayKey(Date.now()),n=hc
   const yd=hcSteps(dayKey(Date.now()-864e5)),ask=hcCfg().ex==="ask"?hcTodo().filter(t=>!t.dup).reverse():[];
   return `<section class="sec"><div class="sec-head"><h2>${pn("saude","Corpo hoje")}</h2><span class="small muted">lido ${esc(hcWhen(+HC.at))}</span></div>${ask.map(({x,c,o})=>`<div class="log" style="--a:${(AREAS[c.area]||AREAS.body).color}"><div class="qicon">${IC[o.ic]||IC.star}</div><div class="d"><b>${esc(hcType(x)[0])} · ${hcMins(x)} min</b><span>${esc(hcWhen(x.start))} · registrar em ${esc(o.l)}?</span></div><button class="btn sm" data-hcno="${esc(x.id)}" aria-label="Não registrar">✕</button><button class="btn sm gold" data-hcyes="${esc(x.id)}" aria-label="Registrar">✓</button></div>`).join("")}<div class="hc-g">
     ${HC.steps?`<button class="hc-t" data-hcopen><span class="hc-h">${IC.walk}Passos</span><span class="hc-v">${n==null?"–":fmtNum(n,0)}</span><span class="hc-s">${n==null&&hcBandAt()?"esperando a pulseira":n!=null&&hcBandAt()&&dayKey(hcBandAt())===td?`da pulseira, até ${fmtHM(hcBandAt())}`:yd!=null?`ontem ${fmtNum(yd,0)}`:"últimos 7 dias"}</span></button>`:""}
-    ${HC.heart?`<button class="hc-t" data-hcopen><span class="hc-h">${IC.pulse}Batimento</span><span class="hc-v">${h.last?`${h.last}<small>bpm</small>`:"–"}</span><span class="hc-s">${h.at?esc(hcWhen(h.at)):"sem medida"}${r&&r.bpm?` · <span style="white-space:nowrap">repouso ${r.bpm}</span>`:""}</span></button>`:""}
+    ${HC.heart?`<button class="hc-t" data-hropen aria-label="Batimento: abrir histórico"><span class="hc-h">${IC.pulse}Batimento</span><span class="hr-v"><span class="hc-v">${h.last?`${h.last}<small>bpm</small>`:"–"}</span>${hrSpark()}</span><span class="hc-s">${h.at?esc(hcWhen(h.at)):"sem medida"}${r&&r.bpm?` · <span style="white-space:nowrap">repouso ${r.bpm}</span>`:""}</span></button>`:""}
     ${HC.exercise?`<button class="hc-t w" data-hcopen><span class="hc-h">${IC.dumbbell}Exercícios</span>${et.length?et.map(hcExRow).join(""):`<span class="hc-s">Nenhum hoje${lx?`. Último: ${esc(hcType(lx)[0])}, ${esc(hcWhen(lx.end))}`:""}</span>`}</button>`:""}
   </div></section>`;}
 function hcSheet(refresh){if(!hcOn())return;const h=HC.heartData||{},r=HC.restData,ex=hcEx(),sr=hcSrcs();SHREF=!!refresh;
@@ -4007,6 +4014,68 @@ function hcSheet(refresh){if(!hcOn())return;const h=HC.heartData||{},r=HC.restDa
     ${HC.exercise?`<div class="sec" style="gap:6px"><h2 class="sub">Exercícios da semana</h2>${ex.map(x=>`<div class="hc-x"><span>${esc(hcType(x)[0])}<br><small class="muted">${esc(hcWhen(x.start))}</small></span><span class="num">${hcMins(x)} min${x.avg?`<br><small>${x.avg} bpm · máx. ${x.max}</small>`:""}</span></div>`).join("")||`<p class="hint">Nenhum exercício nos últimos 7 dias.</p>`}</div>`:""}
     <p class="hint">${sr.length?`Dados de ${esc(sr.join(", "))}. A pulseira só atualiza aqui depois que o app dela sincroniza.`:"Nenhum app mandou dados para o Conexão Saúde nos últimos 7 dias. Abra o app da pulseira e ligue o envio para o Conexão Saúde (Health Connect)."}</p>
     <div class="actions"><button type="button" class="btn" data-hcgo>Ajustes da pulseira</button><button type="button" class="btn gold" data-hc="sync">Atualizar</button></div>`);}
+/* ---------- v65: histórico do batimento (APK 1.0.40+) ----------
+   As medidas ficam no Conexão Saúde, que já guarda todas. Aqui só fica o resumo de cada dia ("rpg.hr", 30 linhas, fora do backup),
+   para a tela abrir na hora; as medidas de um dia são lidas quando ele é escolhido e ficam só na memória. */
+const HR_N=30;let HR=LS.get("rpg.hr")||null,HRBUSY=false,HRERR="",HRD=null,HRM={},HRPREV="home";
+function hrCan(){try{return !!HCP()&&(window.Capacitor.PluginHeaders||[]).some(p=>p.name==="TrackingHealth"&&p.methods.some(m=>m.name==="heart"));}catch(e){return false;}}
+function hrKeys(){const r=[];for(let i=HR_N-1;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);r.push(dayKey(d));}return r;}
+function hrDay(k){return ((HR&&HR.days)||[]).find(x=>x.d===k&&+x.avg>0)||null;}
+function hrSel(){const ks=hrKeys();if(HRD&&ks.includes(HRD))return HRD;return ks.slice().reverse().find(hrDay)||ks[HR_N-1];}
+function hrPaint(){if(!layer.querySelector(".sheet")&&!SLIDE&&(tab==="heart"||tab==="home"))render();}
+// resumo dos 30 dias: na tela, sempre; fora dela, no máximo a cada 6 horas
+async function hrSync(force){if(!hrCan()||!hcOn()||!HC.heart||HRBUSY||(!force&&HR&&Date.now()-HR.at<216e5&&dayKey(HR.at)===dayKey(Date.now())))return;HRBUSY=true;
+  try{const r=await HCP().heart({days:HR_N}),o=HR;HR={at:Date.now(),days:(r&&r.days)||[]};HRERR="";LS.set("rpg.hr",HR);
+    // dia que mudou de contagem é lido de novo: a pulseira pode mandar medidas atrasadas
+    Object.keys(HRM).forEach(k=>{const a=((o&&o.days)||[]).find(x=>x.d===k),b=hrDay(k);if(!a||!b||a.n!==b.n)HRM[k].old=true;});
+  }catch(e){HRERR=String((e&&e.message)||e||"erro");}
+  HRBUSY=false;if(tab==="heart")hrLoad();hrPaint();}
+async function hrLoad(){const k=hrSel();if(!hrCan()||!hrDay(k)||(HRM[k]&&!HRM[k].old)||(HRM[k]||{}).busy)return;const p=HRM[k];HRM[k]=Object.assign({t:[],v:[]},p,{busy:true,old:false});
+  try{const r=await HCP().heart({day:k});HRM[k]={t:r.t||[],v:r.v||[]};}catch(e){HRM[k]=p&&p.t?Object.assign(p,{busy:false}):{t:[],v:[],err:true};}
+  if(tab==="heart"&&hrSel()===k)hrPaint();}
+function heartOpen(){if(!S)return;HRD=null;if(tab==="heart"){goTab(MAINT.includes(HRPREV)?HRPREV:"home");return;}if(SLIDE&&!SLIDE.go)return;HRPREV=tab;ORG=false;goTab("heart");hrIn();}
+function hrIn(){hrLoad();hrSync(true);} // ao abrir: o que já tinha aparece na hora e a leitura nova entra em seguida
+function hrPick(k){if(!k||k===hrSel())return;HRD=k;hrLoad();render();}
+// escala com folga, em dezenas
+function hrScale(lo,hi){let a=Math.floor((lo-4)/10)*10,b=Math.ceil((hi+4)/10)*10;while(b-a<40)b+=10;const st=b-a>100?40:b-a>50?20:10,g=[];for(let v=Math.ceil(a/st)*st;v<=b;v+=st)g.push(v);return {a,b,g};}
+const HRW=328,HRL=26,HRH=132,HRT=8;
+function hrY(sc,v){return +(HRT+(1-(v-sc.a)/(sc.b-sc.a))*(HRH-HRT)).toFixed(1);}
+function hrGrid(sc){return sc.g.map(v=>`<line class="g" x1="${HRL}" x2="${HRW}" y1="${hrY(sc,v)}" y2="${hrY(sc,v)}"/><text x="${HRL-6}" y="${hrY(sc,v)+3.5}" text-anchor="end">${v}</text>`).join("");}
+function hrMonth(ks,sel){const ds=ks.map(hrDay),q=ds.filter(Boolean),sc=hrScale(Math.min(...q.map(x=>+x.min)),Math.max(...q.map(x=>+x.max))),w=(HRW-HRL)/HR_N;
+  const bars=ds.map((x,i)=>{if(!x)return "";const y1=hrY(sc,+x.max),y2=hrY(sc,+x.min),cx=HRL+w*(i+.5);return `<g class="${ks[i]===sel?"on":""}"><rect class="b" x="${(cx-3.4).toFixed(1)}" y="${y1}" width="6.8" height="${Math.max(6.8,y2-y1).toFixed(1)}" rx="3.4"/><rect class="m" x="${(cx-3.4).toFixed(1)}" y="${(hrY(sc,+x.avg)-1).toFixed(1)}" width="6.8" height="2" rx="1"/></g>`;}).join("");
+  const lab=[0,10,20,29].map(i=>`<text x="${(i===29?HRW:HRL+w*(i+.5)).toFixed(1)}" y="${HRH+16}" text-anchor="${i===29?"end":i?"middle":"start"}">${i===29?"hoje":esc(mFmt(ks[i]))}</text>`).join("");
+  return `<svg class="hr-c" data-hrm viewBox="0 0 ${HRW} ${HRH+20}" role="img" aria-label="Batimento por dia, últimos 30 dias, do menor ao maior">${hrGrid(sc)}${bars}${lab}</svg>`;}
+// linha do dia: buraco de mais de 1 hora sem medida fica vazio, sem inventar valor
+function hrCurve(M){const T=M.t,V=M.v,sc=hrScale(Math.min(...V),Math.max(...V)),X=m=>+(HRL+m/1440*(HRW-HRL)).toFixed(1);let p="",dots="";
+  for(let i=0;i<T.length;i++){const st=!i||T[i]-T[i-1]>60,en=i===T.length-1||T[i+1]-T[i]>60;if(st&&en)dots+=`<circle class="dt" cx="${X(T[i])}" cy="${hrY(sc,V[i])}" r="2"/>`;else p+=(st?"M":"L")+X(T[i])+" "+hrY(sc,V[i]);}
+  const lab=[0,6,12,18,24].map(h=>`<text x="${X(h*60)}" y="${HRH+16}" text-anchor="${h===24?"end":h?"middle":"start"}">${h}h</text>`).join("");
+  return `<svg class="hr-c" data-hrd viewBox="0 0 ${HRW} ${HRH+20}" role="img" aria-label="Todas as medidas do dia">${hrGrid(sc)}<path class="l" d="${p}"/>${dots}${lab}<g data-hrx></g></svg>`;}
+function hrName(k){const n=Date.now();return k===dayKey(n)?"Hoje":k===dayKey(n-864e5)?"Ontem":(t=>t[0].toUpperCase()+t.slice(1))(mD(k).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")+", "+mFmt(k));}
+function hrSpark(){const v=hrKeys().map(hrDay).map((x,i)=>x?[i,+x.avg]:null).filter(Boolean);if(v.length<3)return "";const lo=Math.min(...v.map(x=>x[1])),hi=Math.max(...v.map(x=>x[1])),i0=v[0][0],W=Math.max(1,29-i0);
+  return `<svg viewBox="0 0 54 24" fill="none" aria-hidden="true"><path d="M${v.map(([i,a])=>((i-i0)/W*52+1).toFixed(1)+" "+(hi>lo?22-(a-lo)/(hi-lo)*20:12).toFixed(1)).join("L")}" stroke="#ff4d5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
+function heartHTML(){const head=`<div class="hero m-head"><h1>Batimento</h1></div>`,wrap=x=>`${head}<div class="m-page hr-p">${x}</div>`;
+  if(!hcOn())return wrap(`<div class="empty">Conecte a pulseira em Ajustes → Pulseira e saúde para ver seu batimento aqui.</div>`);
+  if(!HC.heart)return wrap(`<div class="empty">O Tracking está sem permissão para ler o batimento. <button class="link" data-hc="open">Liberar</button></div>`);
+  const h=HC.heartData||{},r=HC.restData,now=`<section class="m-main"><span class="hc-h">${IC.pulse}Última medida${h.at?`, ${esc(hcWhen(h.at))}`:""}</span><span class="m-num num">${h.last||"–"}<small>bpm</small></span>${r&&r.bpm?`<span class="hc-s">${r.bpm} em repouso</span>`:""}</section>`;
+  const foot=`<div class="m-src"><span class="small muted">Lido ${esc(hcWhen(+HC.at))}</span><button class="btn sm" data-hc="sync"${HCBUSY?" disabled":""}>Atualizar</button></div>`;
+  if(!hrCan())return wrap(now+(h.avg?`<div class="hr-3"><div><span>Menor hoje</span><b>${h.min}</b></div><div><span>Média</span><b>${h.avg}</b></div><div><span>Maior</span><b>${h.max}</b></div></div>`:"")+`<p class="hint">O histórico de 30 dias precisa do APK 1.0.40 ou mais novo. Instale por cima: seus dados ficam.</p>`+foot);
+  const ks=hrKeys(),q=ks.map(hrDay).filter(Boolean);
+  if(!q.length)return wrap(now+`<div class="empty">${HRERR?"Não consegui ler o histórico agora. Toque em Atualizar.":!HR||HRBUSY?"Lendo o histórico…":"Nenhuma medida nos últimos 30 dias."}</div>`+foot);
+  const sel=hrSel(),i=ks.indexOf(sel),D=hrDay(sel),M=HRM[sel],n=q.reduce((a,x)=>a+(+x.n||0),0),avg=n?Math.round(q.reduce((a,x)=>a+x.avg*(+x.n||0),0)/n):Math.round(q.reduce((a,x)=>a+ +x.avg,0)/q.length);
+  return wrap(`${now}<section class="sec" style="gap:8px"><div class="sec-head"><h2>Últimos 30 dias</h2><span class="small muted">média ${avg}</span></div>${hrMonth(ks,sel)}<p class="hint" style="margin:0">Cada barra vai do menor ao maior do dia, e o traço é a média.${q.length<HR_N&&!hrDay(ks[0])?` As medidas começam em ${esc(mFmt(q[0].d))}.`:""}</p></section>
+    <section class="sec" style="gap:10px"><div class="hr-d"><button data-hrgo="${i>0?ks[i-1]:""}" aria-label="Dia anterior"${i>0?"":" disabled"}>‹</button><h2>${esc(hrName(sel))}</h2><button data-hrgo="${i<HR_N-1?ks[i+1]:""}" aria-label="Dia seguinte"${i<HR_N-1?"":" disabled"}>›</button></div>
+    ${D?`<div class="hr-3"><div><span>Menor</span><b>${D.min}</b></div><div><span>Média</span><b>${D.avg}</b></div><div><span>Maior</span><b>${D.max}</b></div></div>${M&&M.t.length?`<div class="hr-r" data-hrr>${fmtNum(+D.n||M.t.length,0)} ${(+D.n||M.t.length)===1?"medida":"medidas"}. Arraste para ver</div>${hrCurve(M)}`:`<div class="hr-r">${M&&M.err?"Não consegui ler este dia. Toque em Atualizar.":"Lendo as medidas…"}</div><svg class="hr-c" viewBox="0 0 ${HRW} ${HRH+20}" aria-hidden="true"></svg>`}`:`<div class="hr-r">Nenhuma medida neste dia</div>`}</section>${HRERR?`<p class="hint">A última leitura do histórico falhou. Os números são da leitura anterior.</p>`:""}${foot}`);}
+(()=>{let on=null;
+  const pos=(el,e)=>{const q=el.getBoundingClientRect();return (e.clientX-q.left)/q.width*HRW;};
+  const move=e=>{if(!on||!on.isConnected)return;const x=pos(on,e);
+    if("hrm" in on.dataset){const ks=hrKeys(),i=Math.max(0,Math.min(HR_N-1,Math.floor((x-HRL)/(HRW-HRL)*HR_N)));let b=null;ks.forEach((k,j)=>{if(hrDay(k)&&Math.abs(j-i)<=2&&(b==null||Math.abs(j-i)<Math.abs(b-i)))b=j;});if(b!=null)hrPick(ks[b]);return;}
+    const M=HRM[hrSel()],g=on.querySelector("[data-hrx]"),out=document.querySelector("[data-hrr]");if(!M||!M.t.length||!g||!out)return;const m=(x-HRL)/(HRW-HRL)*1440;let j=0;for(let i=1;i<M.t.length;i++)if(Math.abs(M.t[i]-m)<Math.abs(M.t[j]-m))j=i;
+    const sc=hrScale(Math.min(...M.v),Math.max(...M.v)),cx=(HRL+M.t[j]/1440*(HRW-HRL)).toFixed(1);
+    g.innerHTML=`<line class="cx" x1="${cx}" x2="${cx}" y1="${HRT}" y2="${HRH}"/><circle class="cd" cx="${cx}" cy="${hrY(sc,M.v[j])}" r="5"/>`;out.innerHTML=`<b>${M.v[j]} bpm</b> às ${String(Math.floor(M.t[j]/60)).padStart(2,"0")}:${String(M.t[j]%60).padStart(2,"0")}`;};
+  document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("[data-hrm],[data-hrd]");on=el||null;if(el)move(e);});
+  document.addEventListener("pointermove",e=>{if(!on&&e.pointerType==="mouse"){const el=e.target.closest&&e.target.closest("[data-hrd]");if(el){on=el;move(e);on=null;}return;}move(e);});
+  ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{on=null;}));
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hropen],[data-hrgo]");if(!b||!S)return;e.stopPropagation();if("hropen" in b.dataset)heartOpen();else if(b.dataset.hrgo)hrPick(b.dataset.hrgo);},true);})();
 /* Ajustes */
 function hcSum(){return !HCP()?"":hcOn()?(hcSrcs()[0]||"Conectado"):"Desligada";}
 function hcOpts(ok,cur){const ord=areaKeys();return wVis().slice().sort((a,b)=>ord.indexOf(a.area)-ord.indexOf(b.area)).map(c=>{const os=c.opts.filter(o=>ok(c,o));return os.length?`<optgroup label="${esc((AREAS[c.area]||{}).name||"")} · ${esc(c.name)}">${os.map(o=>{const k=optKey(c,o);return `<option value="${esc(k)}"${k===cur?" selected":""}>${esc(o.l)}</option>`;}).join("")}</optgroup>`:"";}).join("");}
@@ -4041,7 +4110,7 @@ async function hcAct(k){const P=HCP();if(!P||!S)return;
     await hcSync();toast(hcAny()&&!hcPhoneOnly()?"Pulseira conectada":"Conectado. Falta o app da pulseira mandar os dados.");return;}
   if(k==="bg"){try{HCST=await P.background();}catch(e){}if(HCST&&HCST.bg)toast("Pronto. O widget atualiza sozinho");else{toast("Permita o acesso em segundo plano no Conexão Saúde.");try{await P.open();}catch(e){}}render();return;}
   if(k==="open"){try{await P.open();}catch(e){toast("Não achei o Conexão Saúde neste celular.");}return;}
-  if(k==="sync"){if(hcCanPull())toast("Pedindo os dados à pulseira…");const pl=await hcPull(true),ok=pl===null?await hcSync():true;if(layer.querySelector(".sheet .hc-b,.sheet [data-hcgo]"))hcSheet(true);toast(!ok?"Não consegui ler agora. Tente de novo em instantes.":HC&&HC.err?"Uma parte falhou. O motivo está em Ajustes → Pulseira e saúde.":(n=>n?`Atualizado: <b>${fmtNum(n,0)}</b> passos hoje`:"Atualizado, sem passos hoje")(hcSteps(dayKey(Date.now()))));return;}
+  if(k==="sync"){if(hcCanPull())toast("Pedindo os dados à pulseira…");const pl=await hcPull(true),ok=pl===null?await hcSync():true;if(layer.querySelector(".sheet .hc-b,.sheet [data-hcgo]"))hcSheet(true);if(tab==="heart"){await hrSync(true);if(ok&&!HRERR&&!(HC&&HC.err)){toast("Batimento atualizado");return;}}toast(!ok?"Não consegui ler agora. Tente de novo em instantes.":HC&&HC.err?"Uma parte falhou. O motivo está em Ajustes → Pulseira e saúde.":(n=>n?`Atualizado: <b>${fmtNum(n,0)}</b> passos hoje`:"Atualizado, sem passos hoje")(hcSteps(dayKey(Date.now()))));return;}
   if(k==="st"){if(hcBtn(hcCfg().st)[0]){hcSet({st:null});toast("Os passos pararam de entrar. A bolha e a task continuam.");}else hcStepsOn();}
   render();hcRefresh();}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hc],[data-hcopen],[data-hcgo],[data-hcyes],[data-hcno]");if(!b||!S)return;e.stopPropagation();
@@ -4139,10 +4208,10 @@ if(IS_NATIVE()){const _ss=saveState;saveState=function(){_ss.apply(this,argument
   if(P.App){P.App.addListener("appStateChange",st=>{if(st.isActive){NSIG="";RSIG="";nativeSchedule(false);render();otaCheck(false);widgetDrain();drvLoad();setTimeout(hcOpen,900);}else{wPush(true);drvSnap(true);otaApply();}});
     P.App.addListener("backButton",()=>{const no=document.querySelector(".cpop-w [data-cpno]")||document.querySelector(".sug-w [data-sugno]");if(no){no.click();}else if(layer.querySelector(".scrim")){closeSheet();render();}else if(tab!=="track"){const b=document.querySelector('.nav [data-tab="track"]');b?b.click():P.App.minimizeApp();}else P.App.minimizeApp();});}}
 /* ---------- Eventos ---------- */
-const TABORD=["quests","track","home","log","more","money"];let ENTT=0;
+const TABORD=["quests","track","home","log","more","money","heart"];let ENTT=0;
 // troca de aba: a tela segue o dedo e a aba vizinha já vem montada ao lado (só transform, nada de re-render no arrasto)
 const MAINT=["quests","track","home"];let SLIDE=null;
-function tabHTML(t){const o=tab;tab=t;try{return (note&&t!=="track"?`<div class="banner" style="margin-top:14px">${esc(note)}</div>`:"")+({home:homeHTML,quests:questsHTML,log:logHTML,more:moreHTML,money:moneyHTML,track:trackHTML}[t]||homeHTML)();}finally{tab=o;}}
+function tabHTML(t){const o=tab;tab=t;try{return (note&&t!=="track"?`<div class="banner" style="margin-top:14px">${esc(note)}</div>`:"")+({home:homeHTML,quests:questsHTML,log:logHTML,more:moreHTML,money:moneyHTML,heart:heartHTML,track:trackHTML}[t]||homeHTML)();}finally{tab=o;}}
 function slideMode(){return document.documentElement.dataset.motion||"normal";}
 let GV=0;
 // deixa as telas vizinhas prontas (montadas e pintadas) no tempo livre: uma por vez, depois das animações
@@ -4228,12 +4297,13 @@ document.addEventListener("click",e=>{
   if(type!=="pend"){saveState();render();}const wrap=p.closest(".icpick");wrap.querySelector(".icsel-i").innerHTML=IC[ic];wrap.querySelectorAll("[data-icp]").forEach(x=>x.setAttribute("aria-pressed",String(x===p)));wrap.querySelector(".icpop").hidden=true;wrap.querySelector("[data-icsel]").setAttribute("aria-expanded","false");wrap.classList.remove("none");if(type==="pend"){const f=wrap.parentElement.querySelector("input");if(f&&!f.value.trim())f.focus();}else toast("Ícone atualizado");
 },true);
 document.getElementById("bgfile").addEventListener("change",e=>setBgPhoto(e.target.files[0]));
-document.getElementById("topinfo").addEventListener("click",e=>{if(e.target.closest(".top-rs.sh")){moneyOpen();return;}if(e.target.closest("[data-avatar],.top-who"))profileSheet();});
+document.getElementById("topinfo").addEventListener("click",e=>{if(e.target.closest(".top-rs.sh")){moneyOpen();return;}if(e.target.closest(".top-rs.hr")){heartOpen();return;}if(e.target.closest("[data-avatar],.top-who"))profileSheet();});
 function profileSheet(){if(!S)return;const t=xpWeek(),lv=myLv();
   openSheet(`<div class="prof"><button class="avatar xl" data-pfoto aria-label="Trocar foto">${avatarHTML()}</button><div style="min-width:0"><h2>${esc(S.name)}</h2><div class="small muted">Nível ${lv.L} · ${esc(lv.name)}</div><button class="link" data-pfoto>Trocar foto</button></div></div>
     <div class="pmenu">
       <button class="pitem" data-ptab="log"><span class="pi">${IC.cal}</span><span><b>Diário</b><small>Tudo o que você registrou, dia a dia</small></span><span class="chev">›</span></button>
       ${mStat()?`<button class="pitem" data-ptab="money"><span class="pi">${IC.wallet}</span><span><b>Dinheiro</b><small>Quanto pode gastar, meta e o que você guardou</small></span><span class="chev">›</span></button>`:""}
+      ${hcOn()&&HC.heart?`<button class="pitem" data-ptab="heart"><span class="pi">${IC.pulse}</span><span><b>Batimento</b><small>Histórico dos últimos 30 dias</small></span><span class="chev">›</span></button>`:""}
       <button class="pitem" data-ptab="more"><span class="pi">${IC.pen}</span><span><b>Ajustes</b><small>Texto, fundo, tasks, stats e dados</small></span><span class="chev">›</span></button>
       <button class="pitem${needBk()?" warn":""}" data-pbk><span class="pi">${IC.check}</span><span><b>Backup</b><small>${needBk()?DRV&&DRV.connected?"O backup automático parou. Toque para ver":"Faz tempo! Salve seus dados agora":"Último backup: "+esc(bkAge())}</small></span><span class="chev">›</span></button>
     </div>
@@ -4241,7 +4311,7 @@ function profileSheet(){if(!S)return;const t=xpWeek(),lv=myLv();
     sh.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
       if("pfoto" in b.dataset){const f=document.getElementById("avfile");f.value="";f.click();return;}
       if("pbk" in b.dataset){closeSheet();tab="more";armed=null;render();scTop();setTimeout(()=>{const dd=[...document.querySelectorAll("details.dd")].find(x=>x.querySelector("summary span")&&x.querySelector("summary span").textContent==="Backup");if(dd){dd.open=true;dd.scrollIntoView({block:"center",behavior:"smooth"});}},80);return;}
-      if(b.dataset.ptab){closeSheet();tab=b.dataset.ptab;armed=null;render();scTop();enterFx(1);}});});}
+      if(b.dataset.ptab){closeSheet();if(MAINT.includes(tab))HRPREV=tab;tab=b.dataset.ptab;HRD=null;armed=null;render();scTop();enterFx(1);if(tab==="heart")hrIn();}});});}
 layer.addEventListener("click",e=>{if(e.target.matches("[data-close]")||e.target.closest(".lvup")||e.target.closest("[data-cancel]")){if(detail&&mgr){detail=null;armed=null;drawMgr();return;}if(detail&&QSBACK){detail=null;QSBACK=false;qsOpen();return;}QS=false;closeSheet();return;}
   if(QS){qsClick(e);return;}
   if(mgr&&!detail){const b=e.target.closest("button");if(!b)return;const d=b.dataset;const q=S.quests.find(x=>x.id===mgr);if(!q)return;const g=q.goals.find(x=>x.id===(d.medit||d.moff||d.mon||d.mdel));
@@ -4694,7 +4764,7 @@ function moneyHTML(){const st=mStat(),head=`<div class="hero m-head"><h1>Dinheir
     <div class="m-src"><span class="small muted">${esc(SH.url&&SH.at?"Planilha lida "+hcWhen(+SH.at):"Planilha desconectada")}</span><button class="btn sm" data-sh="sync"${SHBUSY||!SH.url?" disabled":""}>${SHBUSY?"Lendo…":"Atualizar"}</button></div></div>`;}
 // os saldos do topo abrem a tela; tocar de novo volta para onde estava
 function moneyOpen(){if(!S)return;if(tab==="money"){goTab(MAINT.includes(MPREV)?MPREV:"track");return;}if(SLIDE&&!SLIDE.go)return;MPREV=tab;ORG=false;goTab("money");}
-document.getElementById("topinfo").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".top-rs.sh")){e.preventDefault();moneyOpen();}});
+document.getElementById("topinfo").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".top-rs.sh")){e.preventDefault();moneyOpen();}else if((e.key==="Enter"||e.key===" ")&&e.target.closest(".top-rs.hr")){e.preventDefault();heartOpen();}});
 function mTaskHTML(){if(!mStat())return "";const G=mGoal();return `<button class="hc-t w" data-money="goal" style="--a:var(--money)"><span class="hc-h">${IC.target}${G?`Meta de ${esc(mR0(G.T))}`:"Meta com prazo"}</span>${G?mBar(G)+`<span class="hc-s">${G.done?"":`Faltam ${esc(mR0(Math.ceil(G.left)))} · `}${esc(mGoalSub(G))}</span>`:`<span class="hc-s">Toque para escolher quanto quer juntar e até quando</span>`}</button>`;}
 const mIn=v=>v==null||v===""?"":esc(String(v).replace(".",","));
 function moneySheet(at){const st=mStat();if(!st)return;const M=mCfg(),Q=Object.assign({},mP(),{bills:mBills()}),lk=k=>Q[k]!=null?" disabled":"",tg0=k=>Q[k]!=null?` <span class="m-pl">da planilha</span>`:"",td=dayKey(Date.now()),tm=dayKey(Date.now()+M_DAY);detail=null;
