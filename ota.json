@@ -1,12 +1,12 @@
 {
-  "build": 60,
+  "build": 61,
   "minNative": 6,
-  "label": "versão 60",
-  "date": "2026-12-30T12:31:28.668Z",
+  "label": "versão 61",
+  "date": "2026-12-30T14:04:00.501Z",
   "files": [
     {
       "p": "index.html",
-      "h": "78dde6d0725013b2381e093e5c88f6642c46997fa06f0bc920fe55e4917a2a3f"
+      "h": "0cb73d50e8e03c622959666daffa7911ca7f175b8daae9fbb15ba9e1927b1165"
     },
     {
       "p": "manifest.webmanifest",
