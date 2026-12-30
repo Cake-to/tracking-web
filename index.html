@@ -1458,7 +1458,7 @@ body,body.on-track{position:fixed;inset:0;display:flex;flex-direction:column;pad
 </div></section><section class="pane" data-p="home"><div class="wrap pw"></div></section></div><section class="pane px" data-p="x" hidden><div class="wrap pw"></div></section></main>
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=63;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=64;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -1861,7 +1861,10 @@ const RW_SVG={
   drink:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="rwg"><path d="M13 9h22l-3 31H16z"/></clipPath></defs><g clip-path="url(#rwg)"><rect class="rw-water" x="8" y="14" width="32" height="30" fill="currentColor" opacity=".5"/></g><path d="M13 9h22l-3 31H16z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle class="rw-bub b1" cx="21" cy="35" r="1.5" fill="currentColor"/><circle class="rw-bub b2" cx="27" cy="33" r="1.1" fill="currentColor"/></svg>`,
   bite:`<svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="rwm"><rect width="48" height="48" fill="#fff"/><circle class="rw-bite k1" cx="37" cy="21" r="6" fill="#000"/><circle class="rw-bite k2" cx="36" cy="31" r="6" fill="#000"/></mask></defs><g mask="url(#rwm)"><path d="M24 15c-4-4-14-3-14 8 0 8 6 18 10 18 2 0 3-1.2 4-1.2s2 1.2 4 1.2c4 0 10-10 10-18 0-11-10-12-14-8z" fill="currentColor" opacity=".9"/></g><path d="M24 15c0-4 2-7 6-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle class="rw-crumb c1" cx="40" cy="26" r="1.2" fill="currentColor"/><circle class="rw-crumb c2" cx="41" cy="33" r="1" fill="currentColor"/></svg>`};
 function rwIcon(kind,c,o){return RW_SVG[kind]||IC[o.ic]||IC[c.icon]||IC.star;}
-function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC;}catch(e){return null;}}
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();clearTimeout(ACT);ACT=setTimeout(acOff,4000);AC.resume().catch(()=>{});return AC;}catch(e){return null;}}
+// O motor de som gasta bateria mesmo em silêncio: dorme logo depois do último som e ao sair do app.
+let ACT=0;function acOff(){clearTimeout(ACT);try{if(AC&&AC.state!=="closed")AC.suspend().catch(()=>{});}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)acOff();});
 function tone(c,t,f1,f2,d,type,vol){const o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f1,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03);}
 function noiz(c,t,d,freq,q,vol){const n=Math.max(1,c.sampleRate*d|0),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
@@ -3853,7 +3856,7 @@ async function widgetData(){const lv=myLv(),today=dayKey(new Date()),tl=allLogs(
     if(cg){const p=cg.p||goalProgress(cg.g);cur=+p.cur||0;target=+p.target||0;per=cg.g.period||"";u=cg.g.unit||"";[n,v]=ringSegs(cg.g,p);done=!!(p.done||p.claimed);}
     return {id:c.id,name:c.name,color:col,icon:await iconPng(c.icon,col),cur,target,unit:u,txt:target?(u==="R$"?"R$ ":"")+wFmt(u,cur)+"/"+wFmt(u,target):"",pre:u==="R$"?"R$ ":"",tz:wFmt(u,target),z0:wFmt(u,0),per,reset:per&&per!=="all"?cycleEnd(per):0,n,v,done,opt:o?o.id:"",optL:o?o.l:""};}));
   return Object.assign(base,{cats:cs});}
-function wPush(now){bandPush();const W=WPL();if(!W||!S)return;clearTimeout(WT);WT=setTimeout(async()=>{try{if(wNew())await wLoad();const d=await widgetData(),js=JSON.stringify(d);if(js===WSIG)return;await W.update({data:js});WSIG=js;}catch(e){}},now?60:1500);}
+function wPush(now){const W=WPL();if(!W||!S)return;clearTimeout(WT);WT=setTimeout(async()=>{try{if(wNew())await wLoad();const d=await widgetData(),js=JSON.stringify(d);if(js===WSIG)return;await W.update({data:js});WSIG=js;}catch(e){}},now?60:1500);}
 async function widgetDrain(){const W=WPL();if(!W||!S)return;let r;try{r=await W.drain();}catch(e){return;}
   let q=[];try{q=JSON.parse(r.queue||"[]");}catch(e){}let n=0;RWQ=true;
   q.forEach(it=>{const c=cats().find(x=>x.id===it.cat),o=c&&c.opts.find(x=>x.id===it.opt);if(!c||!o)return;const l=optLog(c,o);l.t=new Date(it.t?+it.t:Date.now()).toISOString();addLog(l);n++;});
@@ -3936,7 +3939,7 @@ function hcReport(){const er=String(HC.err||""),why=k=>{const i=er.indexOf(k+":"
   return `<div class="sec" style="gap:6px" data-hcrep>${row("Passos hoje","steps","stepsData",n?fmtNum(n,0)+by("stepsData")+(hcBandAt()?`, até ${fmtHM(hcBandAt())}`:""):hcBandAt()?"esperando a pulseira":"nenhum")}${row("Batimento","heart","heartData",h.last?`${h.last} bpm, ${hcWhen(h.at)}${by("heartData")}`:"nenhum em 7 dias")}${row("Exercícios","exercise","exData",ex.length?`${ex.length} em 7 dias${by("exData")}`:"nenhum em 7 dias")}</div>`;}
 function hcMins(x){return Math.max(1,Math.round((x.end-x.start)/6e4));}
 function hcWhen(t){const k=dayKey(t),n=Date.now();return (k===dayKey(n)?"hoje":k===dayKey(n-864e5)?"ontem":new Date(t).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".",""))+", "+fmtHM(t);}
-function hcRefresh(){topPaint();if(tab==="more"){const b=document.querySelector(".hc-box");if(b)b.innerHTML=hcInner()+bandInner();const n=document.querySelector("[data-hcsum]");if(n)n.textContent=hcSum();}else if(!layer.querySelector(".sheet"))render();}
+function hcRefresh(){topPaint();if(tab==="more"){const b=document.querySelector(".hc-box");if(b)b.innerHTML=hcInner();const n=document.querySelector("[data-hcsum]");if(n)n.textContent=hcSum();}else if(!layer.querySelector(".sheet"))render();}
 async function hcSync(){const P=HCP();if(!P||HCBUSY||!S)return false;HCBUSY=true;
   try{HCST=await P.getStatus();
     if(!HCST.connected){if(HC){HC=null;LS.set("rpg.hc",null);}}
@@ -4024,7 +4027,7 @@ function hcInner(){const P=HCP();
     <div class="nrow${sc?" on":""}"><div class="log"><div class="d"><b>Passos como task</b><span>${sc?`Em ${esc(sc.name)} → ${esc(so.l)}, atualizado sozinho`:"Cria a bolha Passos com meta de 8.000 por dia, que você pode mudar"}</span></div><button class="btn sm${sc?" gold":" ghost"}" data-hc="st" aria-pressed="${!!sc}">${sc?"Ligado":"Criar"}</button></div></div>
     ${hcCanPull()?`<div class="nrow on"><div class="field"><label for="hc-src">Contar os passos</label><select id="hc-src" data-hcstep><option value="band">Só da pulseira, igual ao visor</option><option value="all"${cf.src==="all"?" selected":""}>Pulseira e celular juntos</option></select></div>${HCNO?`<p class="hint" style="padding:0 12px 12px;margin:0">O Gadgetbridge não respondeu ao pedido de sincronizar. Nele, abra Configurações → Opções de desenvolvedor → Intent API e ligue o item de sincronizar atividade (Activity Sync).</p>`:""}</div>`:""}
     <button class="link" data-hc="open">Permissões no Conexão Saúde</button>`;}
-function hcHTML(){if(!IS_NATIVE())return "";return `<details class="dd acc" data-hcacc><summary><span>Pulseira e saúde</span><span class="dd-n" data-hcsum>${esc(hcSum())}</span></summary><section class="sec hc-box">${hcInner()}${bandInner()}</section></details>`;}
+function hcHTML(){if(!IS_NATIVE())return "";return `<details class="dd acc" data-hcacc><summary><span>Pulseira e saúde</span><span class="dd-n" data-hcsum>${esc(hcSum())}</span></summary><section class="sec hc-box">${hcInner()}</section></details>`;}
 // liga os passos: reaproveita um botão de passos que já exista; senão cria bolha, botão e task
 function hcStepsOn(){let k=null;wVis().forEach(c=>c.opts.forEach(o=>{if(!k&&hcStepOk(c,o))k=optKey(c,o);}));
   if(!k){const q=liveQuests().find(q=>q.area==="body")||liveQuests().find(q=>/corpo|sa[úu]de/i.test(q.title))||liveQuests()[0];if(!q){toast("Crie uma quest primeiro");return;}
@@ -4051,39 +4054,9 @@ document.addEventListener("change",e=>{const t=e.target;if(!S||!t.dataset)return
   if("hcmode" in t.dataset){const c=hcCfg();hcSet({ex:t.value||false,map:c.map||hcGuess(),exT:c.ex?c.exT:new Date().setHours(0,0,0,0)});hcApply();render();hcRefresh();return;}
   if(!t.dataset.hcmap)return;hcSet({map:Object.assign({},hcCfg().map,{[t.dataset.hcmap]:t.value})});hcApply();toast("Salvo");});
 
-/* ---------- Modo pulseira (v45, vários botões na v47; APK 1.0.24+): a tela de Música da pulseira mostra "Água 3/8", ⏮ ⏭ trocam de botão e o play registra.
-   S.band = chaves "bolha:botão" na ordem da pulseira (até 8); sem escolha, os de todo dia. ---------- */
-let BAND=null,BANDSIG="",BANDT=null,BANDL=false;const BAND_MAX=8;
-function BANDP(){try{const C=window.Capacitor;return IS_NATIVE()&&C.isPluginAvailable&&C.isPluginAvailable("TrackingBand")?C.Plugins.TrackingBand:null;}catch(e){return null;}}
-function bandAll(){return wAll().filter(x=>!x.o.ask&&optKind(x.c,x.o)!=="stat");} // a pulseira não tem como digitar valor
-function bandKeys(){const all=bandAll();if(Array.isArray(S.band)){const ks=S.band.filter(k=>all.some(x=>x.k===k));if(ks.length)return ks;}
-  const r=[];[/^[áa]gua/i,/^vitamina/i,/^prote[íi]na/i,/^caf[ée]/i].forEach(rx=>{const x=all.find(x=>rx.test(x.o.l));if(x)r.push(x.k);});return r.length?r:all.slice(0,3).map(x=>x.k);}
-async function bandData(){const order=bandKeys(),btns={};if(!order.length)return null;
-  for(const k of order){const [c,o]=findOpt(k),b=await wBtn(c,o);delete b.icon;b.w=Math.max(1,Math.round(Math.abs(b.val)||1));btns[k]=b;}
-  return JSON.stringify({order,btns});}
-function bandPush(){const P=BANDP();if(!P||!BAND||!BAND.on||!S)return;clearTimeout(BANDT);BANDT=setTimeout(async()=>{try{const d=await bandData();if(!d||d===BANDSIG)return;await P.update({data:d});BANDSIG=d;}catch(e){}},300);}
-function bandPick(k){let ks=bandKeys();if(ks.includes(k)){if(ks.length===1){toast("Deixe pelo menos um botão na pulseira");return;}ks=ks.filter(x=>x!==k);}else{if(ks.length>=BAND_MAX){toast(`Cabem até ${BAND_MAX} botões na pulseira`);return;}ks=ks.concat([k]);}
-  S.band=ks;saveState();vib(6);bandSheet(true);}
-function bandSheet(refresh){const ks=bandKeys(),all=bandAll(),ord=areaKeys();SHREF=!!refresh;
-  const cs=wVis().filter(c=>all.some(x=>x.c===c)).sort((a,b)=>ord.indexOf(a.area)-ord.indexOf(b.area)),ars=[...new Set(cs.map(c=>c.area))];
-  openSheet(`<div><div class="small muted">Modo pulseira</div><h2>Botões na pulseira</h2></div>
-    <p class="hint">Toque para pôr ou tirar. O número é a ordem do ⏮ ⏭. Botões que pedem um valor não aparecem aqui.</p>
-    <div class="trigp">${ars.map(k=>{const a=AREAS[k]||AREAS.body;return `<div class="trig-q" style="--a:${a.color}"><div class="trig-qh"><i></i><span>${esc(a.name||"")}</span></div>${cs.filter(c=>c.area===k).map(c=>`<div class="trig-c" style="--a:${a.color}"><div class="trig-h">${IC[c.icon]||IC.star}<span>${esc(c.name)}</span></div><div class="trig-l">${all.filter(x=>x.c===c).map(({o,k})=>{const i=ks.indexOf(k);return `<button type="button" class="trig" data-bandk="${esc(k)}" aria-pressed="${i>=0}">${IC[o.ic]||IC.star}<span>${esc(o.l)}</span>${i>=0?`<i class="wpk-n">${i+1}</i>`:""}</button>`;}).join("")}</div></div>`).join("")}</div>`;}).join("")}</div>
-    <div class="actions"><button type="button" class="btn gold" data-cancel>Pronto</button></div>`);}
-async function bandLoad(){const P=BANDP();if(!P||!S)return;
-  if(!BANDL&&P.addListener){BANDL=true;try{P.addListener("pressed",()=>{BANDSIG="";widgetDrain();});P.addListener("changed",r=>{BAND=r;hcRefresh();});}catch(e){}}
-  try{BAND=await P.getStatus();if(BAND.on)BAND=await P.setOn({on:true});BANDSIG="";bandPush();}catch(e){}} // religa se o celular reiniciou
-function bandInner(){if(!BANDP())return "";const on=!!(BAND&&BAND.on),ks=bandKeys(),nm=ks.map(k=>findOpt(k)[1].l);
-  return `<div class="nrow${on?" on":""}" data-bandbox><div class="log"><div class="qicon">${IC.drop}</div><div class="d"><b>Modo pulseira</b><span>${ks.length?"Registrar pela tela de Música da pulseira":"Crie um botão para usar"}</span></div><button class="btn sm${on?" gold":" ghost"}" data-band aria-pressed="${on}"${ks.length?"":" disabled"}>${on?"Ligado":"Desligado"}</button></div>
-    ${ks.length?`<div class="log"><div class="d"><b>Botões</b><span>${esc(nm.join(" · "))}</span></div><button class="btn sm" data-bandpick>Escolher</button></div>`:""}
-    ${on?`<p class="hint" style="padding:0 12px 12px;margin:0">Na pulseira, abra Música: ⏮ ⏭ trocam de botão e o botão do meio (pause) registra o que está na tela. Se ela disser que não há música, veja se está conectada ao celular. Desligue para controlar música de verdade.</p>`:""}</div>`;}
-document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-band],[data-bandpick],[data-bandk]");if(!b||!S)return;e.stopPropagation();
-  if(b.dataset.bandk){bandPick(b.dataset.bandk);hcRefreshBand();return;}
-  if("bandpick" in b.dataset){bandSheet();return;}
-  const P=BANDP();if(!P)return;const on=!(BAND&&BAND.on);
-  try{if(on){const d=await bandData();if(!d)return;try{const LN=window.Capacitor.Plugins.LocalNotifications,pm=await LN.checkPermissions();if(pm.display!=="granted")await LN.requestPermissions();}catch(x){} /* a pulseira pode depender do aviso do player */await P.update({data:d});BANDSIG=d;}BAND=await P.setOn({on});toast(on?"Modo pulseira ligado":"Modo pulseira desligado");}catch(x){toast("O Android não deixou ligar o Modo pulseira.");await bandLoad();}
-  hcRefresh();},true);
-function hcRefreshBand(){const b=document.querySelector("[data-bandbox]");if(b)b.outerHTML=bandInner();}
+/* ---------- v64: o Modo pulseira (registro pela tela de Música) saiu: tocava silêncio sem parar e gastava a bateria.
+   Em APK até o 1.0.38 o serviço ainda existe e pode estar ligado: desliga ao abrir. ---------- */
+async function bandOff(){try{const C=window.Capacitor;if(C.isPluginAvailable&&C.isPluginAvailable("TrackingBand")){const P=C.Plugins.TrackingBand,b=await P.getStatus();if(b&&b.on)await P.setOn({on:false});}}catch(e){}}
 
 /* ---------- Backup automático no Google Drive (APK): a pessoa escolhe o arquivo uma vez, no seletor do Android, e o app regrava ---------- */
 const drvErrOn=()=>!!(DRV&&DRV.connected&&(DRV.granted===false||(DRV.lastErr&&+DRV.lastErrAt>+DRV.lastOk)));
@@ -4159,11 +4132,11 @@ function nativeSchedule(ask){if(!IS_NATIVE())return;clearTimeout(NSCHED);NSCHED=
   try{const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
     if(list.length&&ok)await LN.schedule({notifications:list});NSIG=sig;}catch(e){}},ask?50:900);}
 if(IS_NATIVE()){const _ss=saveState;saveState=function(){_ss.apply(this,arguments);nativeSchedule(false);wPush();drvSnap();};
-  const _sm=saveMonth;saveMonth=function(){_sm.apply(this,arguments);nativeSchedule(false);wPush();drvSnap();};setTimeout(drvLoad,1300);setTimeout(widgetDrain,1800);setTimeout(hcOpen,2600);setTimeout(bandLoad,2100);
+  const _sm=saveMonth;saveMonth=function(){_sm.apply(this,arguments);nativeSchedule(false);wPush();drvSnap();};setTimeout(drvLoad,1300);setTimeout(widgetDrain,1800);setTimeout(hcOpen,2600);setTimeout(bandOff,300);
   const P=window.Capacitor.Plugins;setTimeout(()=>nativeSchedule(false),1500);
   setTimeout(async()=>{if(await otaApply())return;otaConfirm();setTimeout(()=>otaCheck(true),4000);},1200);
   if(P.LocalNotifications&&P.LocalNotifications.addListener){try{P.LocalNotifications.addListener("localNotificationActionPerformed",a=>{const x=(a&&a.notification&&a.notification.extra)||{};setTimeout(()=>nGo(x),500);});}catch(e){}}
-  if(P.App){P.App.addListener("appStateChange",st=>{if(st.isActive){NSIG="";RSIG="";nativeSchedule(false);render();otaCheck(false);widgetDrain();drvLoad();setTimeout(hcOpen,900);setTimeout(bandLoad,500);}else{wPush(true);drvSnap(true);otaApply();}});
+  if(P.App){P.App.addListener("appStateChange",st=>{if(st.isActive){NSIG="";RSIG="";nativeSchedule(false);render();otaCheck(false);widgetDrain();drvLoad();setTimeout(hcOpen,900);}else{wPush(true);drvSnap(true);otaApply();}});
     P.App.addListener("backButton",()=>{const no=document.querySelector(".cpop-w [data-cpno]")||document.querySelector(".sug-w [data-sugno]");if(no){no.click();}else if(layer.querySelector(".scrim")){closeSheet();render();}else if(tab!=="track"){const b=document.querySelector('.nav [data-tab="track"]');b?b.click():P.App.minimizeApp();}else P.App.minimizeApp();});}}
 /* ---------- Eventos ---------- */
 const TABORD=["quests","track","home","log","more","money"];let ENTT=0;
