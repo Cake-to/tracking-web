@@ -1455,7 +1455,7 @@ body,body.on-track{position:fixed;inset:0;display:flex;flex-direction:column;pad
 </div></section><section class="pane" data-p="home"><div class="wrap pw"></div></section></div><section class="pane px" data-p="x" hidden><div class="wrap pw"></div></section></main>
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=58;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=59;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3933,7 +3933,7 @@ async function wBubData(c){const a=AREAS[c.area]||AREAS.body,col=cssCol(a.color)
     else{const p=cg.p||goalProgress(cg.g),[n,v]=ringSegs(cg.g,p);Object.assign(r,{n,v,done:!!(p.done||p.claimed),txt:""});}}
   return r;}
 // botão que conta os passos e quanto dele já está registrado hoje: com o app fechado, o widget soma só a diferença
-function wSteps(){if(!hcOn()||!HC.steps)return null;const cf=hcCfg(),d=dayKey(new Date()),[c,o]=hcBtn(cf.st,(c,o)=>optMode(o)==="ask"&&optKind(c,o)!=="stat");if(!c||(cf.seen||{})["s"+d])return null;
+function wSteps(){if(!hcOn()||!HC.steps)return null;const cf=hcCfg(),d=dayKey(new Date()),[c,o]=hcBtn(cf.st,(c,o)=>optMode(o)==="ask"&&optKind(c,o)!=="stat");if(!c)return null;
   const l=allLogs().find(l=>l.hcs===d);return {k:optKey(c,o),d,n:l?+l.value||0:0};}
 async function widgetData(){const lv=myLv(),today=dayKey(new Date()),tl=allLogs().filter(l=>dayKey(l.t)===today),nw=wNew();
   let lvT=null;try{lvT=lvTrend(null,lv);}catch(e){}
@@ -4028,14 +4028,14 @@ function hcPhoneOnly(){const s=hcSrcs();return s.length===1&&s[0]==="este celula
 // O que veio na última leitura, linha por linha, com o motivo quando uma parte falhou.
 function hcReport(){const er=String(HC.err||""),why=k=>{const i=er.indexOf(k+":");return i<0?(er&&!/Data:/.test(er)?er:""):er.slice(i+k.length+1).split("; ")[0].trim();},n=hcSteps(dayKey(Date.now())),h=HC.heartData||{},ex=hcEx(),by=k=>{const s=hcSrc(k);return s.length?" · "+s.join(", "):"";};
   const row=(l,p,k,v)=>`<div class="hc-x"><span>${l}</span><span class="num" style="text-align:right;min-width:0;overflow-wrap:anywhere">${!HC[p]?"sem permissão":why(k)?"falhou: "+esc(why(k).slice(0,90)):esc(v)}</span></div>`;
-  return `<div class="sec" style="gap:6px" data-hcrep>${row("Passos hoje","steps","stepsData",n?fmtNum(n,0)+by("stepsData"):"nenhum")}${row("Batimento","heart","heartData",h.last?`${h.last} bpm, ${hcWhen(h.at)}${by("heartData")}`:"nenhum em 7 dias")}${row("Exercícios","exercise","exData",ex.length?`${ex.length} em 7 dias${by("exData")}`:"nenhum em 7 dias")}</div>`;}
+  return `<div class="sec" style="gap:6px" data-hcrep>${row("Passos hoje","steps","stepsData",n?fmtNum(n,0)+by("stepsData")+(hcBandAt()?`, até ${fmtHM(hcBandAt())}`:""):hcBandAt()?"esperando a pulseira":"nenhum")}${row("Batimento","heart","heartData",h.last?`${h.last} bpm, ${hcWhen(h.at)}${by("heartData")}`:"nenhum em 7 dias")}${row("Exercícios","exercise","exData",ex.length?`${ex.length} em 7 dias${by("exData")}`:"nenhum em 7 dias")}</div>`;}
 function hcMins(x){return Math.max(1,Math.round((x.end-x.start)/6e4));}
 function hcWhen(t){const k=dayKey(t),n=Date.now();return (k===dayKey(n)?"hoje":k===dayKey(n-864e5)?"ontem":new Date(t).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".",""))+", "+fmtHM(t);}
 function hcRefresh(){topPaint();if(tab==="more"){const b=document.querySelector(".hc-box");if(b)b.innerHTML=hcInner()+bandInner();const n=document.querySelector("[data-hcsum]");if(n)n.textContent=hcSum();}else if(!layer.querySelector(".sheet"))render();}
 async function hcSync(){const P=HCP();if(!P||HCBUSY||!S)return false;HCBUSY=true;
   try{HCST=await P.getStatus();
     if(!HCST.connected){if(HC){HC=null;LS.set("rpg.hc",null);}}
-    else{const r=await P.read({days:HC_DAYS});if(r&&r.connected){
+    else{const r=await P.read({days:HC_DAYS,steps:hcCfg().src==="all"?"all":"band"});if(r&&r.connected){
       // uma parte que falhou agora mantém a última leitura boa
       if(r.err&&HC)["stepsData","heartData","restData","exData"].forEach(k=>{if(!r[k]&&HC[k]&&String(r.err).includes(k+":"))r[k]=HC[k];});
       HC=r;LS.set("rpg.hc",HC);hcApply();}}
@@ -4046,7 +4046,8 @@ function hcCanEx(c,o){const m=optMode(o);return optKind(c,o)!=="stat"&&!optNeg(c
 function hcBtn(k,ok){const [c,o]=k?findOpt(k):[];return c&&o&&!c.off&&!(AREAS[c.area]||{}).off&&(!ok||ok(c,o))?[c,o]:[null,null];}
 function hcGuess(){const m={};Object.entries(HC_G).forEach(([g,[,ics,rx]])=>{let f=null;wVis().forEach(c=>c.opts.forEach(o=>{if(f||!hcCanEx(c,o))return;if(rx.test(o.l)||ics.includes(o.ic))f=optKey(c,o);}));if(f)m[g]=f;});
   if(!m.anda&&m.cardio)m.anda="";return m;}
-function hcForget(l){if(!S||!l.hcs)return;const k="s"+dayKey(l.t);hcSet({seen:Object.assign({},hcCfg().seen,{[k]:Date.now()})});} // apagou os passos do dia: não volta sozinho
+function hcForget(l){if(!S||!l.hcs)return;if(l.hcs===dayKey(Date.now())){setTimeout(()=>{toast("Os passos de hoje são lidos de novo da pulseira");hcSync();},600);return;} // apagar o de hoje relê; antes ficava em 0 até o fim do dia
+  hcSet({seen:Object.assign({},hcCfg().seen,{["s"+l.hcs]:Date.now()})});} // dia passado apagado não volta sozinho
 function hcBust(){XPC={key:""};LVC={};CQC={key:""};Object.keys(DSC).forEach(k=>delete DSC[k]);}
 // treinos que ainda não viraram registro; dup = já registrado à mão perto do treino, ou o mesmo treino vindo de outro app
 function hcTodo(){const cf=hcCfg(),seen=cf.seen||{},now=Date.now(),out=[];if(!S||!HC||!cf.ex||!cf.map)return out;
@@ -4061,15 +4062,24 @@ function hcApply(){if(!S||!HC)return;const cf=hcCfg(),seen=Object.assign({},cf.s
   hcTodo().forEach(t=>{if(t.dup){seen[t.x.id]=now;ch=true;}else if(cf.ex==="auto"){seen[t.x.id]=now;ch=true;hcLog(t);n++;last=t.o.l;}});
   const [sc,so]=hcBtn(cf.st,(c,o)=>optMode(o)==="ask"&&optKind(c,o)!=="stat");
   if(sc){let up=false;const d0=dayKey(+cf.stT||now),td=dayKey(now);
-    ((HC.stepsData&&HC.stepsData.days)||[]).forEach(({d,n:v})=>{v=+v||0;if(d<d0||d>td||v<=0||seen["s"+d])return;
+    ((HC.stepsData&&HC.stepsData.days)||[]).forEach(({d,n:v})=>{v=+v||0;if(d<d0||d>td||v<=0||(d!==td&&seen["s"+d]))return;
       let mk=null,i=-1;for(const k in MONTHS){i=(MONTHS[k]||[]).findIndex(l=>l.hcs===d);if(i>=0){mk=k;break;}}
-      if(mk){const l=MONTHS[mk][i];if(+l.value===v&&l.cat===sc.id&&l.opt===so.id)return;const a=MONTHS[mk].slice();a[i]=Object.assign({},l,{value:v,cat:sc.id,opt:so.id,kind:optKind(sc,so),sub:so.sub||undefined,area:sc.area});MONTHS=Object.assign({},MONTHS,{[mk]:a});hcBust();saveMonth(mk);}
+      if(mk){const l=MONTHS[mk][i];if((+l.value===v&&l.cat===sc.id&&l.opt===so.id)||(d<td&&v<+l.value))return; /* dia encerrado só sobe, quando a pulseira manda o resto */const a=MONTHS[mk].slice();a[i]=Object.assign({},l,{value:v,cat:sc.id,opt:so.id,kind:optKind(sc,so),sub:so.sub||undefined,area:sc.area});MONTHS=Object.assign({},MONTHS,{[mk]:a});hcBust();saveMonth(mk);}
       else{const l=optLog(sc,so);l.value=v;l.area=sc.area;l.hcs=d;l.t=d===td?new Date().toISOString():new Date(d+"T21:00").toISOString();pushLog(l);}
       thaw(d);up=true;});
     if(up){reconcileClaims();const got=autoClaim();checkConq();lvCheck(false);prevLevel=myLv().L;if(got.length)setTimeout(()=>toast(`✓ <b>${esc(got[got.length-1].t)}</b>`),500);}}
   Object.keys(seen).forEach(k=>{if(now-seen[k]>60*864e5){delete seen[k];ch=true;}});
   if(ch)hcSet({seen});
   if(n)setTimeout(()=>toast(n===1?`<b>${esc(last)}</b> registrado pela pulseira`:`<b>${n}</b> treinos registrados pela pulseira`),400);}
+// v59: pede ao Gadgetbridge os dados da pulseira na hora (APK 1.0.34+) e lê de novo quando chegarem. Sozinho, no máximo a cada 10 min.
+let HCPULL=0,HCNO=false;
+function hcCanPull(){try{return !!HCP()&&(window.Capacitor.PluginHeaders||[]).some(p=>p.name==="TrackingHealth"&&p.methods.some(m=>m.name==="bandSync"));}catch(e){return false;}}
+function hcBandAt(){return +((HC&&HC.stepsData)||{}).bandAt||0;}
+async function hcPull(force){if(!hcCanPull()||!hcOn()||(!force&&Date.now()-HCPULL<6e5))return null;HCPULL=Date.now();const at=hcBandAt();let r;
+  try{r=await HCP().bandSync();}catch(e){return null;}if(!r||!r.sent)return null;HCNO=!r.done;
+  for(let i=0;i<(r.done?4:1);i++){if(r.done)await new Promise(f=>setTimeout(f,3000));await hcSync();if(hcBandAt()>at)break;} // o envio ao Conexão Saúde leva alguns segundos
+  return !!r.done;}
+async function hcOpen(){await hcSync();await hcPull(false);}
 /* aba Nível */
 function hcBars(){const ds=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);const k=dayKey(d);ds.push([d,hcSteps(k)||0]);}const mx=Math.max(1,...ds.map(x=>x[1]));
   return `<div class="hc-b" role="img" aria-label="Passos nos últimos 7 dias: ${ds.map(x=>fmtNum(x[1],0)).join(", ")}">${ds.map(([d,n])=>`<div><b>${n>=1000?String(+(n/1000).toFixed(1)).replace(".",",")+"k":n||"–"}</b><i style="height:${Math.max(3,Math.round(n/mx*72))}px"></i><span>${esc(d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","").slice(0,3))}</span></div>`).join("")}</div>`;}
@@ -4078,7 +4088,7 @@ function hcPanelHTML(){if(!S||!hcOn())return "";const td=dayKey(Date.now()),n=hc
   if(!hcAny())return `<section class="sec"><div class="sec-head"><h2>${pn("saude","Corpo hoje")}</h2></div><button class="hc-t w" data-hcopen><span class="hc-s">${HC.err?"A leitura falhou. Toque para ver o motivo.":"Conectado, mas nenhum app mandou passos, batimento ou exercícios ainda. Toque para ver como resolver."}</span></button></section>`;
   const yd=hcSteps(dayKey(Date.now()-864e5)),ask=hcCfg().ex==="ask"?hcTodo().filter(t=>!t.dup).reverse():[];
   return `<section class="sec"><div class="sec-head"><h2>${pn("saude","Corpo hoje")}</h2><span class="small muted">lido ${esc(hcWhen(+HC.at))}</span></div>${ask.map(({x,c,o})=>`<div class="log" style="--a:${(AREAS[c.area]||AREAS.body).color}"><div class="qicon">${IC[o.ic]||IC.star}</div><div class="d"><b>${esc(hcType(x)[0])} · ${hcMins(x)} min</b><span>${esc(hcWhen(x.start))} · registrar em ${esc(o.l)}?</span></div><button class="btn sm" data-hcno="${esc(x.id)}" aria-label="Não registrar">✕</button><button class="btn sm gold" data-hcyes="${esc(x.id)}" aria-label="Registrar">✓</button></div>`).join("")}<div class="hc-g">
-    ${HC.steps?`<button class="hc-t" data-hcopen><span class="hc-h">${IC.walk}Passos</span><span class="hc-v">${n==null?"–":fmtNum(n,0)}</span><span class="hc-s">${yd!=null?`ontem ${fmtNum(yd,0)}`:"últimos 7 dias"}</span></button>`:""}
+    ${HC.steps?`<button class="hc-t" data-hcopen><span class="hc-h">${IC.walk}Passos</span><span class="hc-v">${n==null?"–":fmtNum(n,0)}</span><span class="hc-s">${n==null&&hcBandAt()?"esperando a pulseira":n!=null&&hcBandAt()&&dayKey(hcBandAt())===td?`da pulseira, até ${fmtHM(hcBandAt())}`:yd!=null?`ontem ${fmtNum(yd,0)}`:"últimos 7 dias"}</span></button>`:""}
     ${HC.heart?`<button class="hc-t" data-hcopen><span class="hc-h">${IC.pulse}Batimento</span><span class="hc-v">${h.last?`${h.last}<small>bpm</small>`:"–"}</span><span class="hc-s">${h.at?esc(hcWhen(h.at)):"sem medida"}${r&&r.bpm?` · <span style="white-space:nowrap">repouso ${r.bpm}</span>`:""}</span></button>`:""}
     ${HC.exercise?`<button class="hc-t w" data-hcopen><span class="hc-h">${IC.dumbbell}Exercícios</span>${et.length?et.map(hcExRow).join(""):`<span class="hc-s">Nenhum hoje${lx?`. Último: ${esc(hcType(lx)[0])}, ${esc(hcWhen(lx.end))}`:""}</span>`}</button>`:""}
   </div></section>`;}
@@ -4107,6 +4117,7 @@ function hcInner(){const P=HCP();
     <div class="nrow${cf.ex?" on":""}"><div class="field"><label for="hc-mode">Treinos da pulseira</label><select id="hc-mode" data-hcmode><option value="">Só mostrar</option><option value="ask"${cf.ex==="ask"?" selected":""}>Perguntar antes (✓ / ✕)</option><option value="auto"${cf.ex==="auto"?" selected":""}>Registrar sozinho</option></select></div>
     ${cf.ex?`<div class="sec hc-f">${Object.entries(HC_G).map(([g,[n]])=>`<div class="field"><label for="hc-${g}">${esc(n)}</label><select id="hc-${g}" data-hcmap="${g}"><option value="">Não registrar</option>${hcOpts(hcCanEx,(cf.map||{})[g])}</select></div>`).join("")}<p class="hint">Vale para treinos de 10 minutos ou mais. Se você já registrou o treino à mão, ele não entra de novo.</p></div>`:""}</div>
     <div class="nrow${sc?" on":""}"><div class="log"><div class="d"><b>Passos como task</b><span>${sc?`Em ${esc(sc.name)} → ${esc(so.l)}, atualizado sozinho`:"Cria a bolha Passos com meta de 8.000 por dia, que você pode mudar"}</span></div><button class="btn sm${sc?" gold":" ghost"}" data-hc="st" aria-pressed="${!!sc}">${sc?"Ligado":"Criar"}</button></div></div>
+    ${hcCanPull()?`<div class="nrow on"><div class="field"><label for="hc-src">Contar os passos</label><select id="hc-src" data-hcstep><option value="band">Só da pulseira, igual ao visor</option><option value="all"${cf.src==="all"?" selected":""}>Pulseira e celular juntos</option></select></div>${HCNO?`<p class="hint" style="padding:0 12px 12px;margin:0">O Gadgetbridge não respondeu ao pedido de sincronizar. Nele, abra Configurações → Opções de desenvolvedor → Intent API e ligue o item de sincronizar atividade (Activity Sync).</p>`:""}</div>`:""}
     <button class="link" data-hc="open">Permissões no Conexão Saúde</button>`;}
 function hcHTML(){if(!IS_NATIVE())return "";return `<details class="dd acc" data-hcacc><summary><span>Pulseira e saúde</span><span class="dd-n" data-hcsum>${esc(hcSum())}</span></summary><section class="sec hc-box">${hcInner()}${bandInner()}</section></details>`;}
 // liga os passos: reaproveita um botão de passos que já exista; senão cria bolha, botão e task
@@ -4122,7 +4133,7 @@ async function hcAct(k){const P=HCP();if(!P||!S)return;
     await hcSync();toast(hcAny()&&!hcPhoneOnly()?"Pulseira conectada":"Conectado. Falta o app da pulseira mandar os dados.");return;}
   if(k==="bg"){try{HCST=await P.background();}catch(e){}if(HCST&&HCST.bg)toast("Pronto. O widget atualiza sozinho");else{toast("Permita o acesso em segundo plano no Conexão Saúde.");try{await P.open();}catch(e){}}render();return;}
   if(k==="open"){try{await P.open();}catch(e){toast("Não achei o Conexão Saúde neste celular.");}return;}
-  if(k==="sync"){const ok=await hcSync();if(layer.querySelector(".sheet .hc-b,.sheet [data-hcgo]"))hcSheet(true);toast(!ok?"Não consegui ler agora. Tente de novo em instantes.":HC&&HC.err?"Uma parte falhou. O motivo está em Ajustes → Pulseira e saúde.":(n=>n?`Atualizado: <b>${fmtNum(n,0)}</b> passos hoje`:"Atualizado, sem passos hoje")(hcSteps(dayKey(Date.now()))));return;}
+  if(k==="sync"){if(hcCanPull())toast("Pedindo os dados à pulseira…");const pl=await hcPull(true),ok=pl===null?await hcSync():true;if(layer.querySelector(".sheet .hc-b,.sheet [data-hcgo]"))hcSheet(true);toast(!ok?"Não consegui ler agora. Tente de novo em instantes.":HC&&HC.err?"Uma parte falhou. O motivo está em Ajustes → Pulseira e saúde.":(n=>n?`Atualizado: <b>${fmtNum(n,0)}</b> passos hoje`:"Atualizado, sem passos hoje")(hcSteps(dayKey(Date.now()))));return;}
   if(k==="st"){if(hcBtn(hcCfg().st)[0]){hcSet({st:null});toast("Os passos pararam de entrar. A bolha e a task continuam.");}else hcStepsOn();}
   render();hcRefresh();}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hc],[data-hcopen],[data-hcgo],[data-hcyes],[data-hcno]");if(!b||!S)return;e.stopPropagation();
@@ -4131,6 +4142,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   if("hcgo" in b.dataset){closeSheet();tab="more";render();const d=document.querySelector("[data-hcacc]");if(d){d.open=true;d.scrollIntoView({block:"start"});}return;}
   hcAct(b.dataset.hc);},true);
 document.addEventListener("change",e=>{const t=e.target;if(!S||!t.dataset)return;
+  if("hcstep" in t.dataset){hcSet({src:t.value});hcSync();return;}
   if("hcmode" in t.dataset){const c=hcCfg();hcSet({ex:t.value||false,map:c.map||hcGuess(),exT:c.ex?c.exT:new Date().setHours(0,0,0,0)});hcApply();render();hcRefresh();return;}
   if(!t.dataset.hcmap)return;hcSet({map:Object.assign({},hcCfg().map,{[t.dataset.hcmap]:t.value})});hcApply();toast("Salvo");});
 
@@ -4252,11 +4264,11 @@ function nativeSchedule(ask){if(!IS_NATIVE())return;clearTimeout(NSCHED);NSCHED=
   try{const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
     if(list.length&&perm.display==="granted")await LN.schedule({notifications:list});NSIG=sig;}catch(e){}},ask?50:900);}
 if(IS_NATIVE()){const _ss=saveState;saveState=function(){_ss.apply(this,arguments);nativeSchedule(false);wPush();drvSnap();};
-  const _sm=saveMonth;saveMonth=function(){_sm.apply(this,arguments);nativeSchedule(false);wPush();drvSnap();};setTimeout(drvLoad,1300);setTimeout(widgetDrain,1800);setTimeout(hcSync,2600);setTimeout(bandLoad,2100);
+  const _sm=saveMonth;saveMonth=function(){_sm.apply(this,arguments);nativeSchedule(false);wPush();drvSnap();};setTimeout(drvLoad,1300);setTimeout(widgetDrain,1800);setTimeout(hcOpen,2600);setTimeout(bandLoad,2100);
   const P=window.Capacitor.Plugins;setTimeout(()=>nativeSchedule(false),1500);
   setTimeout(async()=>{if(await otaApply())return;otaConfirm();setTimeout(()=>otaCheck(true),4000);},1200);
   if(P.LocalNotifications&&P.LocalNotifications.addListener){try{P.LocalNotifications.addListener("localNotificationActionPerformed",a=>{const x=(a&&a.notification&&a.notification.extra)||{};setTimeout(()=>nGo(x),500);});}catch(e){}}
-  if(P.App){P.App.addListener("appStateChange",st=>{if(st.isActive){NSIG="";RSIG="";nativeSchedule(false);render();otaCheck(false);widgetDrain();drvLoad();setTimeout(hcSync,900);setTimeout(bandLoad,500);}else{wPush(true);drvSnap(true);otaApply();}});
+  if(P.App){P.App.addListener("appStateChange",st=>{if(st.isActive){NSIG="";RSIG="";nativeSchedule(false);render();otaCheck(false);widgetDrain();drvLoad();setTimeout(hcOpen,900);setTimeout(bandLoad,500);}else{wPush(true);drvSnap(true);otaApply();}});
     P.App.addListener("backButton",()=>{const no=document.querySelector(".cpop-w [data-cpno]")||document.querySelector(".sug-w [data-sugno]");if(no){no.click();}else if(layer.querySelector(".scrim")){closeSheet();render();}else if(tab!=="track"){const b=document.querySelector('.nav [data-tab="track"]');b?b.click():P.App.minimizeApp();}else P.App.minimizeApp();});}}
 /* ---------- Eventos ---------- */
 const TABORD=["quests","track","home","log","more"];let ENTT=0;
