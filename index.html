@@ -1455,7 +1455,7 @@ body,body.on-track{position:fixed;inset:0;display:flex;flex-direction:column;pad
 </div></section><section class="pane" data-p="home"><div class="wrap pw"></div></section></div><section class="pane px" data-p="x" hidden><div class="wrap pw"></div></section></main>
 <div id="layer"></div>
 
-<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=57;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
+<script>/* ota-guard: se uma versão nova não abrir em 12 s, volta para a anterior */window.WEB_BUILD=58;window.WEB_DATE="2026-12-26T00:00:00-03:00";(function(){try{var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;var pend=localStorage.getItem("ota.pending");if(pend!==String(window.WEB_BUILD))return;
 setTimeout(function(){if(window.__appOk)return;try{localStorage.setItem("ota.bad",pend);localStorage.removeItem("ota.pending");var prev=localStorage.getItem("ota.prev")||"public",W=C.Plugins.WebView;if(prev==="public")W.setServerAssetPath({path:"public"});else W.setServerBasePath({path:prev});}catch(e){}},12000);}catch(e){}})();</script>
 <script>
 (function(){
@@ -3013,7 +3013,7 @@ function statSheet(id){
     <div class="row2"><div class="field"><label for="s-unit">Unidade</label><input id="s-unit" maxlength="10" value="${esc(st.unit)}" placeholder="ex: cm"></div>
     <div class="field"><label for="s-dir">Objetivo</label><select id="s-dir"><option value="down" ${st.dir==="down"?"selected":""}>Diminuir</option><option value="up" ${st.dir==="up"?"selected":""}>Aumentar</option></select></div></div>
     <div class="row2"><div class="field" style="grid-column:1/-1"><label for="s-target">Alvo</label><input id="s-target" inputmode="decimal" value="${st.target!=null?esc(String(st.target).replace(".",",")):""}" placeholder="opcional"></div></div>
-    ${shOn(st)?`<p class="hint">O valor vem da sua planilha. ${st.sh==="g"&&st.mode==="soma"?"Os botões continuam registrando no diário, mas não somam aqui.":""} ${st.sh==="g"?"Prazo da meta, valor mínimo e gasto por dia ficam no painel Dinheiro.":""} Para mudar a planilha, abra Ajustes → Planilha financeira.</p>`:""}<div class="ts-sec st-mode"${shOn(st)?" hidden":""}><div class="ts-h">Como mede</div><div class="seg2" role="radiogroup" aria-label="Como mede"><button type="button" role="radio" data-smode="medida" aria-pressed="${!sum}" aria-checked="${!sum}">Eu anoto o valor</button><button type="button" role="radio" data-smode="soma" aria-pressed="${sum}" aria-checked="${sum}">Soma de botões</button></div>
+    ${shOn(st)?`<p class="hint">O valor vem da sua planilha. ${st.sh==="g"&&st.mode==="soma"?"Os botões continuam registrando no diário, mas não somam aqui.":""} ${st.sh==="g"?"Prazo da meta, registro automático e gasto por dia ficam no painel Dinheiro.":""} Para mudar a planilha, abra Ajustes → Planilha financeira.</p>`:""}<div class="ts-sec st-mode"${shOn(st)?" hidden":""}><div class="ts-h">Como mede</div><div class="seg2" role="radiogroup" aria-label="Como mede"><button type="button" role="radio" data-smode="medida" aria-pressed="${!sum}" aria-checked="${!sum}">Eu anoto o valor</button><button type="button" role="radio" data-smode="soma" aria-pressed="${sum}" aria-checked="${sum}">Soma de botões</button></div>
       <p class="hint st-h-med">Você registra o valor atual quando quiser, como o peso na balança.</p>
       <div class="st-h-sum"><p class="hint">Soma o valor de cada registro nesses botões. Botão que subtrai (como "Retirei") desconta.</p>${trigPicker(null,st.trig||[])}</div></div>
     <label class="chk"><input type="checkbox" id="s-top" ${st.top?"checked":""}> Mostrar no topo, ao lado do nível</label>
@@ -4744,11 +4744,11 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   if(k==="ask"||k==="keep"){SHASK=k==="ask";shDraw();return;}
   if(k==="off"){SHASK=false;shOff();}},true);
 /* ---------- v57: dinheiro automático ----------
-   S.money = {auto,min,opt,pay,hold,b,cr}. b = {v: referência, l: último lido, d: dia, y: planilha do ano}: subiu "min" ou mais acima da
-   referência, vira registro sozinho (l.sha). A referência só anda na virada do dia, então rendimento miúdo e correção no mesmo dia não contam.
+   S.money = {auto,opt,pay,hold,b,cr}. b = {v: referência, l: último lido, d: dia, y: planilha do ano}: qualquer subida acima da
+   referência vira registro sozinho (l.sha). Ela só desce na virada do dia, então correção no mesmo dia não conta.
    cr = guardados à mão que a planilha ainda não mostrou. Troca de planilha (y) e primeira leitura só acertam a referência. */
-const M_MIN=50,M_DAY=864e5;
-function mCfg(){return Object.assign({auto:true,min:M_MIN},S&&S.money);}
+const M_DAY=864e5;
+function mCfg(){return Object.assign({auto:true},S&&S.money);}
 function mSet(o){const n=Object.assign({},S.money,o);if(JSON.stringify(n)===JSON.stringify(S.money))return;S.money=n;saveState();}
 function mReset(){if(S&&S.money){delete S.money.b;delete S.money.cr;}}
 function mStat(){return ((S&&S.stats)||[]).find(x=>x.sh==="g"&&shOn(x));}
@@ -4761,8 +4761,8 @@ function mSee(x,at,y){if(y===undefined||x==null)return 0;const M=mCfg(),dk=dayKe
   if(!M.b||M.b.y!==y){mSet({b:{v:x,l:x,d:dk,y},cr:[]});return 0;}
   const b=Object.assign({},M.b);if(dk>b.d){b.v=b.l;b.d=dk;}b.l=x;
   const rise=mR(x-b.v),ids=new Set((M.cr||[]).length?allLogs().map(l=>l.id):[]);let rest=rise,cr=(M.cr||[]).filter(c=>at-c.t<7*M_DAY&&ids.has(c.id)).map(c=>Object.assign({},c)),add=0;
-  if(rise>0){if(M.auto){cr.forEach(c=>{if(rest<=0||(rise<M.min&&rest<c.v-.01))return;const u=Math.min(rest,c.v);c.v=mR(c.v-u);rest=mR(rest-u);b.v=mR(b.v+u);});cr=cr.filter(c=>c.v>.01);if(rest>0&&rest>=M.min)add=rest;}
-    if(!M.auto||rise>=M.min)b.v=x;}
+  if(rise>0){if(M.auto){cr.forEach(c=>{if(rest<=0)return;const u=Math.min(rest,c.v);c.v=mR(c.v-u);rest=mR(rest-u);});cr=cr.filter(c=>c.v>.01);add=Math.max(0,rest);}
+    b.v=x;}
   mSet({b,cr});return add;}
 function mLog(v,at,wait){const B=mBtn();if(!B)return;const l=optLog(...B);l.value=v;l.sha=1;l.t=new Date(at).toISOString();l.note="pela planilha";
   const q=RWQ;RWQ=true;try{addLog(l);}finally{RWQ=q;}BUMP=null;setTimeout(()=>toast(`<b>${esc(brl(v))}</b> guardados, registrado pela planilha`),wait);}
@@ -4772,7 +4772,7 @@ function mIsDep(l,L){return +l.value>0&&(l.cat&&l.opt?(L||mOpts()).some(([c,o])=
 function mCover(l){const M=mCfg();if(!M.b||!M.auto||l.sha||!mStat()||!mIsDep(l))return;
   let v=+l.value,ch=false;const t=new Date(l.t).getTime();
   allLogs().filter(a=>a.sha&&Math.abs(new Date(a.t).getTime()-t)<2*M_DAY).forEach(a=>{if(v<=.01)return;const u=Math.min(v,+a.value),left=mR(a.value-u),mk=monthKey(a.t);v=mR(v-u);
-    MONTHS=Object.assign({},MONTHS,{[mk]:left<Math.max(1,M.min)?MONTHS[mk].filter(x=>x!==a):MONTHS[mk].map(x=>x===a?Object.assign({},a,{value:left}):x)});saveMonth(mk);thaw(dayKey(a.t));ch=true;});
+    MONTHS=Object.assign({},MONTHS,{[mk]:left<1?MONTHS[mk].filter(x=>x!==a):MONTHS[mk].map(x=>x===a?Object.assign({},a,{value:left}):x)});saveMonth(mk);thaw(dayKey(a.t));ch=true;});
   if(ch){hcBust();reconcileClaims();}
   if(v>.01)mSet({cr:(M.cr||[]).concat([{id:l.id,v:mR(v),t:Date.now()}])});}
 /* datas */
@@ -4797,7 +4797,7 @@ function mPanelHTML(){if(!mStat())return "";const M=mCfg(),X=mSpend(),G=mGoal(),
   return `<section class="sec m-sec"><div class="sec-head"><h2>${pn("dinheiro","Dinheiro")}</h2>${SH.at?`<span class="small muted">lido ${esc(hcWhen(+SH.at))}</span>`:""}</div><div class="hc-g">
     <button class="hc-t w" data-money="pay" style="--a:var(--money)"><span class="hc-h">${IC.wallet}Pode gastar</span><span class="hc-v">${sp[0]}</span><span class="hc-s">${esc(sp[1])}</span></button>
     <button class="hc-t w" data-money="goal" style="--a:var(--money)"><span class="hc-h">${IC.target}Meta${G?` de ${esc(mR0(G.T))}`:""}</span>${G?`<span class="hc-v">${G.done?esc(mR0(G.v)):`${esc(mR0(Math.ceil(G.left)))}<small>faltam</small>`}</span>${mBar(G)}<span class="hc-s">${esc(mGoalSub(G))}</span>`:`<span class="hc-s">Toque para escolher quanto quer juntar e até quando</span>`}</button>
-    <button class="hc-t w" data-money="auto" style="--a:var(--money)"><span class="hc-h">${IC.piggy}Último guardado</span>${dep?`<span class="hc-v">${esc(brl(+dep.value))}</span>`:""}<span class="hc-s">${dep?esc(hcWhen(new Date(dep.t).getTime()).replace(/^(?!hoje|ontem).*$/,mFmt(dayKey(dep.t),true)))+(dep.sha?" · pela planilha":"")+" · ":""}${!b?"Falta um botão de guardar para registrar":M.auto?`registra sozinho a partir de ${esc(brl(M.min))}`:"registro automático desligado"}</span></button>
+    <button class="hc-t w" data-money="auto" style="--a:var(--money)"><span class="hc-h">${IC.piggy}Último guardado</span>${dep?`<span class="hc-v">${esc(brl(+dep.value))}</span>`:""}<span class="hc-s">${dep?esc(hcWhen(new Date(dep.t).getTime()).replace(/^(?!hoje|ontem).*$/,mFmt(dayKey(dep.t),true)))+(dep.sha?" · pela planilha":"")+" · ":""}${!b?"Falta um botão de guardar para registrar":M.auto?"registra sozinho quando a planilha sobe":"registro automático desligado"}</span></button>
   </div></section>`;}
 function mTaskHTML(){if(!mStat())return "";const G=mGoal();return `<button class="hc-t w" data-money="goal" style="--a:var(--money)"><span class="hc-h">${IC.target}${G?`Meta de ${esc(mR0(G.T))}`:"Meta com prazo"}</span>${G?mBar(G)+`<span class="hc-s">${G.done?"":`Faltam ${esc(mR0(Math.ceil(G.left)))} · `}${esc(mGoalSub(G))}</span>`:`<span class="hc-s">Toque para escolher quanto quer juntar e até quando</span>`}</button>`;}
 const mIn=v=>v==null||v===""?"":esc(String(v).replace(".",","));
@@ -4815,9 +4815,8 @@ function moneySheet(at){const st=mStat();if(!st)return;const M=mCfg(),p=M.pay||{
       <p class="hint">Hoje você tem ${esc(brl(statVal(st)))} guardados. A meta é o total que você quer ter, e não quanto falta.</p></div>
     <div class="sec" data-ms="auto"><h2 class="sub">Guardar sem apertar botão</h2>
       <label class="chk"><input type="checkbox" id="m-auto" ${M.auto?"checked":""}> Registrar quando o guardado subir</label>
-      <div class="field"><label for="m-min">A partir de (R$)</label><input id="m-min" inputmode="decimal" autocomplete="off" value="${mIn(M.min)}"></div>
       ${L.length>1?`<div class="field"><label for="m-opt">Registrar no botão</label><select id="m-opt">${by.map(([c,os])=>`<optgroup label="${esc(((AREAS[c.area]||{}).name||"")+" → "+c.name)}">${os.map(o=>`<option value="${esc(optKey(c,o))}"${cur&&cur[1]===o?" selected":""}>${esc(o.l)}</option>`).join("")}</optgroup>`).join("")}</select></div>`:L.length?"":`<p class="hint">Crie um botão de guardar em uma bolha para o app ter onde registrar.</p>`}
-      <p class="hint">Subidas menores que esse valor no dia ficam de fora, como o rendimento. Se você também apertar o botão, conta uma vez só. Tirar dinheiro não apaga registro.</p></div>
+      <p class="hint">Qualquer aumento do guardado na planilha conta. Se você também apertar o botão, conta uma vez só. Tirar dinheiro não apaga registro.</p></div>
     <div class="actions"><button type="button" class="btn ghost" data-cancel>Cancelar</button><button class="btn gold" type="submit">Salvar</button></div></form>`,sh=>{
     const sec=at&&sh.querySelector(`[data-ms="${at}"]`);if(sec&&at!=="pay")sh.scrollTop=sec.offsetTop-sh.offsetTop-12;
     sh.addEventListener("click",e=>{const b=e.target.closest("[data-mpay]");if(!b)return;sh.querySelectorAll("[data-mpay]").forEach(x=>{const on=x===b;x.setAttribute("aria-pressed",on);x.setAttribute("aria-checked",on);});sh.querySelectorAll("[data-mf]").forEach(f=>f.hidden=f.dataset.mf!==b.dataset.mpay);});
@@ -4825,12 +4824,12 @@ function moneySheet(at){const st=mStat();if(!st)return;const M=mCfg(),p=M.pay||{
       const amt=(id,nm)=>{const t=V(id).replace(/^R\$\s*/i,"").replace(/^(\d{1,3})((?:\.\d{3})+)$/,(x)=>x.replace(/\./g,""));if(!t)return null;const n=num(t);if(!isFinite(n)||n<0){toast("Confira o valor em "+nm);return NaN;}return mR(n);};
       let pay=null;if(m==="mes"){const ds=(V("m-days").match(/\d+/g)||[]).map(Number);if(ds.some(d=>d<1||d>31)){toast("O dia do mês vai de 1 a 31");return;}if(ds.length)pay={m,days:[...new Set(ds)].sort((a,b)=>a-b)};}
       else if(V("m-date")){if(V("m-date")<=td&&V("m-date")!==p.date){toast("Escolha uma data depois de hoje");return;}pay={m,date:V("m-date")};}
-      const hold=amt("m-hold","Separar"),T=amt("m-target","Meta"),mn=amt("m-min","A partir de"),due=V("m-due")||null;if([hold,T,mn].some(x=>x!==null&&isNaN(x)))return;
+      const hold=amt("m-hold","Separar"),T=amt("m-target","Meta"),due=V("m-due")||null;if([hold,T].some(x=>x!==null&&isNaN(x)))return;
       if(due&&!T){toast("Diga quanto quer juntar");return;}if(due&&due<=td&&due!==st.due){toast("Escolha um prazo depois de hoje");return;}
       const next=mNext(pay,td);if(hold&&!next){toast("Diga antes quando entra dinheiro");return;}
       const tg=T||null;if(due&&(due!==st.due||tg!==st.target||!st.t0))st.t0=[td,statVal(st)];if(!due)delete st.t0;if(due)st.due=due;else delete st.due;st.target=tg;
-      const o={auto:sh.querySelector("#m-auto").checked,min:mn==null?M_MIN:Math.max(.01,mn),pay,hold:hold?{v:hold,until:next}:null};const op=V("m-opt");if(op&&(M.opt||!cur||op!==optKey(...cur)))o.opt=op;
-      S.money=Object.assign({},S.money,o);hcBust();checkConq();saveState();closeSheet();render();toast("Dinheiro atualizado");});});}
+      const o={auto:sh.querySelector("#m-auto").checked,pay,hold:hold?{v:hold,until:next}:null};const op=V("m-opt");if(op&&(M.opt||!cur||op!==optKey(...cur)))o.opt=op;
+      S.money=Object.assign({},S.money,o);delete S.money.min;hcBust();checkConq();saveState();closeSheet();render();toast("Dinheiro atualizado");});});}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-money]");if(!b||!S)return;e.stopPropagation();moneySheet(b.dataset.money);},true);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)shSync(false);});
 (function shStart(n){if(S&&mode!=="loading"){shSync(false);return;}if(n<60)setTimeout(()=>shStart(n+1),500);})(0);
